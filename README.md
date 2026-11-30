@@ -1,6 +1,6 @@
-# WE the Leader - Membership Registration Application
+# WE the Leaders - Membership Registration Application
 
-Official mobile-first web application for **WE the Leader**, Kinathukadavu, Coimbatore, Tamil Nadu, India.
+Official mobile-first web application for **WE the Leaders**, Kinathukadavu, Coimbatore, Tamil Nadu, India.
 
 > **Official Tagline:** LEAD THE CHANGE  
 > **Brand Palette:** Primary Navy `#20223E` | Primary Green `#91BD32` | Secondary Orange `#E98A32` | Secondary Blue `#2878B9` | Background `#F5F7FA` | White `#FFFFFF`

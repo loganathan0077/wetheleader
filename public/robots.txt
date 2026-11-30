@@ -1,4 +1,4 @@
-# WE THE LEADER – Kinathukadavu Official robots.txt
+# WE THE LEADERS – Kinathukadavu Official robots.txt
 # https://wetheleader.online
 
 User-agent: *

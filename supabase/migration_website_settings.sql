@@ -1,5 +1,5 @@
 -- ==============================================================================
--- WE THE LEADER - WEBSITE SETTINGS & DYNAMIC SOCIAL MEDIA MIGRATION
+-- WE THE LEADERS - WEBSITE SETTINGS & DYNAMIC SOCIAL MEDIA MIGRATION
 -- Admin-editable Homepage Buttons, Contact Configuration, and Social Links
 -- ==============================================================================
 
@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS public.website_settings (
     whatsapp_number TEXT NOT NULL DEFAULT '9750855623',
     country_code TEXT NOT NULL DEFAULT '+91',
     whatsapp_button_text TEXT NOT NULL DEFAULT 'Contact on WhatsApp',
-    whatsapp_message TEXT NOT NULL DEFAULT 'Hello We The Leader, I would like to know more about membership and joining the Kinathukadavu team.',
+    whatsapp_message TEXT NOT NULL DEFAULT 'Hello We The Leaders, I would like to know more about membership and joining the Kinathukadavu team.',
     show_download_id_button BOOLEAN NOT NULL DEFAULT true,
     show_contact_section BOOLEAN NOT NULL DEFAULT true,
     show_whatsapp_button BOOLEAN NOT NULL DEFAULT true,
@@ -70,7 +70,7 @@ VALUES (
     '9750855623',
     '+91',
     'Contact on WhatsApp',
-    'Hello We The Leader, I would like to know more about membership and joining the Kinathukadavu team.',
+    'Hello We The Leaders, I would like to know more about membership and joining the Kinathukadavu team.',
     true,
     true,
     true,

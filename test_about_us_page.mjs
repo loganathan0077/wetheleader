@@ -18,7 +18,7 @@ const aboutContent = fs.readFileSync(aboutPagePath, 'utf-8');
 
 // Tamil content checks
 assert(aboutContent.includes('திரு. APA. மணிகண்டகுமார்'), 'Must include Tamil name');
-assert(aboutContent.includes('We The Leader – Kinathukadavu அமைப்பின் முக்கிய முகமாகத் திகழ்பவர்'), 'Must include Tamil intro');
+assert(aboutContent.includes('We The Leaders – Kinathukadavu (நாம் தி லீடர்ஸ்) அமைப்பின் முக்கிய முகமாகத் திகழ்பவர்'), 'Must include Tamil intro');
 assert(aboutContent.includes('அண்ணாமலை அவர்களின் வழிகாட்டுதலின்படி'), 'Must include Tamil mentorship reference');
 assert(aboutContent.includes('இளைஞர்களின் திறமைகளை வெளிக்கொண்டு வருதல்'), 'Must include Tamil focus areas');
 assert(aboutContent.includes('அவரது நோக்கம்:'), 'Must include Tamil vision label');
@@ -26,9 +26,9 @@ assert(aboutContent.includes('நம் மண், நம் மக்கள்,
 
 // English content checks
 assert(aboutContent.includes('Mr. APA. Manikandakumar'), 'Must include English name');
-assert(aboutContent.includes('Mr. APA. Manikandakumar is a prominent face of We The Leader – Kinathukadavu.'), 'Must include English intro');
+assert(aboutContent.includes('Mr. APA. Manikandakumar is the prominent leader and public face of We The Leaders – Kinathukadavu.'), 'Must include English intro');
 assert(aboutContent.includes('Under the guidance of Mr. Annamalai'), 'Must include English guidance reference');
-assert(aboutContent.includes('His focus is on encouraging youth participation'), 'Must include English focus areas');
+assert(aboutContent.includes('His focus is on empowering youth participation'), 'Must include English focus areas');
 assert(aboutContent.includes('His Vision:'), 'Must include English vision label');
 assert(aboutContent.includes('Our Land, Our People, Our Responsibility!'), 'Must include English motto');
 

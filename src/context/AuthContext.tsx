@@ -40,7 +40,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               setAdminUser({
                 id: session.user.id,
                 email: session.user.email || 'Admin',
-                name: profile?.full_name || 'WE the Leader Admin',
+                name: profile?.full_name || 'WE the Leaders Admin',
                 role: 'admin'
               });
             } else {
@@ -70,7 +70,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setAdminUser({
             id: session.user.id,
             email: session.user.email || 'Admin',
-            name: 'WE the Leader Admin'
+            name: 'WE the Leaders Admin'
           });
         } else {
           setAdminUser(null);
@@ -147,7 +147,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const user: AdminUser = {
             id: data.user.id,
             email: data.user.email || fullEmail,
-            name: profile?.full_name || 'WE the Leader Admin',
+            name: profile?.full_name || 'WE the Leaders Admin',
             role: 'admin'
           };
           setAdminUser(user);
@@ -174,7 +174,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         const user: AdminUser = {
           id: 'dev-admin-local',
           email: fullEmail,
-          name: 'WE the Leader Admin (Local Dev Mode)'
+          name: 'WE the Leaders Admin (Local Dev Mode)'
         };
         setAdminUser(user);
         localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(user));

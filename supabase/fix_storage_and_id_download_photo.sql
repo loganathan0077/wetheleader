@@ -1,5 +1,5 @@
 -- ==============================================================================
--- WE THE LEADER: FIX STORAGE ACCESS AND MEMBERSHIP CARD PHOTO FOR MOBILE
+-- WE THE LEADERS: FIX STORAGE ACCESS AND MEMBERSHIP CARD PHOTO FOR MOBILE
 -- Resolves: Photo retrieval for ID card download & mobile card viewing (WTL-2026-00002)
 --           Ensures member-photos bucket is accessible for card rendering & PDF export
 --           Masks sensitive identity numbers (Aadhaar, Voter ID) in verification RPC

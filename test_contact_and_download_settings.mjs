@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import assert from 'assert';
 
-console.log('=== RUNNING WE THE LEADER HOMEPAGE BUTTONS & CONTACT SETTINGS SUITE ===\n');
+console.log('=== RUNNING WE THE LEADERS HOMEPAGE BUTTONS & CONTACT SETTINGS SUITE ===\n');
 
 let passedTests = 0;
 let totalTests = 0;
@@ -41,7 +41,7 @@ runTest('WhatsApp URL builder formats exact wa.me URL with country code and mess
   // Test logic equivalent
   const cleanCode = '+91'.replace(/[^0-9]/g, '');
   const cleanNum = '9750855623'.replace(/[^0-9]/g, '');
-  const msg = 'Hello We The Leader, I would like to know more about membership and joining the Kinathukadavu team.';
+  const msg = 'Hello We The Leaders, I would like to know more about membership and joining the Kinathukadavu team.';
   const url = `https://wa.me/${cleanCode}${cleanNum}?text=${encodeURIComponent(msg)}`;
   
   assert.strictEqual(cleanCode, '91');
@@ -149,7 +149,7 @@ runTest('Header provides three-line hamburger menu with Membership, Contact and 
   assert(headerContent.includes('Contact Kinathukadavu Admin'), 'Must have Kinathukadavu Admin link');
   assert(headerContent.includes('WhatsApp Support'), 'Must have WhatsApp Support link');
   assert(headerContent.includes('INFORMATION'), 'Must have INFORMATION section');
-  assert(headerContent.includes('About We The Leader'), 'Must have About We The Leader link');
+  assert(headerContent.includes('About We The Leaders'), 'Must have About We The Leaders link');
   assert(!headerContent.includes('Our Activities'), 'Our Activities link removed from drawer');
   assert(!headerContent.includes('Our Key Pillars'), 'Our Key Pillars link removed from drawer');
   assert(headerContent.includes('Contact Information'), 'Must have Contact Information link');

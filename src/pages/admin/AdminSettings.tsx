@@ -220,7 +220,7 @@ export const AdminSettings: React.FC = () => {
   };
 
   const sqlSchemaScript = `-- ==============================================================================
--- WE THE LEADER - WEBSITE SETTINGS & SOCIAL MEDIA MIGRATION
+-- WE THE LEADERS - WEBSITE SETTINGS & SOCIAL MEDIA MIGRATION
 -- Run this in your Supabase SQL Editor:
 -- ==============================================================================
 
@@ -232,7 +232,7 @@ CREATE TABLE IF NOT EXISTS public.website_settings (
     whatsapp_number TEXT NOT NULL DEFAULT '9750855623',
     country_code TEXT NOT NULL DEFAULT '+91',
     whatsapp_button_text TEXT NOT NULL DEFAULT 'Contact on WhatsApp',
-    whatsapp_message TEXT NOT NULL DEFAULT 'Hello We The Leader, I would like to know more about membership and joining the Kinathukadavu team.',
+    whatsapp_message TEXT NOT NULL DEFAULT 'Hello We The Leaders, I would like to know more about membership and joining the Kinathukadavu team.',
     show_download_id_button BOOLEAN NOT NULL DEFAULT true,
     show_contact_section BOOLEAN NOT NULL DEFAULT true,
     show_whatsapp_button BOOLEAN NOT NULL DEFAULT true,
@@ -590,7 +590,7 @@ ON CONFLICT (key) DO NOTHING;
                     value={settings.whatsapp_message}
                     onChange={(e) => setSettings(prev => ({ ...prev, whatsapp_message: e.target.value }))}
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-                    placeholder="Hello We The Leader, I would like to know more about membership."
+                    placeholder="Hello We The Leaders, I would like to know more about membership."
                   />
                 </div>
               </div>
@@ -1097,7 +1097,7 @@ ON CONFLICT (key) DO NOTHING;
               {settings.show_social_in_contact !== false ? (
                 <div className="p-3 bg-[#F5F7FA] rounded-xl border border-slate-200 text-center space-y-2">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-                    Connect with WE the Leader
+                    Connect with WE the Leaders
                   </span>
                   <SocialIcons 
                     socialLinks={settings.social_links} 
@@ -1169,15 +1169,15 @@ ON CONFLICT (key) DO NOTHING;
                     <img src="/logo.svg" alt="WTL" className="w-4 h-4 object-contain" />
                   </div>
                   <div className="flex flex-col">
-                    <span className="text-xs text-slate-800 font-medium leading-none">We The Leader</span>
+                    <span className="text-xs text-slate-800 font-medium leading-none">We The Leaders</span>
                     <span className="text-[10px] text-slate-500 leading-none mt-0.5">https://wetheleader.online</span>
                   </div>
                 </div>
                 <h3 className="text-base sm:text-lg font-medium text-[#1a0dab] hover:underline cursor-pointer leading-snug">
-                  {settings.seo_title || 'We The Leader Kinathukadavu | Youth Leadership & Social Service'}
+                  {settings.seo_title || 'We The Leaders Kinathukadavu | Youth Leadership & Social Service'}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#4d5156] mt-1 leading-relaxed line-clamp-2">
-                  {settings.seo_description || 'We The Leader is a youth leadership and social service organisation in Kinathukadavu, Coimbatore, Tamil Nadu, focused on community development and positive social change.'}
+                  {settings.seo_description || 'We The Leaders is a youth leadership and social service organisation in Kinathukadavu, Coimbatore, Tamil Nadu, focused on community development and positive social change.'}
                 </p>
               </div>
             </div>
@@ -1192,7 +1192,7 @@ ON CONFLICT (key) DO NOTHING;
                   type="text"
                   value={settings.seo_title || ''}
                   onChange={e => handleTextChange('seo_title', e.target.value)}
-                  placeholder="We The Leader Kinathukadavu | Youth Leadership & Social Service"
+                  placeholder="We The Leaders Kinathukadavu | Youth Leadership & Social Service"
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#91BD32] text-[#20223E]"
                 />
                 <p className="text-[11px] text-slate-500 mt-1.5">
@@ -1208,7 +1208,7 @@ ON CONFLICT (key) DO NOTHING;
                   rows={3}
                   value={settings.seo_description || ''}
                   onChange={e => handleTextChange('seo_description', e.target.value)}
-                  placeholder="We The Leader is a youth leadership and social service organisation in Kinathukadavu, Coimbatore, Tamil Nadu..."
+                  placeholder="We The Leaders is a youth leadership and social service organisation in Kinathukadavu, Coimbatore, Tamil Nadu..."
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#91BD32] text-[#20223E]"
                 />
                 <p className="text-[11px] text-slate-500 mt-1.5">
@@ -1224,7 +1224,7 @@ ON CONFLICT (key) DO NOTHING;
                   type="text"
                   value={settings.seo_keywords || ''}
                   onChange={e => handleTextChange('seo_keywords', e.target.value)}
-                  placeholder="We The Leader, Kinathukadavu, APA Manikandakumar, Coimbatore, Youth Leadership, நாம் தி லீடர்"
+                  placeholder="We The Leaders, Kinathukadavu, APA Manikandakumar, Coimbatore, Youth Leadership, நாம் தி லீடர்ஸ்"
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#91BD32] text-[#20223E]"
                 />
                 <p className="text-[11px] text-slate-500 mt-1.5">

@@ -6,7 +6,7 @@ import path from 'path';
 
 const projectRoot = '/Users/log/.gemini/antigravity/scratch/wetheleader';
 
-console.log('--- WE THE LEADER: VERIFYING CRITICAL FIXES ---\n');
+console.log('--- WE THE LEADERS: VERIFYING CRITICAL FIXES ---\n');
 
 let passCount = 0;
 let failCount = 0;

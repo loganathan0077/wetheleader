@@ -1,5 +1,5 @@
 -- ==============================================================================
--- WE THE LEADER - FIX WEBSITE_SETTINGS PERMISSIONS & RLS (ERROR 42501 FIX)
+-- WE THE LEADERS - FIX WEBSITE_SETTINGS PERMISSIONS & RLS (ERROR 42501 FIX)
 -- Safe, idempotent script to grant required table permissions and admin-only RLS
 -- Run this in your Supabase SQL Editor: https://supabase.com/dashboard/project/_/sql
 -- ==============================================================================
@@ -8,13 +8,13 @@
 CREATE TABLE IF NOT EXISTS public.website_settings (
     id TEXT PRIMARY KEY DEFAULT 'homepage_contact',
     key TEXT UNIQUE DEFAULT 'homepage_contact',
-    organisation_name TEXT NOT NULL DEFAULT 'WE the Leader',
+    organisation_name TEXT NOT NULL DEFAULT 'WE the Leaders',
     contact_person TEXT NOT NULL DEFAULT 'Mr. A. Annamalai (Kinathukadavu Incharge)',
     contact_number TEXT NOT NULL DEFAULT '9750855623',
     whatsapp_number TEXT NOT NULL DEFAULT '9750855623',
     country_code TEXT NOT NULL DEFAULT '+91',
     whatsapp_button_text TEXT NOT NULL DEFAULT 'Contact on WhatsApp',
-    whatsapp_message TEXT NOT NULL DEFAULT 'Hello We The Leader, I would like to know more about membership and joining the Kinathukadavu team.',
+    whatsapp_message TEXT NOT NULL DEFAULT 'Hello We The Leaders, I would like to know more about membership and joining the Kinathukadavu team.',
     download_id_button_text TEXT NOT NULL DEFAULT 'DOWNLOAD ID CARD',
     contact_section_heading TEXT NOT NULL DEFAULT 'Need Help? Contact Us',
     contact_designation TEXT NOT NULL DEFAULT 'Kinathukadavu Admin',
@@ -32,13 +32,13 @@ CREATE TABLE IF NOT EXISTS public.website_settings (
 -- Ensure all columns exist on pre-existing tables
 ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS id TEXT DEFAULT 'homepage_contact';
 ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS key TEXT DEFAULT 'homepage_contact';
-ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS organisation_name TEXT DEFAULT 'WE the Leader';
+ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS organisation_name TEXT DEFAULT 'WE the Leaders';
 ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS contact_person TEXT DEFAULT 'Mr. A. Annamalai (Kinathukadavu Incharge)';
 ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS contact_number TEXT DEFAULT '9750855623';
 ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS whatsapp_number TEXT DEFAULT '9750855623';
 ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS country_code TEXT DEFAULT '+91';
 ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS whatsapp_button_text TEXT DEFAULT 'Contact on WhatsApp';
-ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS whatsapp_message TEXT DEFAULT 'Hello We The Leader, I would like to know more about membership and joining the Kinathukadavu team.';
+ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS whatsapp_message TEXT DEFAULT 'Hello We The Leaders, I would like to know more about membership and joining the Kinathukadavu team.';
 ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS download_id_button_text TEXT DEFAULT 'DOWNLOAD ID CARD';
 ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS contact_section_heading TEXT DEFAULT 'Need Help? Contact Us';
 ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS contact_designation TEXT DEFAULT 'Kinathukadavu Admin';
@@ -183,13 +183,13 @@ INSERT INTO public.website_settings (
 VALUES (
     'homepage_contact',
     'homepage_contact',
-    'WE the Leader',
+    'WE the Leaders',
     'Mr. A. Annamalai (Kinathukadavu Incharge)',
     '9750855623',
     '9750855623',
     '+91',
     'Contact on WhatsApp',
-    'Hello We The Leader, I would like to know more about membership and joining the Kinathukadavu team.',
+    'Hello We The Leaders, I would like to know more about membership and joining the Kinathukadavu team.',
     'DOWNLOAD ID CARD',
     'Need Help? Contact Us',
     'Kinathukadavu Admin',

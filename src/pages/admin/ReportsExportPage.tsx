@@ -90,7 +90,7 @@ export const ReportsExportPage: React.FC = () => {
       'Occupation / தொழில்': m.occupation || '',
       'Registration Date / பதிவு தேதி': m.registration_date ? new Date(m.registration_date).toLocaleString() : ''
     }));
-    exportToExcel(exportData, `WE_The_Leader_All_Members_${new Date().toISOString().split('T')[0]}`);
+    exportToExcel(exportData, `WE_The_Leaders_All_Members_${new Date().toISOString().split('T')[0]}`);
   };
 
   // 2. Export Volunteers & Skills Report
@@ -108,7 +108,7 @@ export const ReportsExportPage: React.FC = () => {
       'Skills / திறன்கள்': m.skills?.join(', ') || '',
       'Other Skills / பிற திறன்கள்': m.other_skills || ''
     }));
-    exportToExcel(exportData, `WE_The_Leader_Volunteers_Report_${new Date().toISOString().split('T')[0]}`, 'Volunteers');
+    exportToExcel(exportData, `WE_The_Leaders_Volunteers_Report_${new Date().toISOString().split('T')[0]}`, 'Volunteers');
   };
 
   // 3. Export Village Summary
@@ -117,7 +117,7 @@ export const ReportsExportPage: React.FC = () => {
       'Village Name / கிராமத்தின் பெயர்': village,
       'Total Registered Members / மொத்த உறுப்பினர்கள்': count
     }));
-    exportToExcel(exportData, `WE_The_Leader_Village_Summary_${new Date().toISOString().split('T')[0]}`, 'Village Summary');
+    exportToExcel(exportData, `WE_The_Leaders_Village_Summary_${new Date().toISOString().split('T')[0]}`, 'Village Summary');
   };
 
   // 3. Export Ward Summary
@@ -126,7 +126,7 @@ export const ReportsExportPage: React.FC = () => {
       'Ward Number / வார்டு எண்': ward,
       'Total Registered Members / மொத்த உறுப்பினர்கள்': count
     }));
-    exportToExcel(exportData, `WE_The_Leader_Ward_Summary_${new Date().toISOString().split('T')[0]}`, 'Ward Summary');
+    exportToExcel(exportData, `WE_The_Leaders_Ward_Summary_${new Date().toISOString().split('T')[0]}`, 'Ward Summary');
   };
 
   // 4. Export Monthly Registration Report
@@ -135,7 +135,7 @@ export const ReportsExportPage: React.FC = () => {
       'Month / மாதம் (YYYY-MM)': month,
       'Total Registrations / பதிவுகள்': count
     }));
-    exportToExcel(exportData, `WE_The_Leader_Monthly_Report_${new Date().toISOString().split('T')[0]}`, 'Monthly Report');
+    exportToExcel(exportData, `WE_The_Leaders_Monthly_Report_${new Date().toISOString().split('T')[0]}`, 'Monthly Report');
   };
 
   return (

@@ -1,6 +1,6 @@
 -- ==============================================================================
--- WE THE LEADER - COMPLETE PRODUCTION DATABASE SCHEMA & MIGRATION
--- Project: We The Leader – Kinathukadavu
+-- WE THE LEADERS - COMPLETE PRODUCTION DATABASE SCHEMA & MIGRATION
+-- Project: We The Leaders – Kinathukadavu
 -- Website: https://www.wetheleader.online
 -- ==============================================================================
 
@@ -322,13 +322,13 @@ USING (public.is_admin());
 CREATE TABLE IF NOT EXISTS public.website_settings (
     id TEXT PRIMARY KEY DEFAULT 'homepage_contact',
     key TEXT UNIQUE DEFAULT 'homepage_contact',
-    organisation_name TEXT NOT NULL DEFAULT 'WE the Leader',
+    organisation_name TEXT NOT NULL DEFAULT 'WE the Leaders',
     contact_person TEXT NOT NULL DEFAULT 'Mr. A. Annamalai (Kinathukadavu Incharge)',
     contact_number TEXT NOT NULL DEFAULT '9750855623',
     whatsapp_number TEXT NOT NULL DEFAULT '9750855623',
     country_code TEXT NOT NULL DEFAULT '+91',
     whatsapp_button_text TEXT NOT NULL DEFAULT 'Contact on WhatsApp',
-    whatsapp_message TEXT NOT NULL DEFAULT 'Hello We The Leader, I would like to know more about membership and joining the Kinathukadavu team.',
+    whatsapp_message TEXT NOT NULL DEFAULT 'Hello We The Leaders, I would like to know more about membership and joining the Kinathukadavu team.',
     download_id_button_text TEXT NOT NULL DEFAULT 'DOWNLOAD ID CARD',
     contact_section_heading TEXT NOT NULL DEFAULT 'Need Help? Contact Us',
     contact_designation TEXT NOT NULL DEFAULT 'Kinathukadavu Admin',
@@ -344,7 +344,7 @@ CREATE TABLE IF NOT EXISTS public.website_settings (
 );
 
 -- Ensure columns exist if table was already created
-ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS organisation_name TEXT DEFAULT 'WE the Leader';
+ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS organisation_name TEXT DEFAULT 'WE the Leaders';
 ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS contact_person TEXT DEFAULT 'Mr. A. Annamalai (Kinathukadavu Incharge)';
 ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS contact_number TEXT DEFAULT '9750855623';
 ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS social_media_links JSONB DEFAULT '[]'::jsonb;
@@ -630,7 +630,7 @@ BEGIN
     END IF;
 
     INSERT INTO public.profiles (id, email, full_name, role, is_active)
-    VALUES (target_user_id, p_admin_email, 'WE The Leader Admin', 'admin', true)
+    VALUES (target_user_id, p_admin_email, 'WE The Leaders Admin', 'admin', true)
     ON CONFLICT (id) DO UPDATE
     SET role = 'admin',
         is_active = true,

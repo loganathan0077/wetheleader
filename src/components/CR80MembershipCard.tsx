@@ -219,7 +219,7 @@ export const CR80MembershipCard = forwardRef<HTMLDivElement, CR80MembershipCardP
               <div className="bg-white p-1 rounded-lg shadow-xs flex-shrink-0">
                 <img
                   src="/logo.svg"
-                  alt="WE the Leader"
+                  alt="WE the Leaders"
                   className="h-6.5 w-auto object-contain max-w-[76px]"
                   onError={(e) => {
                     const target = e.currentTarget;
@@ -233,7 +233,7 @@ export const CR80MembershipCard = forwardRef<HTMLDivElement, CR80MembershipCardP
               {/* Header Title & Tagline */}
               <div className="text-right flex-1 pl-2">
                 <div className="text-[11.5px] font-black tracking-tight leading-tight text-white uppercase">
-                  WE THE LEADER
+                  WE THE LEADERS
                 </div>
                 <div className="text-[7.5px] font-black text-[#91BD32] tracking-wider uppercase mt-0.5" style={{ color: '#91BD32' }}>
                   LEAD THE CHANGE
@@ -272,7 +272,7 @@ export const CR80MembershipCard = forwardRef<HTMLDivElement, CR80MembershipCardP
                 <div className="w-full h-full bg-slate-50 flex flex-col items-center justify-center p-1.5 rounded-[8px] text-center">
                   <img
                     src="/logo.svg"
-                    alt="WE the Leader Official"
+                    alt="WE the Leaders Official"
                     className="w-11 h-auto object-contain max-h-[44px] mb-1"
                     onError={(e) => {
                       const target = e.currentTarget;
@@ -282,7 +282,7 @@ export const CR80MembershipCard = forwardRef<HTMLDivElement, CR80MembershipCardP
                     }}
                   />
                   <span className="text-[7.5px] font-black text-[#20223E] leading-tight uppercase tracking-tight">
-                    WE THE LEADER
+                    WE THE LEADERS
                   </span>
                   <span className="text-[6.5px] font-bold text-[#91BD32] uppercase tracking-wider">
                     MEMBER
@@ -435,7 +435,7 @@ export const CR80MembershipCard = forwardRef<HTMLDivElement, CR80MembershipCardP
             <div className="bg-white p-1 rounded-lg shadow-xs flex-shrink-0">
               <img
                 src="/logo.svg"
-                alt="WE the Leader"
+                alt="WE the Leaders"
                 className="h-6.5 w-auto object-contain max-w-[76px]"
                 onError={(e) => {
                   const target = e.currentTarget;
@@ -447,7 +447,7 @@ export const CR80MembershipCard = forwardRef<HTMLDivElement, CR80MembershipCardP
             </div>
             <div className="text-right flex-1 pl-2">
               <div className="text-[11.5px] font-black tracking-tight leading-tight text-white uppercase">
-                WE THE LEADER
+                WE THE LEADERS
               </div>
               <div className="text-[7.5px] font-black text-[#91BD32] tracking-wider uppercase mt-0.5" style={{ color: '#91BD32' }}>
                 LEAD THE CHANGE
@@ -499,16 +499,16 @@ export const CR80MembershipCard = forwardRef<HTMLDivElement, CR80MembershipCardP
           {/* Official Terms & Notice */}
           <div className="bg-[#F5F7FA] border border-slate-200 rounded-lg p-2 text-left w-full space-y-1 flex-shrink-0">
             <p className="text-[7.5px] text-slate-600 leading-normal">
-              &bull; This card confirms active registered membership in <strong className="text-[#20223E]">WE the Leader</strong>, Kinathukadavu. It is non-transferable.
+              &bull; This card confirms active registered membership in <strong className="text-[#20223E]">WE the Leaders</strong>, Kinathukadavu. It is non-transferable.
             </p>
             <p className="text-[7.5px] text-slate-600 leading-normal font-tamil">
-              &bull; இவ்வட்டை <strong className="text-[#20223E]">WE the Leader</strong> அமைப்பின் அதிகாரப்பூர்வ உறுப்பினர் சான்றாகும். மற்றவருக்கு மாற்றத்தக்கதல்ல.
+              &bull; இவ்வட்டை <strong className="text-[#20223E]">WE the Leaders</strong> அமைப்பின் அதிகாரப்பூர்வ உறுப்பினர் சான்றாகும். மற்றவருக்கு மாற்றத்தக்கதல்ல.
             </p>
           </div>
 
           {/* Official Contact Info */}
           <div className="text-[7.5px] text-slate-500 space-y-0.5 border-t border-slate-100 pt-1.5 w-full text-center flex-shrink-0">
-            <p className="font-extrabold text-[#20223E] tracking-wide leading-tight">WE THE LEADER &bull; KINATHUKADAVU</p>
+            <p className="font-extrabold text-[#20223E] tracking-wide leading-tight">WE THE LEADERS &bull; KINATHUKADAVU</p>
             <p className="text-slate-600 leading-tight">Kinathukadavu, Coimbatore - 642109, Tamil Nadu, India</p>
             <p className="text-[#2878B9] font-bold leading-tight">www.wetheleader.org</p>
           </div>

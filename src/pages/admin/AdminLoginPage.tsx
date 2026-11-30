@@ -57,7 +57,7 @@ export const AdminLoginPage: React.FC<AdminLoginPageProps> = ({ onBackToHome, on
             <div className="bg-white p-2 rounded-xl inline-block shadow mb-3">
               <img 
                 src="/logo.svg" 
-                alt="WE the Leader Logo" 
+                alt="WE the Leaders Logo" 
                 className="h-12 w-auto object-contain mx-auto"
                 onError={(e) => {
                   const target = e.currentTarget;

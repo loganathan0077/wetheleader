@@ -1,7 +1,7 @@
-// Test Suite for WE THE LEADER - Volunteer Skills & Community Resource Management
+// Test Suite for WE THE LEADERS - Volunteer Skills & Community Resource Management
 import assert from 'node:assert';
 
-console.log('=== RUNNING WE THE LEADER ENHANCEMENT VERIFICATION SUITE ===\n');
+console.log('=== RUNNING WE THE LEADERS ENHANCEMENT VERIFICATION SUITE ===\n');
 
 // Mock localStorage for node environment
 const storage = {};

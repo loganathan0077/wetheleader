@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 
-console.log('--- RUNNING WE THE LEADER ID CARD & PDF FIXES VERIFICATION ---\n');
+console.log('--- RUNNING WE THE LEADERS ID CARD & PDF FIXES VERIFICATION ---\n');
 
 const cr80CardPath = path.resolve('src/components/CR80MembershipCard.tsx');
 const idCardExportPath = path.resolve('src/utils/idCardExport.ts');
@@ -51,7 +51,7 @@ assert(
 
 // 4. Verify Photo Fallback clearly displays official logo
 assert(
-  cr80Content.includes('WE the Leader Official') &&
+  cr80Content.includes('WE the Leaders Official') &&
   cr80Content.includes('/logo.svg') &&
   cr80Content.includes('MEMBER'),
   'Photo fallback clearly shows official logo and member title when no photo uploaded'

@@ -1,7 +1,7 @@
-// Test Suite for WE THE LEADER – Street Management, Advanced Filters & Membership ID Printing
+// Test Suite for WE THE LEADERS – Street Management, Advanced Filters & Membership ID Printing
 import assert from 'node:assert';
 
-console.log('=== RUNNING WE THE LEADER ADMIN PANEL ENHANCEMENT SUITE ===\n');
+console.log('=== RUNNING WE THE LEADERS ADMIN PANEL ENHANCEMENT SUITE ===\n');
 
 // Mock localStorage for node environment
 const storage = {};
@@ -222,7 +222,7 @@ assert.strictEqual(memberWithoutPhoto.profile_photo_url, null);
 const fallbackResult = renderPhotoOrFallback(memberWithoutPhoto);
 assert.strictEqual(fallbackResult.type, 'LOGO_FALLBACK');
 assert.strictEqual(fallbackResult.src, '/logo.svg');
-console.log('✓ PASS: Member without photo falls back to official We The Leader logo, never broken.\n');
+console.log('✓ PASS: Member without photo falls back to official We The Leaders logo, never broken.\n');
 
 // 8. TEST FRONT AND BACK CARD DATA INTEGRITY
 console.log('Test 8: Front and Back card data integrity...');
@@ -240,7 +240,7 @@ function getCardFrontData(m) {
 }
 function getCardBackData(m) {
   return {
-    orgName: 'WE THE LEADER',
+    orgName: 'WE THE LEADERS',
     membershipId: m.membership_number,
     verificationUrl: `http://localhost:3000/?verify=${encodeURIComponent(m.membership_number)}`
   };

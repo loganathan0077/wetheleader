@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
-  <!-- 1. Home Page: We The Leader Kinathukadavu -->
+  <!-- 1. Home Page: We The Leaders Kinathukadavu -->
   <url>
     <loc>https://wetheleader.online/</loc>
     <lastmod>2026-11-28</lastmod>
@@ -14,12 +14,12 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wetheleader.online/" />
     <image:image>
       <image:loc>https://wetheleader.online/we-the-leader-logo.jpg</image:loc>
-      <image:title>We The Leader Kinathukadavu Official Logo</image:title>
-      <image:caption>We The Leader - Lead The Change, Kinathukadavu, Coimbatore</image:caption>
+      <image:title>We The Leaders Kinathukadavu Official Logo</image:title>
+      <image:caption>We The Leaders - Lead The Change, Kinathukadavu, Coimbatore</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://wetheleader.online/community-group.jpg</image:loc>
-      <image:title>We The Leader Community Group Photograph</image:title>
+      <image:title>We The Leaders Community Group Photograph</image:title>
       <image:caption>Youth Leadership and Community Development in Kinathukadavu</image:caption>
     </image:image>
   </url>
@@ -35,8 +35,8 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wetheleader.online/about" />
     <image:image>
       <image:loc>https://wetheleader.online/apa-manikandakumar.jpg</image:loc>
-      <image:title>APA Manikandakumar - We The Leader Kinathukadavu</image:title>
-      <image:caption>APA Manikandakumar, Founder and Leader of We The Leader</image:caption>
+      <image:title>APA Manikandakumar - We The Leaders Kinathukadavu</image:title>
+      <image:caption>APA Manikandakumar, Founder and Leader of We The Leaders</image:caption>
     </image:image>
   </url>
 

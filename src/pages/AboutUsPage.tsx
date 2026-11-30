@@ -49,12 +49,12 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
         <div className="text-center space-y-2.5 max-w-4xl mx-auto">
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#20223E] text-white text-xs font-black tracking-wider uppercase shadow-xs">
             <span className="w-2 h-2 rounded-full bg-[#91BD32]" />
-            <span>WE THE LEADER &bull; KINATHUKADAVU</span>
+            <span>WE THE LEADERS &bull; KINATHUKADAVU</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black text-[#20223E] tracking-tight leading-tight font-sans">
             {isTamil 
-              ? 'திரு. APA. மணிகண்டகுமார் – நாம் தி லீடர், கிணத்துக்கடவு' 
-              : 'APA Manikandakumar – We The Leader, Kinathukadavu'}
+              ? 'திரு. APA. மணிகண்டகுமார் – நாம் தி லீடர்ஸ், கிணத்துக்கடவு' 
+              : 'APA Manikandakumar – We The Leaders, Kinathukadavu'}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 font-medium flex items-center justify-center gap-1">
             <MapPin className="w-3.5 h-3.5 text-[#E98A32]" />
@@ -71,7 +71,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
               <div className="relative w-full max-w-sm sm:max-w-md rounded-2xl overflow-hidden shadow-lg border-4 border-white bg-slate-100 group">
                 <img
                   src="/apa-manikandakumar.jpg"
-                  alt="APA Manikandakumar - We The Leader Kinathukadavu"
+                  alt="APA Manikandakumar - We The Leaders Kinathukadavu"
                   className="w-full h-auto object-cover transform transition-transform duration-500 group-hover:scale-102"
                   loading="eager"
                   width="480"
@@ -80,7 +80,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
                 
                 {/* Brand Corner Accent Ribbon */}
                 <div className="absolute top-3 left-3 bg-[#20223E]/90 backdrop-blur-xs text-white px-3 py-1 rounded-lg text-[10px] font-black tracking-wider uppercase border border-white/20">
-                  WE THE LEADER
+                  WE THE LEADERS
                 </div>
               </div>
 
@@ -90,7 +90,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
                   {isTamil ? 'திரு. APA. மணிகண்டகுமார்' : 'Mr. APA. Manikandakumar'}
                 </h2>
                 <p className="text-xs font-bold text-[#91BD32] uppercase tracking-wider mt-0.5">
-                  We The Leader – Kinathukadavu
+                  We The Leaders – Kinathukadavu
                 </p>
               </div>
             </div>
@@ -107,7 +107,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
                   {isTamil ? 'திரு. APA. மணிகண்டகுமார்' : 'Mr. APA. Manikandakumar'}
                 </h2>
                 <p className="text-sm sm:text-base font-bold text-[#2878B9] mt-0.5">
-                  We The Leader – Kinathukadavu
+                  We The Leaders – Kinathukadavu
                 </p>
               </div>
 
@@ -116,7 +116,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
                 // TAMIL CONTENT
                 <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed font-tamil">
                   <p className="font-semibold text-slate-800">
-                    We The Leader – Kinathukadavu (நாம் தி லீடர்) அமைப்பின் முக்கிய முகமாகத் திகழ்பவர் திரு. APA. மணிகண்டகுமார்.
+                    We The Leaders – Kinathukadavu (நாம் தி லீடர்ஸ்) அமைப்பின் முக்கிய முகமாகத் திகழ்பவர் திரு. APA. மணிகண்டகுமார்.
                   </p>
                   
                   <p>
@@ -131,7 +131,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
                 // ENGLISH CONTENT
                 <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
                   <p className="font-semibold text-slate-800">
-                    Mr. APA. Manikandakumar is the prominent leader and public face of We The Leader – Kinathukadavu.
+                    Mr. APA. Manikandakumar is the prominent leader and public face of We The Leaders – Kinathukadavu.
                   </p>
 
                   <p>

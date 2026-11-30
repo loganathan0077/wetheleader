@@ -25,7 +25,7 @@ export const CommunityPoster: React.FC<CommunityPosterProps> = ({ onClose, onReg
         backgroundColor: '#FFFFFF'
       });
       const link = document.createElement('a');
-      link.download = 'We_The_Leader_Kinathukadavu_Community_Poster.png';
+      link.download = 'We_The_Leaders_Kinathukadavu_Community_Poster.png';
       link.href = canvas.toDataURL('image/png');
       link.click();
     } catch (err) {
@@ -73,7 +73,7 @@ export const CommunityPoster: React.FC<CommunityPosterProps> = ({ onClose, onReg
             <div className="bg-white p-2.5 rounded-2xl shadow-md border border-slate-100 inline-block">
               <img 
                 src="/logo.svg" 
-                alt="WE the Leader" 
+                alt="WE the Leaders" 
                 className="h-10 sm:h-12 w-auto object-contain"
                 onError={(e) => {
                   const target = e.currentTarget;
@@ -161,7 +161,7 @@ export const CommunityPoster: React.FC<CommunityPosterProps> = ({ onClose, onReg
           <div className="flex items-center justify-between pb-3 text-white">
             <span className="text-sm font-bold flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#91BD32]" />
-              <span>We The Leader &bull; Official Community Poster</span>
+              <span>We The Leaders &bull; Official Community Poster</span>
             </span>
 
             <div className="flex items-center gap-2">

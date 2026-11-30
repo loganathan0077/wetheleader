@@ -122,6 +122,6 @@ export async function getMemberPhotoSignedUrl(
 
   // If the file cannot be downloaded or signed, it does not exist in storage.
   // Returning null ensures the membership card immediately renders the clean
-  // official "WE THE LEADER MEMBER" logo rather than a broken image box.
+  // official "WE THE LEADERS MEMBER" logo rather than a broken image box.
   return null;
 }

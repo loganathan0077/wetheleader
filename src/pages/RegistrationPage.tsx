@@ -378,7 +378,7 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
         <div className="inline-block p-2 bg-white rounded-xl shadow-sm border border-slate-200 mb-3">
           <img 
             src="/logo.svg" 
-            alt="WE the Leader" 
+            alt="WE the Leaders" 
             className="h-14 sm:h-16 w-auto object-contain mx-auto"
             onError={(e) => {
               const target = e.currentTarget;

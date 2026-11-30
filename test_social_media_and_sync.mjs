@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import assert from 'assert';
 
-console.log('=== RUNNING WE THE LEADER DYNAMIC SOCIAL MEDIA & SAVE SYNC TEST SUITE ===\n');
+console.log('=== RUNNING WE THE LEADERS DYNAMIC SOCIAL MEDIA & SAVE SYNC TEST SUITE ===\n');
 
 let passedTests = 0;
 let totalTests = 0;

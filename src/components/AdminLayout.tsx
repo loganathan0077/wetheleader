@@ -55,7 +55,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ activeTab, onTabChange
           <div className="bg-white p-1 rounded">
             <img 
               src="/logo.svg" 
-              alt="WE the Leader" 
+              alt="WE the Leaders" 
               className="h-7 w-auto object-contain"
               onError={(e) => {
                 const target = e.currentTarget;
@@ -89,7 +89,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ activeTab, onTabChange
           <div className="bg-white p-2 rounded-xl mb-3 shadow">
             <img 
               src="/logo.svg" 
-              alt="WE the Leader Logo" 
+              alt="WE the Leaders Logo" 
               className="h-10 w-auto object-contain mx-auto"
               onError={(e) => {
                 const target = e.currentTarget;

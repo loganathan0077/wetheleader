@@ -69,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <div className="bg-white p-1 rounded-md shadow-xs flex-shrink-0">
               <img 
                 src="/logo.svg" 
-                alt="WE the Leader" 
+                alt="WE the Leaders" 
                 className="h-9 w-auto object-contain"
                 onError={(e) => {
                   const target = e.currentTarget;
@@ -123,7 +123,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <a
               href={getAdminPortalUrl()}
               className="text-slate-300 hover:text-white flex items-center gap-1 transition-colors"
-              title="WE The Leader Admin Portal"
+              title="WE The Leaders Admin Portal"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-[#E98A32]" />
               <span>{t('adminPortalLink')}</span>

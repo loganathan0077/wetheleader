@@ -220,7 +220,7 @@ export const VolunteerDirectory: React.FC = () => {
     const ws = XLSX.utils.json_to_sheet(exportData);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'Volunteers');
-    XLSX.writeFile(wb, `WE_The_Leader_Volunteer_Directory_${new Date().toISOString().split('T')[0]}.xlsx`);
+    XLSX.writeFile(wb, `WE_The_Leaders_Volunteer_Directory_${new Date().toISOString().split('T')[0]}.xlsx`);
   };
 
   // Helper for Volunteer Status badge

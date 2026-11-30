@@ -3,10 +3,10 @@ export type Language = 'en' | 'ta';
 export const translations = {
   en: {
     // Brand & General
-    orgName: "WE the Leader",
+    orgName: "WE the Leaders",
     tagline: "LEAD THE CHANGE",
     location: "KINATHUKADAVU | COIMBATORE",
-    allRightsReserved: "WE the Leader. All rights reserved.",
+    allRightsReserved: "WE the Leaders. All rights reserved.",
     loading: "Loading...",
     save: "Save",
     cancel: "Cancel",
@@ -30,7 +30,7 @@ export const translations = {
     languageSwitcher: "தமிழ்",
 
     // Home Page
-    welcomeTitle: "Welcome to WE the Leader",
+    welcomeTitle: "Welcome to WE the Leaders",
     welcomeSubtitle: "Join our community by registering as a member. Together, we build a stronger, united, and progressive Kinathukadavu.",
     registerNowBtn: "REGISTER NOW",
     adminPortalLink: "Admin Login",
@@ -45,7 +45,7 @@ export const translations = {
 
     // Registration Form
     regPageTitle: "Membership Registration",
-    regPageSubtitle: "Please fill in your details to join WE the Leader. Name, Mobile Number, and Date of Birth are mandatory.",
+    regPageSubtitle: "Please fill in your details to join WE the Leaders. Name, Mobile Number, and Date of Birth are mandatory.",
     mandatorySection: "Mandatory Information",
     personalInfoSection: "Personal Information",
     addressSection: "Address & Location Details",
@@ -98,7 +98,7 @@ export const translations = {
     // Volunteer Participation
     volunteerSectionTitle: "Volunteer Participation & Community Engagement",
     volunteerSectionSubtitle: "Help build and empower our community through active leadership and service.",
-    volunteerWillingnessLabel: "Are you willing to participate in We The Leader volunteer activities?",
+    volunteerWillingnessLabel: "Are you willing to participate in We The Leaders volunteer activities?",
     volunteerOptYes: "Yes, I am interested.",
     volunteerOptNo: "No, not currently.",
     volunteerOptMaybe: "Maybe, depending on the activity.",
@@ -155,7 +155,7 @@ export const translations = {
     otherSkillsLabel: "Other Skills / Hobbies",
     otherSkillsPlaceholder: "Specify any other skills, hobbies or talents...",
 
-    consentText: "I hereby voluntarily provide my information to WE the Leader for community and membership coordination purposes.",
+    consentText: "I hereby voluntarily provide my information to WE the Leaders for community and membership coordination purposes.",
     submitBtn: "SUBMIT REGISTRATION",
     submittingBtn: "Submitting & Generating ID...",
 
@@ -169,11 +169,11 @@ export const translations = {
     valMobileInvalid: "Please enter a valid 10-digit Indian mobile number (6-9 followed by 9 digits).",
     valAadhaarInvalid: "Aadhaar number must be 12 digits.",
     valConsentRequired: "You must provide consent to submit your membership registration.",
-    valDuplicateMobile: "This mobile number is already registered with WE the Leader.",
+    valDuplicateMobile: "This mobile number is already registered with WE the Leaders.",
 
     // Success Page
     regSuccessTitle: "REGISTRATION SUCCESSFUL!",
-    regSuccessWelcome: "Welcome to WE the Leader.",
+    regSuccessWelcome: "Welcome to WE the Leaders.",
     membershipNumberLabel: "Your Membership Number",
     memberSummaryCardTitle: "Official Membership Card",
     nameLabel: "Member Name",
@@ -190,7 +190,7 @@ export const translations = {
 
     // Admin Authentication
     adminLoginTitle: "Admin Portal",
-    adminLoginSubtitle: "Secure sign-in for WE the Leader administrator",
+    adminLoginSubtitle: "Secure sign-in for WE the Leaders administrator",
     adminEmailLabel: "Username or Email",
     adminEmailPlaceholder: "Enter your username or email",
     adminPasswordLabel: "Password",
@@ -211,7 +211,7 @@ export const translations = {
 
     // Admin Dashboard
     dashTitle: "Admin Dashboard",
-    dashSubtitle: "Overview of WE the Leader membership registrations",
+    dashSubtitle: "Overview of WE the Leaders membership registrations",
     statTotalMembers: "Total Registered Members",
     statTodayRegistrations: "Today's Registrations",
     statThisMonth: "This Month's Registrations",
@@ -330,10 +330,10 @@ export const translations = {
 
   ta: {
     // Brand & General
-    orgName: "WE the Leader",
+    orgName: "WE the Leaders",
     tagline: "LEAD THE CHANGE",
     location: "கிணத்துக்கடவு | கோயம்புத்தூர்",
-    allRightsReserved: "WE the Leader. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
+    allRightsReserved: "WE the Leaders. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
     loading: "ஏற்றப்படுகிறது...",
     save: "சேமி",
     cancel: "ரத்து செய்",
@@ -357,7 +357,7 @@ export const translations = {
     languageSwitcher: "English",
 
     // Home Page
-    welcomeTitle: "WE the Leader அமைப்பிற்கு உங்களை வரவேற்கிறோம்",
+    welcomeTitle: "WE the Leaders அமைப்பிற்கு உங்களை வரவேற்கிறோம்",
     welcomeSubtitle: "உறுப்பினராக பதிவு செய்து எங்களுடன் இணையுங்கள். ஒன்றிணைந்து, நாம் ஒரு வலுவான மற்றும் வளமான கிணத்துக்கடவை உருவாக்குவோம்.",
     registerNowBtn: "இன்றே இணைந்திடுங்கள்!",
     adminPortalLink: "நிர்வாகி உள்நுழைவு",
@@ -372,7 +372,7 @@ export const translations = {
 
     // Registration Form
     regPageTitle: "உறுப்பினர் பதிவு",
-    regPageSubtitle: "WE the Leader அமைப்பில் இணைய உங்கள் விவரங்களை உள்ளிடவும். பெயர், கைபேசி எண் மற்றும் பிறந்த தேதி கட்டாயமானது.",
+    regPageSubtitle: "WE the Leaders அமைப்பில் இணைய உங்கள் விவரங்களை உள்ளிடவும். பெயர், கைபேசி எண் மற்றும் பிறந்த தேதி கட்டாயமானது.",
     mandatorySection: "கட்டாய விவரங்கள்",
     personalInfoSection: "தனிப்பட்ட விவரங்கள்",
     addressSection: "முகவரி மற்றும் இருப்பிட விவரங்கள்",
@@ -425,7 +425,7 @@ export const translations = {
     // Volunteer Participation
     volunteerSectionTitle: "தன்னார்வப் பங்கேற்பு மற்றும் சமூக ஈடுபாடு",
     volunteerSectionSubtitle: "செயலூக்கமான தலைமை மற்றும் சேவை மூலம் நமது சமூகத்தை வலுப்படுத்த உதவுங்கள்.",
-    volunteerWillingnessLabel: "WE the Leader தன்னார்வ நடவடிக்கைகளில் பங்கேற்க நீங்கள் ஆர்வமாக உள்ளீர்களா?",
+    volunteerWillingnessLabel: "WE the Leaders தன்னார்வ நடவடிக்கைகளில் பங்கேற்க நீங்கள் ஆர்வமாக உள்ளீர்களா?",
     volunteerOptYes: "ஆம், நான் ஆர்வமாக உள்ளேன்.",
     volunteerOptNo: "இல்லை, தற்போது முடியாது.",
     volunteerOptMaybe: "நிகழ்வைப் பொறுத்து முடிவு செய்வேன்.",
@@ -482,7 +482,7 @@ export const translations = {
     otherSkillsLabel: "மற்ற திறன்கள் / பொழுதுபோக்குகள்",
     otherSkillsPlaceholder: "பிற திறன்கள் அல்லது பொழுதுபோக்குகளை குறிப்பிடவும் (எ.கா. இசை, சமையல், யோகா...)",
 
-    consentText: "சமூக மற்றும் உறுப்பினர் ஒருங்கிணைப்பு நோக்கங்களுக்காக எனது தகவல்களை WE the Leader அமைப்பிற்கு தானாக முன்வந்து வழங்க சம்மதிக்கிறேன்.",
+    consentText: "சமூக மற்றும் உறுப்பினர் ஒருங்கிணைப்பு நோக்கங்களுக்காக எனது தகவல்களை WE the Leaders அமைப்பிற்கு தானாக முன்வந்து வழங்க சம்மதிக்கிறேன்.",
     submitBtn: "பதிவை சமர்ப்பிக்கவும்",
     submittingBtn: "உறுப்பினர் எண் உருவாக்கப்படுகிறது...",
 
@@ -496,11 +496,11 @@ export const translations = {
     valMobileInvalid: "சரியான 10 இலக்க இந்திய கைபேசி எண்ணை உள்ளிடவும் (6-9 இல் தொடங்கும் 10 இலக்கங்கள்).",
     valAadhaarInvalid: "ஆதார் எண் 12 இலக்கங்களாக இருக்க வேண்டும்.",
     valConsentRequired: "உறுப்பினர் பதிவை சமர்ப்பிக்க நீங்கள் சம்மதம் தெரிவிக்க வேண்டும்.",
-    valDuplicateMobile: "இந்த கைபேசி எண் ஏற்கனவே WE the Leader அமைப்பில் பதிவு செய்யப்பட்டுள்ளது.",
+    valDuplicateMobile: "இந்த கைபேசி எண் ஏற்கனவே WE the Leaders அமைப்பில் பதிவு செய்யப்பட்டுள்ளது.",
 
     // Success Page
     regSuccessTitle: "பதிவு வெற்றிகரமாக முடிந்தது!",
-    regSuccessWelcome: "WE the Leader அமைப்பிற்கு உங்களை அன்புடன் வரவேற்கிறோம்.",
+    regSuccessWelcome: "WE the Leaders அமைப்பிற்கு உங்களை அன்புடன் வரவேற்கிறோம்.",
     membershipNumberLabel: "உங்கள் உறுப்பினர் எண்",
     memberSummaryCardTitle: "அதிகாரப்பூர்வ உறுப்பினர் அட்டை",
     nameLabel: "உறுப்பினர் பெயர்",
@@ -517,7 +517,7 @@ export const translations = {
 
     // Admin Authentication
     adminLoginTitle: "நிர்வாகி தளம்",
-    adminLoginSubtitle: "WE the Leader நிர்வாகிக்கான பாதுகாப்பான உள்நுழைவு",
+    adminLoginSubtitle: "WE the Leaders நிர்வாகிக்கான பாதுகாப்பான உள்நுழைவு",
     adminEmailLabel: "பயனர் பெயர் அல்லது மின்னஞ்சல் முகவரி",
     adminEmailPlaceholder: "பயனர் பெயர் அல்லது மின்னஞ்சலை உள்ளிடவும்",
     adminPasswordLabel: "கடவுச்சொல்",
@@ -538,7 +538,7 @@ export const translations = {
 
     // Admin Dashboard
     dashTitle: "நிர்வாக டாஷ்போர்டு",
-    dashSubtitle: "WE the Leader உறுப்பினர் பதிவுகளின் சுருக்கம்",
+    dashSubtitle: "WE the Leaders உறுப்பினர் பதிவுகளின் சுருக்கம்",
     statTotalMembers: "மொத்த பதிவு செய்த உறுப்பினர்கள்",
     statTodayRegistrations: "இன்றைய பதிவுகள்",
     statThisMonth: "இந்த மாதப் பதிவுகள்",

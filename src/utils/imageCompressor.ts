@@ -1,5 +1,5 @@
 /**
- * WE the Leader - Automatic Member Photo Compression Utility
+ * WE the Leaders - Automatic Member Photo Compression Utility
  * 
  * High-Performance, Memory-Safe Client-Side Compression for Mobile & Desktop:
  * - Target compressed size: 20–50 KB

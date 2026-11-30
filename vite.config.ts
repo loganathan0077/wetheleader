@@ -11,9 +11,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'favicon.png', 'apple-touch-icon.png', 'logo.svg', 'we-the-leader-logo.jpg', 'apa-manikandakumar.jpg'],
       manifest: {
-        name: 'WE the Leader - Lead The Change',
-        short_name: 'WE the Leader',
-        description: 'Official Membership Registration Application for WE the Leader, Kinathukadavu, Coimbatore',
+        name: 'WE the Leaders - Lead The Change',
+        short_name: 'WE the Leaders',
+        description: 'Official Membership Registration Application for WE the Leaders, Kinathukadavu, Coimbatore',
         theme_color: '#20223E',
         background_color: '#F5F7FA',
         display: 'standalone',

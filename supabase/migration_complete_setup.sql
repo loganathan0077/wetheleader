@@ -1,5 +1,5 @@
 -- ==============================================================================
--- WE THE LEADER - MIGRATION 20261127: COMPLETE SUPABASE SETUP
+-- WE THE LEADERS - MIGRATION 20261127: COMPLETE SUPABASE SETUP
 -- Safe, idempotent migration to upgrade database tables, security & storage
 -- ==============================================================================
 
@@ -307,13 +307,13 @@ WITH CHECK (true);
 CREATE TABLE IF NOT EXISTS public.website_settings (
     id TEXT PRIMARY KEY DEFAULT 'homepage_contact',
     key TEXT UNIQUE DEFAULT 'homepage_contact',
-    organisation_name TEXT NOT NULL DEFAULT 'WE the Leader',
+    organisation_name TEXT NOT NULL DEFAULT 'WE the Leaders',
     contact_person TEXT NOT NULL DEFAULT 'Mr. A. Annamalai (Kinathukadavu Incharge)',
     contact_number TEXT NOT NULL DEFAULT '9750855623',
     whatsapp_number TEXT NOT NULL DEFAULT '9750855623',
     country_code TEXT NOT NULL DEFAULT '+91',
     whatsapp_button_text TEXT NOT NULL DEFAULT 'Contact on WhatsApp',
-    whatsapp_message TEXT NOT NULL DEFAULT 'Hello We The Leader, I would like to know more about membership and joining the Kinathukadavu team.',
+    whatsapp_message TEXT NOT NULL DEFAULT 'Hello We The Leaders, I would like to know more about membership and joining the Kinathukadavu team.',
     download_id_button_text TEXT NOT NULL DEFAULT 'DOWNLOAD ID CARD',
     contact_section_heading TEXT NOT NULL DEFAULT 'Need Help? Contact Us',
     contact_designation TEXT NOT NULL DEFAULT 'Kinathukadavu Admin',
@@ -328,7 +328,7 @@ CREATE TABLE IF NOT EXISTS public.website_settings (
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
 );
 
-ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS organisation_name TEXT DEFAULT 'WE the Leader';
+ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS organisation_name TEXT DEFAULT 'WE the Leaders';
 ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS contact_person TEXT DEFAULT 'Mr. A. Annamalai (Kinathukadavu Incharge)';
 ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS contact_number TEXT DEFAULT '9750855623';
 ALTER TABLE public.website_settings ADD COLUMN IF NOT EXISTS social_media_links JSONB DEFAULT '[]'::jsonb;

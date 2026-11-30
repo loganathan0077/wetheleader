@@ -1,5 +1,5 @@
 -- ==============================================================================
--- WE THE LEADER - FIX MEMBERS TABLE PERMISSIONS & RESOLVE HTTP 403
+-- WE THE LEADERS - FIX MEMBERS TABLE PERMISSIONS & RESOLVE HTTP 403
 -- Safe, idempotent script to grant table permissions and enable admin read RLS
 -- Run this in your Supabase SQL Editor: https://supabase.com/dashboard/project/_/sql
 -- ==============================================================================

@@ -100,7 +100,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
                 <div className="bg-white p-1.5 sm:p-2 rounded-xl border border-slate-200 shadow-xs inline-block">
                   <img 
                     src="/logo.svg" 
-                    alt="WE the Leader" 
+                    alt="WE the Leaders" 
                     className="h-8 sm:h-11 w-auto object-contain max-w-[120px] sm:max-w-[160px]"
                     onError={(e) => {
                       const target = e.currentTarget;
@@ -127,10 +127,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
               {/* Main Headline with Primary SEO Keyword (Single H1 per page) */}
               <div>
                 <span className="text-xs sm:text-sm font-black text-[#91BD32] tracking-wider uppercase block mb-1">
-                  {isTamil ? 'நாம் தி லீடர் &bull; கிணத்துக்கடவு' : 'We The Leader &bull; Kinathukadavu'}
+                  {isTamil ? 'நாம் தி லீடர்ஸ் &bull; கிணத்துக்கடவு' : 'We The Leaders &bull; Kinathukadavu'}
                 </span>
                 <h1 className="hero-title font-black text-[#20223E] font-tamil tracking-tight text-left">
-                  {isTamil ? 'மாற்றத்தின் தொடக்கமாக நாமே இருப்போம்!' : 'We The Leader Kinathukadavu – Youth Leadership & Social Service'}
+                  {isTamil ? 'மாற்றத்தின் தொடக்கமாக நாமே இருப்போம்!' : 'We The Leaders Kinathukadavu – Youth Leadership & Social Service'}
                 </h1>
                 
                 {/* Supporting Line */}
@@ -143,8 +143,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
               {/* Welcome Description (Responsive clamp typography with natural local keywords) */}
               <p className="hero-description text-slate-600 font-medium">
                 {isTamil
-                  ? 'WE the Leader (நாம் தி லீடர்) அமைப்பிற்கு உங்களை அன்புடன் வரவேற்கிறோம். கிணத்துக்கடவு, பொள்ளாச்சி மற்றும் கோயம்புத்தூர் சுற்றுவட்டாரப் பகுதிகளில் உள்ள கிராமங்கள் மற்றும் வார்டுகளை இணைக்கும் ஒரு வலிமையான, அரசியல் சார்பற்ற இளைஞர் தலைமைத்துவ மற்றும் சமூக சேவை மக்கள் இயக்கம்.'
-                  : 'Welcome to We The Leader Kinathukadavu. A dedicated, non-partisan youth leadership and social service organisation connecting and empowering residents across every village and ward in Kinathukadavu, Pollachi and Coimbatore district through community solidarity and positive social change.'}
+                  ? 'WE the Leaders (நாம் தி லீடர்ஸ்) அமைப்பிற்கு உங்களை அன்புடன் வரவேற்கிறோம். கிணத்துக்கடவு, பொள்ளாச்சி மற்றும் கோயம்புத்தூர் சுற்றுவட்டாரப் பகுதிகளில் உள்ள கிராமங்கள் மற்றும் வார்டுகளை இணைக்கும் ஒரு வலிமையான, அரசியல் சார்பற்ற இளைஞர் தலைமைத்துவ மற்றும் சமூக சேவை மக்கள் இயக்கம்.'
+                  : 'Welcome to We The Leaders Kinathukadavu. A dedicated, non-partisan youth leadership and social service organisation connecting and empowering residents across every village and ward in Kinathukadavu, Pollachi and Coimbatore district through community solidarity and positive social change.'}
               </p>
 
               {/* Primary Call to Action Button (Prominent hero CTA) */}
@@ -181,7 +181,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
               <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border-2 sm:border-4 border-white bg-slate-100">
                 <img 
                   src="/community-group.jpg" 
-                  alt="WE the Leader Community Members - Kinathukadavu"
+                  alt="WE the Leaders Community Members - Kinathukadavu"
                   className="w-full h-auto object-cover max-h-[360px] sm:max-h-[460px]"
                   loading="eager"
                 />
@@ -344,7 +344,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
             <div className="md:col-span-7 relative rounded-2xl overflow-hidden shadow-lg border-2 border-white group">
               <img
                 src="/community-activity-1.jpg"
-                alt="WE the Leader – Village Tree Planting & Welfare Kinathukadavu"
+                alt="WE the Leaders – Village Tree Planting & Welfare Kinathukadavu"
                 className="w-full h-72 sm:h-80 md:h-96 object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"
               />
@@ -365,7 +365,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
               <div className="relative rounded-2xl overflow-hidden shadow-lg border-2 border-white group flex-1">
                 <img
                   src="/community-activity-2.jpg"
-                  alt="WE the Leader – Grassroots Leadership Meeting Kinathukadavu"
+                  alt="WE the Leaders – Grassroots Leadership Meeting Kinathukadavu"
                   className="w-full h-48 sm:h-56 object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
@@ -573,7 +573,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
                 {settings.show_social_in_contact !== false && settings.social_links && (
                   <div className="pt-3 border-t border-slate-100 flex flex-col items-center justify-center">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
-                      Connect with WE the Leader
+                      Connect with WE the Leaders
                     </span>
                     <SocialIcons 
                       socialLinks={settings.social_links} 
@@ -599,7 +599,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
           
           <div className="max-w-2xl mx-auto space-y-4 relative z-10">
             <span className="inline-block px-3.5 py-1 rounded-full bg-[#91BD32] text-[#20223E] font-black text-xs uppercase tracking-widest">
-              WE THE LEADER &bull; KINATHUKADAVU
+              WE THE LEADERS &bull; KINATHUKADAVU
             </span>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white font-tamil tracking-tight leading-snug">

@@ -422,7 +422,7 @@ export async function printCardIsolated(
       <img src="${frontImgData}" alt="Front Card" />
     </div>
     <div class="sheet-guide">
-      <strong>WE THE LEADER &bull; OFFICIAL CR80 ID CARD (53.98 mm &times; 85.60 mm)</strong><br/>
+      <strong>WE THE LEADERS &bull; OFFICIAL CR80 ID CARD (53.98 mm &times; 85.60 mm)</strong><br/>
       PAGE 1: FRONT SIDE &bull; PRINT AT 100% SCALE (DO NOT SCALE / FIT TO PAGE)<br/>
       DUPLEX INSTRUCTION: Print on both sides &bull; <strong>Flip on short edge</strong>
     </div>
@@ -438,7 +438,7 @@ export async function printCardIsolated(
       <img src="${backImgData}" alt="Back Card" />
     </div>
     <div class="sheet-guide">
-      <strong>WE THE LEADER &bull; OFFICIAL CR80 ID CARD (53.98 mm &times; 85.60 mm)</strong><br/>
+      <strong>WE THE LEADERS &bull; OFFICIAL CR80 ID CARD (53.98 mm &times; 85.60 mm)</strong><br/>
       PAGE 2: BACK SIDE (VERIFICATION QR)<br/>
       Trim along the corner crop marks for standard physical CR80 dimensions.
     </div>

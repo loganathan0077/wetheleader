@@ -125,7 +125,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               <div className="bg-white p-1 sm:p-1.5 rounded-lg shadow-sm border border-slate-200 transition-transform group-hover:scale-105">
                 <img 
                   src="/logo.svg" 
-                  alt="WE the Leader Logo" 
+                  alt="WE the Leaders Logo" 
                   className="h-8 sm:h-10 w-auto object-contain max-w-[110px] sm:max-w-[170px]"
                   onError={(e) => {
                     const target = e.currentTarget;
@@ -237,7 +237,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
             <div className="bg-white p-1 rounded-md shadow-xs">
               <img 
                 src="/logo.svg" 
-                alt="WE the Leader" 
+                alt="WE the Leaders" 
                 className="h-7 w-auto object-contain"
                 onError={(e) => {
                   const target = e.currentTarget;
@@ -248,7 +248,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               />
             </div>
             <div>
-              <div className="font-extrabold text-sm sm:text-base leading-tight">WE the Leader</div>
+              <div className="font-extrabold text-sm sm:text-base leading-tight">WE the Leaders</div>
               <div className="text-[10px] font-bold text-[#91BD32] uppercase tracking-wider">Kinathukadavu</div>
             </div>
           </div>
@@ -434,7 +434,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               <span>{language === 'ta' ? 'தகவல்கள்' : 'INFORMATION'}</span>
             </div>
             <div className="space-y-1">
-              {/* About We The Leader (Dedicated About Us Page) */}
+              {/* About We The Leaders (Dedicated About Us Page) */}
               <button
                 onClick={() => {
                   onNavigate('about');
@@ -448,7 +448,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               >
                 <Info className="w-4 h-4 text-[#2878B9] flex-shrink-0" />
                 <span className="text-sm font-bold">
-                  {language === 'ta' ? 'அமைப்பைப் பற்றி (About Us)' : 'About We The Leader'}
+                  {language === 'ta' ? 'அமைப்பைப் பற்றி (About Us)' : 'About We The Leaders'}
                 </span>
               </button>
 
