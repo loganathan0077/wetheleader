@@ -100,9 +100,6 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
               
               {/* Header Title & Subtitle */}
               <div className="border-b border-slate-100 pb-4">
-                <div className="inline-block px-3 py-0.5 rounded-full bg-[#91BD32]/15 text-[#20223E] text-xs font-extrabold mb-2">
-                  {isTamil ? 'முக்கிய முகம்' : 'Leadership Profile'}
-                </div>
                 <h2 className="text-2xl sm:text-3xl font-black text-[#20223E] tracking-tight">
                   {isTamil ? 'திரு. APA. மணிகண்டகுமார்' : 'Mr. APA. Manikandakumar'}
                 </h2>
@@ -115,10 +112,6 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
               {isTamil ? (
                 // TAMIL CONTENT
                 <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed font-tamil">
-                  <p className="font-semibold text-slate-800">
-                    We The Leaders – Kinathukadavu (வீ த லீடர்ஸ்) அமைப்பின் முக்கிய முகமாகத் திகழ்பவர் திரு. APA. மணிகண்டகுமார்.
-                  </p>
-                  
                   <p>
                     அண்ணாமலை அவர்களின் வழிகாட்டுதலின்படி, கிணத்துக்கடவு, பொள்ளாச்சி மற்றும் கோயம்புத்தூர் மாவட்ட சுற்றுவட்டாரப் பகுதிகளில் இளைஞர்களை ஒன்றிணைத்து, சமூகப் பொறுப்புணர்வு, மக்கள் சேவை மற்றும் தலைமைத்துவச் சிந்தனைகளை வளர்ப்பதை நோக்கமாகக் கொண்டு செயல்பட்டு வருகிறார்.
                   </p>
@@ -165,7 +158,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
                 </p>
                 <h3 className="text-base sm:text-xl font-black text-white tracking-tight">
                   {isTamil
-                    ? 'நம் மண், நம் மக்கள், நம் பொறுப்பு!'
+                    ? '"மாறுவோம்; மாற்றுவோம்.."'
                     : 'Our Land, Our People, Our Responsibility!'}
                 </h3>
               </div>
