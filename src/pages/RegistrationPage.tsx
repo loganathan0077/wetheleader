@@ -7,7 +7,6 @@ import {
   User, 
   Phone, 
   Calendar, 
-  MapPin, 
   Briefcase, 
   Upload,
   CheckCircle2, 
@@ -17,7 +16,9 @@ import {
   HeartHandshake,
   Sparkles,
   Check,
-  Loader2
+  Loader2,
+  Plus,
+  Minus
 } from 'lucide-react';
 import { compressImageFile, isValidImageFile, formatFileSize } from '../utils/imageCompressor';
 
@@ -131,6 +132,26 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
 
   // Hidden file input for device gallery/files picker
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Accordion state: all four sections initially collapsed
+  const [expandedSections, setExpandedSections] = useState<{
+    personal: boolean;
+    additional: boolean;
+    volunteer: boolean;
+    skills: boolean;
+  }>({
+    personal: false,
+    additional: false,
+    volunteer: false,
+    skills: false,
+  });
+
+  const toggleSection = (section: keyof typeof expandedSections) => {
+    setExpandedSections(prev => ({
+      ...prev,
+      [section]: !prev[section],
+    }));
+  };
 
   // Preserve form draft across mobile app switches or memory reloads
   useEffect(() => {
@@ -411,13 +432,13 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
       <form onSubmit={handleSubmit} className="space-y-6">
         
         {/* ----------------------------------------------------------------- */}
-        {/* SECTION 1: MANDATORY INFORMATION                                  */}
+        {/* SECTION 1: MANDATORY INFORMATION (கட்டாய விவரங்கள்)              */}
         {/* ----------------------------------------------------------------- */}
         <div className="bg-white rounded-2xl shadow-sm border-2 border-[#91BD32]/40 p-5 sm:p-7">
           <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
             <h2 className="text-lg font-bold text-[#20223E] flex items-center gap-2">
               <span className="w-3 h-3 rounded-full bg-[#91BD32]" />
-              {t('mandatorySection')}
+              கட்டாய விவரங்கள்
             </h2>
             <span className="text-xs font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-full">
               {t('required')}
@@ -425,7 +446,7 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
           </div>
 
           <div className="space-y-5">
-            {/* Full Name */}
+            {/* 1. Full Name */}
             <div>
               <label className="block text-sm font-bold text-[#20223E] mb-1.5">
                 {t('fullNameLabel')} <span className="text-red-500">*</span>
@@ -452,7 +473,7 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
               )}
             </div>
 
-            {/* Mobile Number */}
+            {/* 2. Mobile Number */}
             <div>
               <label className="block text-sm font-bold text-[#20223E] mb-1.5">
                 {t('mobileLabel')} <span className="text-red-500">*</span>
@@ -483,562 +504,655 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
               </p>
             </div>
 
-            {/* Date of Birth (Mandatory for secure ID download and verification) */}
-            <div>
-              <label className="block text-sm font-bold text-[#20223E] mb-1.5">
-                {t('dobLabel')} <span className="text-red-500">*</span>
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                  <Calendar className="w-5 h-5" />
-                </div>
-                <input
-                  type="date"
-                  required
-                  value={formData.date_of_birth}
-                  onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
-                  className={`w-full pl-11 pr-4 py-3 text-base font-medium rounded-xl border bg-[#F5F7FA] focus:bg-white focus:outline-none focus:ring-2 transition-all ${
-                    fieldErrors.date_of_birth 
-                      ? 'border-red-400 focus:ring-red-300' 
-                      : 'border-slate-300 focus:ring-[#91BD32] focus:border-[#91BD32]'
-                  }`}
-                />
-              </div>
-              {fieldErrors.date_of_birth && (
-                <p className="mt-1 text-xs text-red-600 font-medium">{fieldErrors.date_of_birth}</p>
-              )}
-              <p className="mt-1 text-[11px] text-slate-500">
-                {language === 'ta' 
-                  ? 'அடையாள அட்டை பாதுகாப்பு மற்றும் பதிவிறக்க சரிபார்ப்பிற்கு தேவை.' 
-                  : 'Required for secure membership verification and ID card download.'}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* ----------------------------------------------------------------- */}
-        {/* SECTION 2: PERSONAL INFORMATION                                   */}
-        {/* ----------------------------------------------------------------- */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-            <h2 className="text-base font-bold text-[#20223E] flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#2878B9]" />
-              {t('personalInfoSection')}
-            </h2>
-            <span className="text-xs text-slate-400 font-medium">
-              {t('optional')}
-            </span>
-          </div>
-
-          {/* Profile Photo Upload with Automatic Compression */}
-          <div>
-            <label className="block text-sm font-semibold text-[#20223E] mb-2">
-              {t('photoLabel')}
-            </label>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-              <div className="w-20 h-20 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 flex items-center justify-center overflow-hidden relative flex-shrink-0">
-                {isCompressingPhoto ? (
-                  <div className="flex flex-col items-center justify-center p-2 text-center animate-pulse">
-                    <Loader2 className="w-6 h-6 text-[#91BD32] animate-spin" />
+            {/* 3. Date of Birth & 4. Gender Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* Date of Birth (Mandatory for secure ID download and verification) */}
+              <div>
+                <label className="block text-sm font-bold text-[#20223E] mb-1.5">
+                  {t('dobLabel')} <span className="text-red-500">*</span>
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                    <Calendar className="w-5 h-5" />
                   </div>
-                ) : photoPreview ? (
-                  <img src={photoPreview} alt="Profile Preview" className="w-full h-full object-cover" />
-                ) : (
-                  <User className="w-8 h-8 text-slate-400" />
-                )}
-              </div>
-              <div className="flex-1 space-y-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  {/* Single Upload Photo Button (Device Gallery / Files) */}
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    disabled={isCompressingPhoto || isUploadingPhoto || isSubmitting}
-                    className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer ${
-                      isCompressingPhoto 
-                        ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                        : 'bg-[#20223E] hover:bg-[#2878B9] active:bg-[#1a1b32] text-white'
-                    }`}
-                  >
-                    {isCompressingPhoto ? (
-                      <Loader2 className="w-4 h-4 text-white animate-spin" />
-                    ) : (
-                      <Upload className="w-4 h-4 text-[#91BD32]" />
-                    )}
-                    <span>
-                      {isCompressingPhoto 
-                        ? t('photoCompressing') 
-                        : photoPreview 
-                          ? (language === 'ta' ? 'மாற்று' : 'Change Photo') 
-                          : t('photoUploadBtn')}
-                    </span>
-                  </button>
-
-                  {/* Device File Input (Gallery on mobile, file picker on desktop) */}
                   <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/*"
-                    onChange={handlePhotoUpload}
-                    disabled={isCompressingPhoto || isUploadingPhoto || isSubmitting}
-                    className="hidden"
+                    type="date"
+                    required
+                    value={formData.date_of_birth}
+                    onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
+                    className={`w-full pl-11 pr-4 py-3 text-base font-medium rounded-xl border bg-[#F5F7FA] focus:bg-white focus:outline-none focus:ring-2 transition-all ${
+                      fieldErrors.date_of_birth 
+                        ? 'border-red-400 focus:ring-red-300' 
+                        : 'border-slate-300 focus:ring-[#91BD32] focus:border-[#91BD32]'
+                    }`}
                   />
-
-                  {photoPreview && !isCompressingPhoto && (
-                    <button
-                      type="button"
-                      onClick={removePhoto}
-                      className="text-xs font-semibold text-red-600 hover:underline px-2 py-1 cursor-pointer"
-                    >
-                      {t('photoRemoveBtn')}
-                    </button>
-                  )}
                 </div>
-
-                {/* Compressed Size Badge (Showing size before upload) */}
-                {photoStats && !isCompressingPhoto && (
-                  <div className="flex flex-wrap items-center gap-2 pt-1 animate-fadeIn">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                      <span>{t('photoCompressedBadge', { size: photoStats.compressedSize })}</span>
-                    </span>
-                    <span className="text-[11px] text-slate-500 font-medium">
-                      ({t('photoOriginalBadge', { size: photoStats.originalSize })} &bull; {t('photoSavedBadge', { ratio: photoStats.ratio })})
-                    </span>
-                  </div>
+                {fieldErrors.date_of_birth && (
+                  <p className="mt-1 text-xs text-red-600 font-medium">{fieldErrors.date_of_birth}</p>
                 )}
+                <p className="mt-1 text-[11px] text-slate-500">
+                  {language === 'ta' 
+                    ? 'அடையாள அட்டை பாதுகாப்பு மற்றும் பதிவிறக்க சரிபார்ப்பிற்கு தேவை.' 
+                    : 'Required for secure membership verification and ID card download.'}
+                </p>
+              </div>
 
-                {/* Validation / Compression Error */}
-                {photoError && (
-                  <p className="text-xs text-red-600 font-semibold flex items-center gap-1.5 pt-0.5 animate-fadeIn">
+              {/* 4. Gender (MANDATORY FIELD) */}
+              <div>
+                <label className="block text-sm font-bold text-[#20223E] mb-1.5">
+                  {t('genderLabel')} <span className="text-red-500">*</span>
+                </label>
+                <select
+                  required
+                  value={formData.gender}
+                  onChange={(e) => handleInputChange('gender', e.target.value)}
+                  className={`w-full px-3.5 py-3 text-base rounded-xl border ${
+                    fieldErrors.gender ? 'border-red-400 bg-red-50/40' : 'border-slate-300 bg-[#F5F7FA]'
+                  } focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32] transition-all`}
+                >
+                  <option value="">-- {t('genderSelect')} --</option>
+                  <option value="Male">{t('genderMale')}</option>
+                  <option value="Female">{t('genderFemale')}</option>
+                  <option value="Other">{t('genderOther')}</option>
+                </select>
+                {fieldErrors.gender && (
+                  <p className="mt-1 text-xs text-red-600 font-semibold flex items-center gap-1 animate-fadeIn">
                     <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
-                    <span>{photoError}</span>
+                    <span>{fieldErrors.gender}</span>
                   </p>
                 )}
-
-                <p className="text-[11px] text-slate-500">
-                  {t('photoUploadHint')} &bull; Auto-optimized to 20–50 KB for instant loading & clear ID cards.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Gender (MANDATORY FIELD) */}
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              {t('genderLabel')} <span className="text-red-500">*</span>
-            </label>
-            <select
-              value={formData.gender}
-              onChange={(e) => handleInputChange('gender', e.target.value)}
-              className={`w-full px-3.5 py-2.5 text-sm rounded-xl border ${
-                fieldErrors.gender ? 'border-red-400 bg-red-50/40' : 'border-slate-300 bg-[#F5F7FA]'
-              } focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32]`}
-            >
-              <option value="">-- {t('genderSelect')} --</option>
-              <option value="Male">{t('genderMale')}</option>
-              <option value="Female">{t('genderFemale')}</option>
-              <option value="Other">{t('genderOther')}</option>
-            </select>
-            {fieldErrors.gender && (
-              <p className="mt-1 text-xs text-red-600 font-semibold flex items-center gap-1 animate-fadeIn">
-                <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
-                <span>{fieldErrors.gender}</span>
-              </p>
-            )}
-          </div>
-        </div>
-
-        {/* ----------------------------------------------------------------- */}
-        {/* SECTION 3: ADDRESS INFORMATION                                    */}
-        {/* ----------------------------------------------------------------- */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-            <h2 className="text-base font-bold text-[#20223E] flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#E98A32]" />
-              {t('addressSection')}
-            </h2>
-          </div>
-
-          {/* Village Name & Street Name Grid (Village and Street are MANDATORY) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Village Name (MANDATORY FIELD) */}
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                {t('villageLabel')} <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                value={formData.village_name}
-                onChange={(e) => handleInputChange('village_name', e.target.value)}
-                placeholder={t('villagePlaceholder')}
-                className={`w-full px-3.5 py-2.5 text-sm rounded-xl border ${
-                  fieldErrors.village_name ? 'border-red-400 bg-red-50/40' : 'border-slate-300 bg-[#F5F7FA]'
-                } focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32]`}
-              />
-              {fieldErrors.village_name && (
-                <p className="mt-1 text-xs text-red-600 font-semibold flex items-center gap-1 animate-fadeIn">
-                  <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
-                  <span>{fieldErrors.village_name}</span>
-                </p>
-              )}
-              <p className="mt-1 text-[10px] text-slate-400">
-                {language === 'ta' ? 'தமிழ் அல்லது ஆங்கிலத்தில் எழுதலாம்' : 'Supports Tamil and English input'}
-              </p>
-            </div>
-
-            {/* Street Name (MANDATORY FIELD) */}
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                {t('streetLabel')} <span className="text-red-500">*</span>
-              </label>
-              <input
-                type="text"
-                value={formData.street_name}
-                onChange={(e) => handleInputChange('street_name', e.target.value)}
-                placeholder={t('streetPlaceholder')}
-                className={`w-full px-3.5 py-2.5 text-sm rounded-xl border ${
-                  fieldErrors.street_name ? 'border-red-400 bg-red-50/40' : 'border-slate-300 bg-[#F5F7FA]'
-                } focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32]`}
-              />
-              {fieldErrors.street_name && (
-                <p className="mt-1 text-xs text-red-600 font-semibold flex items-center gap-1 animate-fadeIn">
-                  <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
-                  <span>{fieldErrors.street_name}</span>
-                </p>
-              )}
-              <p className="mt-1 text-[10px] text-slate-400">
-                {language === 'ta' ? 'தெரு அல்லது பகுதி பெயர்' : 'Separate street / locality field'}
-              </p>
-            </div>
-          </div>
-
-          {/* Ward Number & District Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Ward Number */}
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                {t('wardLabel')}
-              </label>
-              <input
-                type="text"
-                value={formData.ward_number}
-                onChange={(e) => handleInputChange('ward_number', e.target.value)}
-                placeholder={t('wardPlaceholder')}
-                className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-[#F5F7FA] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32]"
-              />
-            </div>
-
-            {/* District (fixed to Coimbatore) */}
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                {t('districtLabel')}
-              </label>
-              <div className="relative">
-                <input
-                  type="text"
-                  readOnly
-                  value={t('defaultDistrict')}
-                  className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-slate-100 text-slate-600 font-semibold cursor-not-allowed"
-                />
-                <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 text-xs">
-                  (Fixed)
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Residential Address */}
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1">
-              {t('addressLabel')}
-            </label>
-            <textarea
-              rows={2}
-              value={formData.address}
-              onChange={(e) => handleInputChange('address', e.target.value)}
-              placeholder={t('addressPlaceholder')}
-              className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-[#F5F7FA] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32]"
-            />
-          </div>
-        </div>
-
-        {/* ----------------------------------------------------------------- */}
-        {/* SECTION 4: ADDITIONAL INFORMATION                                 */}
-        {/* ----------------------------------------------------------------- */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-            <h2 className="text-base font-bold text-[#20223E] flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#91BD32]" />
-              {t('additionalInfoSection')}
-            </h2>
-            <span className="text-xs text-slate-400 font-medium">
-              {t('optional')}
-            </span>
-          </div>
-
-          {/* Blood Group & Occupation Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Blood Group Dropdown */}
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                {t('bloodGroupLabel')}
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-red-500">
-                  <Droplet className="w-4 h-4" />
-                </div>
-                <select
-                  value={formData.blood_group}
-                  onChange={(e) => handleInputChange('blood_group', e.target.value)}
-                  className="w-full pl-9 pr-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-[#F5F7FA] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32]"
-                >
-                  <option value="">-- {t('bloodGroupSelect')} --</option>
-                  {BLOOD_GROUPS.map((bg) => (
-                    <option key={bg} value={bg}>
-                      {bg === 'Unknown' ? t('bloodGroupUnknown') : bg}
-                    </option>
-                  ))}
-                </select>
               </div>
             </div>
 
-            {/* Occupation */}
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                {t('occupationLabel')}
-              </label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                  <Briefcase className="w-4 h-4" />
-                </div>
-                <input
-                  type="text"
-                  value={formData.occupation}
-                  onChange={(e) => handleInputChange('occupation', e.target.value)}
-                  placeholder={t('occupationPlaceholder')}
-                  className="w-full pl-9 pr-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-[#F5F7FA] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32]"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Voter ID & Aadhaar (Protected Optional Fields) */}
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600">
-              <Lock className="w-3.5 h-3.5 text-[#2878B9]" />
-              <span>{language === 'ta' ? 'பாதுகாக்கப்பட்ட அடையாள ஆவணங்கள் (விருப்பத்தேர்வு)' : 'Protected Identification (Optional)'}</span>
-            </div>
-
+            {/* 5. Village Name & 6. Street Name Grid (Both MANDATORY) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Voter ID */}
+              {/* Village Name (MANDATORY FIELD) */}
               <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">
-                  {t('voterIdLabel')}
+                <label className="block text-sm font-bold text-[#20223E] mb-1.5">
+                  {t('villageLabel')} <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
-                  value={formData.voter_id_number}
-                  onChange={(e) => handleInputChange('voter_id_number', e.target.value.toUpperCase())}
-                  placeholder={t('voterIdPlaceholder')}
-                  className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32]"
+                  required
+                  value={formData.village_name}
+                  onChange={(e) => handleInputChange('village_name', e.target.value)}
+                  placeholder={t('villagePlaceholder')}
+                  className={`w-full px-3.5 py-3 text-base rounded-xl border ${
+                    fieldErrors.village_name ? 'border-red-400 bg-red-50/40' : 'border-slate-300 bg-[#F5F7FA]'
+                  } focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32] transition-all`}
                 />
-              </div>
-
-              {/* Aadhaar */}
-              <div>
-                <label className="block text-xs font-medium text-slate-600 mb-1">
-                  {t('aadhaarLabel')}
-                </label>
-                <input
-                  type="text"
-                  maxLength={12}
-                  value={formData.aadhaar_number}
-                  onChange={(e) => handleInputChange('aadhaar_number', e.target.value.replace(/\D/g, ''))}
-                  placeholder={t('aadhaarPlaceholder')}
-                  className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 ${
-                    fieldErrors.aadhaar_number ? 'border-red-400 focus:ring-red-200' : 'border-slate-300 focus:ring-[#91BD32]'
-                  }`}
-                />
-                {fieldErrors.aadhaar_number && (
-                  <p className="mt-1 text-[10px] text-red-600 font-medium">{fieldErrors.aadhaar_number}</p>
+                {fieldErrors.village_name && (
+                  <p className="mt-1 text-xs text-red-600 font-semibold flex items-center gap-1 animate-fadeIn">
+                    <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                    <span>{fieldErrors.village_name}</span>
+                  </p>
                 )}
-              </div>
-            </div>
-            <p className="text-[10px] text-slate-500 italic">
-              {language === 'ta' 
-                ? 'ஆதார் மற்றும் வாக்காளர் அட்டை எண்கள் விருப்பத்தேர்வுக்குரியவை, பாதுகாப்பாக வைக்கப்படும் மற்றும் பொது சுயவிவரங்களில் வெளியிடப்படாது.' 
-                : 'Aadhaar and Voter ID numbers are strictly optional, securely encrypted, and never exposed publicly.'}
-            </p>
-          </div>
-        </div>
-
-        {/* ----------------------------------------------------------------- */}
-        {/* SECTION 5: VOLUNTEER PARTICIPATION & COMMUNITY ENGAGEMENT         */}
-        {/* ----------------------------------------------------------------- */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-            <h2 className="text-base font-bold text-[#20223E] flex items-center gap-2">
-              <HeartHandshake className="w-5 h-5 text-[#91BD32]" />
-              {t('volunteerSectionTitle')}
-            </h2>
-            <span className="text-xs text-slate-400 font-medium">
-              {t('optional')}
-            </span>
-          </div>
-
-          <p className="text-xs text-slate-500">
-            {t('volunteerSectionSubtitle')}
-          </p>
-
-          <div className="space-y-5">
-            {/* Question 1: Volunteer Participation */}
-            <div>
-              <label className="block text-xs sm:text-sm font-bold text-slate-800 mb-2">
-                {t('volunteerWillingnessLabel')}
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                {[
-                  { value: 'Yes, I am interested.', label: t('volunteerOptYes'), color: 'hover:border-[#91BD32]' },
-                  { value: 'Maybe, depending on the activity.', label: t('volunteerOptMaybe'), color: 'hover:border-blue-400' },
-                  { value: 'No, not currently.', label: t('volunteerOptNo'), color: 'hover:border-slate-400' },
-                ].map((opt) => {
-                  const isSelected = formData.volunteer_willingness === opt.value;
-                  return (
-                    <label
-                      key={opt.value}
-                      className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-all ${
-                        isSelected 
-                          ? 'border-[#91BD32] bg-[#91BD32]/10 font-bold text-[#20223E] shadow-xs' 
-                          : `border-slate-200 bg-[#F5F7FA] text-slate-700 ${opt.color}`
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="volunteer_willingness"
-                        value={opt.value}
-                        checked={isSelected}
-                        onChange={() => handleInputChange('volunteer_willingness', opt.value)}
-                        className="mt-0.5 text-[#91BD32] focus:ring-[#91BD32]"
-                      />
-                      <span className="text-xs leading-snug">{opt.label}</span>
-                    </label>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Question 2: Blood Donation Willingness */}
-            <div>
-              <label className="block text-xs sm:text-sm font-bold text-slate-800 mb-2 flex items-center gap-1.5">
-                <Droplet className="w-4 h-4 text-red-500 flex-shrink-0" />
-                <span>{t('bloodDonationLabel')}</span>
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                {[
-                  { value: 'Yes, I am willing.', label: t('bloodDonationOptYes'), color: 'hover:border-red-400' },
-                  { value: 'Maybe in the future.', label: t('bloodDonationOptMaybe'), color: 'hover:border-amber-400' },
-                  { value: 'No.', label: t('bloodDonationOptNo'), color: 'hover:border-slate-400' },
-                ].map((opt) => {
-                  const isSelected = formData.blood_donation_willingness === opt.value;
-                  return (
-                    <label
-                      key={opt.value}
-                      className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-all ${
-                        isSelected 
-                          ? 'border-red-400 bg-red-50 font-bold text-[#20223E] shadow-xs' 
-                          : `border-slate-200 bg-[#F5F7FA] text-slate-700 ${opt.color}`
-                      }`}
-                    >
-                      <input
-                        type="radio"
-                        name="blood_donation_willingness"
-                        value={opt.value}
-                        checked={isSelected}
-                        onChange={() => handleInputChange('blood_donation_willingness', opt.value)}
-                        className="mt-0.5 text-red-500 focus:ring-red-400"
-                      />
-                      <span className="text-xs leading-snug">{opt.label}</span>
-                    </label>
-                  );
-                })}
+                <p className="mt-1 text-[11px] text-slate-500">
+                  {language === 'ta' ? 'தமிழ் அல்லது ஆங்கிலத்தில் எழுதலாம்' : 'Supports Tamil and English input'}
+                </p>
               </div>
 
-              {/* Medical Eligibility Disclaimer */}
-              <div className="mt-2.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 text-[11px] text-amber-900 leading-relaxed">
-                {t('bloodDonationDisclaimer')}
+              {/* Street Name (MANDATORY FIELD) */}
+              <div>
+                <label className="block text-sm font-bold text-[#20223E] mb-1.5">
+                  {t('streetLabel')} <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={formData.street_name}
+                  onChange={(e) => handleInputChange('street_name', e.target.value)}
+                  placeholder={t('streetPlaceholder')}
+                  className={`w-full px-3.5 py-3 text-base rounded-xl border ${
+                    fieldErrors.street_name ? 'border-red-400 bg-red-50/40' : 'border-slate-300 bg-[#F5F7FA]'
+                  } focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32] transition-all`}
+                />
+                {fieldErrors.street_name && (
+                  <p className="mt-1 text-xs text-red-600 font-semibold flex items-center gap-1 animate-fadeIn">
+                    <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                    <span>{fieldErrors.street_name}</span>
+                  </p>
+                )}
+                <p className="mt-1 text-[11px] text-slate-500">
+                  {language === 'ta' ? 'தெரு அல்லது பகுதி பெயர்' : 'Separate street / locality field'}
+                </p>
               </div>
             </div>
           </div>
         </div>
 
         {/* ----------------------------------------------------------------- */}
-        {/* SECTION 6: SKILLS & HOBBIES                                       */}
+        {/* ACCORDION 1: தனிப்பட்ட விவரங்கள்                                   */}
         {/* ----------------------------------------------------------------- */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-6">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-            <div>
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <button
+            type="button"
+            onClick={() => toggleSection('personal')}
+            aria-expanded={expandedSections.personal}
+            className="w-full flex items-center justify-between p-5 sm:p-6 text-left hover:bg-slate-50/70 transition-colors cursor-pointer"
+          >
+            <div className="pr-4">
               <h2 className="text-base font-bold text-[#20223E] flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#2878B9]" />
-                {t('skillsSectionTitle')}
+                <span className="w-2.5 h-2.5 rounded-full bg-[#2878B9] flex-shrink-0" />
+                <span>தனிப்பட்ட விவரங்கள்</span>
               </h2>
-              <p className="text-xs text-slate-500 mt-1">
-                {t('skillsSectionSubtitle')}
+              <p className="text-xs text-slate-500 mt-1 pl-4.5">
+                விரிவாக பார்க்க கிளிக் செய்யவும்
               </p>
             </div>
-            <span className="text-xs text-slate-400 font-medium">
-              {t('optional')}
-            </span>
-          </div>
+            <div className="flex items-center gap-2.5 flex-shrink-0">
+              <span className="text-xs text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full font-medium">
+                {t('optional')}
+              </span>
+              <span className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-[#20223E] transition-colors">
+                {expandedSections.personal ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+              </span>
+            </div>
+          </button>
 
-          {/* Categorized Checkbox Grid */}
-          <div className="space-y-5">
-            {SKILL_CATEGORIES.map((category) => (
-              <div key={category.id} className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <h3 className="text-xs font-black uppercase tracking-wider text-[#20223E] mb-3 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#91BD32]" />
-                  {t(category.categoryKey)}
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {category.skills.map((skill) => {
-                    const isChecked = formData.skills.includes(skill.id);
-                    return (
-                      <label
-                        key={skill.id}
-                        className={`flex items-center gap-2.5 p-2 rounded-lg border text-xs cursor-pointer transition-colors ${
-                          isChecked 
-                            ? 'bg-[#91BD32]/15 border-[#91BD32] text-[#20223E] font-semibold' 
-                            : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
-                        }`}
-                      >
+          <div
+            className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
+              expandedSections.personal ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+            }`}
+          >
+            <div className="overflow-hidden">
+              <div className="p-5 sm:p-7 pt-2 border-t border-slate-100 space-y-5">
+                {/* Profile Photo Upload with Automatic Compression */}
+                <div>
+                  <label className="block text-sm font-semibold text-[#20223E] mb-2">
+                    {t('photoLabel')}
+                  </label>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div className="w-20 h-20 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-300 flex items-center justify-center overflow-hidden relative flex-shrink-0">
+                      {isCompressingPhoto ? (
+                        <div className="flex flex-col items-center justify-center p-2 text-center animate-pulse">
+                          <Loader2 className="w-6 h-6 text-[#91BD32] animate-spin" />
+                        </div>
+                      ) : photoPreview ? (
+                        <img src={photoPreview} alt="Profile Preview" className="w-full h-full object-cover" />
+                      ) : (
+                        <User className="w-8 h-8 text-slate-400" />
+                      )}
+                    </div>
+                    <div className="flex-1 space-y-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {/* Single Upload Photo Button (Device Gallery / Files) */}
+                        <button
+                          type="button"
+                          onClick={() => fileInputRef.current?.click()}
+                          disabled={isCompressingPhoto || isUploadingPhoto || isSubmitting}
+                          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all shadow-xs cursor-pointer ${
+                            isCompressingPhoto 
+                              ? 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                              : 'bg-[#20223E] hover:bg-[#2878B9] active:bg-[#1a1b32] text-white'
+                          }`}
+                        >
+                          {isCompressingPhoto ? (
+                            <Loader2 className="w-4 h-4 text-white animate-spin" />
+                          ) : (
+                            <Upload className="w-4 h-4 text-[#91BD32]" />
+                          )}
+                          <span>
+                            {isCompressingPhoto 
+                              ? t('photoCompressing') 
+                              : photoPreview 
+                                ? (language === 'ta' ? 'மாற்று' : 'Change Photo') 
+                                : t('photoUploadBtn')}
+                          </span>
+                        </button>
+
+                        {/* Device File Input (Gallery on mobile, file picker on desktop) */}
                         <input
-                          type="checkbox"
-                          checked={isChecked}
-                          onChange={() => handleToggleSkill(skill.id)}
-                          className="w-4 h-4 rounded border-slate-300 text-[#91BD32] focus:ring-[#91BD32] accent-[#91BD32] cursor-pointer"
+                          ref={fileInputRef}
+                          type="file"
+                          accept="image/*"
+                          onChange={handlePhotoUpload}
+                          disabled={isCompressingPhoto || isUploadingPhoto || isSubmitting}
+                          className="hidden"
                         />
-                        <span className="flex-1 select-none">{t(skill.labelKey)}</span>
-                        {isChecked && <Check className="w-3.5 h-3.5 text-[#91BD32] flex-shrink-0" />}
-                      </label>
-                    );
-                  })}
+
+                        {photoPreview && !isCompressingPhoto && (
+                          <button
+                            type="button"
+                            onClick={removePhoto}
+                            className="text-xs font-semibold text-red-600 hover:underline px-2 py-1 cursor-pointer"
+                          >
+                            {t('photoRemoveBtn')}
+                          </button>
+                        )}
+                      </div>
+
+                      {/* Compressed Size Badge (Showing size before upload) */}
+                      {photoStats && !isCompressingPhoto && (
+                        <div className="flex flex-wrap items-center gap-2 pt-1 animate-fadeIn">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300">
+                            <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                            <span>{t('photoCompressedBadge', { size: photoStats.compressedSize })}</span>
+                          </span>
+                          <span className="text-[11px] text-slate-500 font-medium">
+                            ({t('photoOriginalBadge', { size: photoStats.originalSize })} &bull; {t('photoSavedBadge', { ratio: photoStats.ratio })})
+                          </span>
+                        </div>
+                      )}
+
+                      {/* Validation / Compression Error */}
+                      {photoError && (
+                        <p className="text-xs text-red-600 font-semibold flex items-center gap-1.5 pt-0.5 animate-fadeIn">
+                          <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                          <span>{photoError}</span>
+                        </p>
+                      )}
+
+                      <p className="text-[11px] text-slate-500">
+                        {t('photoUploadHint')} &bull; Auto-optimized to 20–50 KB for instant loading & clear ID cards.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Ward Number & District Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Ward Number */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      {t('wardLabel')}
+                    </label>
+                    <input
+                      type="text"
+                      value={formData.ward_number}
+                      onChange={(e) => handleInputChange('ward_number', e.target.value)}
+                      placeholder={t('wardPlaceholder')}
+                      className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-[#F5F7FA] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32]"
+                    />
+                  </div>
+
+                  {/* District (fixed to Coimbatore) */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      {t('districtLabel')}
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        readOnly
+                        value={t('defaultDistrict')}
+                        className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-slate-100 text-slate-600 font-semibold cursor-not-allowed"
+                      />
+                      <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400 text-xs">
+                        (Fixed)
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Residential Address */}
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1">
+                    {t('addressLabel')}
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={formData.address}
+                    onChange={(e) => handleInputChange('address', e.target.value)}
+                    placeholder={t('addressPlaceholder')}
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-[#F5F7FA] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32]"
+                  />
                 </div>
               </div>
-            ))}
+            </div>
           </div>
+        </div>
 
-          {/* Other Skills Free-text Field */}
-          <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">
-              {t('otherSkillsLabel')}
-            </label>
-            <input
-              type="text"
-              value={formData.other_skills}
-              onChange={(e) => handleInputChange('other_skills', e.target.value)}
-              placeholder={t('otherSkillsPlaceholder')}
-              className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-[#F5F7FA] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32]"
-            />
+        {/* ----------------------------------------------------------------- */}
+        {/* ACCORDION 2: கூடுதல் விவரங்கள் (விருப்பத்தேர்வு)                    */}
+        {/* ----------------------------------------------------------------- */}
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <button
+            type="button"
+            onClick={() => toggleSection('additional')}
+            aria-expanded={expandedSections.additional}
+            className="w-full flex items-center justify-between p-5 sm:p-6 text-left hover:bg-slate-50/70 transition-colors cursor-pointer"
+          >
+            <div className="pr-4">
+              <h2 className="text-base font-bold text-[#20223E] flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#91BD32] flex-shrink-0" />
+                <span>கூடுதல் விவரங்கள் (விருப்பத்தேர்வு)</span>
+              </h2>
+              <p className="text-xs text-slate-500 mt-1 pl-4.5">
+                விரிவாக பார்க்க கிளிக் செய்யவும்
+              </p>
+            </div>
+            <div className="flex items-center gap-2.5 flex-shrink-0">
+              <span className="text-xs text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full font-medium">
+                விருப்பத்தேர்வு
+              </span>
+              <span className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-[#20223E] transition-colors">
+                {expandedSections.additional ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+              </span>
+            </div>
+          </button>
+
+          <div
+            className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
+              expandedSections.additional ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+            }`}
+          >
+            <div className="overflow-hidden">
+              <div className="p-5 sm:p-7 pt-2 border-t border-slate-100 space-y-5">
+                {/* Blood Group & Occupation Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Blood Group Dropdown */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      {t('bloodGroupLabel')}
+                    </label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-red-500">
+                        <Droplet className="w-4 h-4" />
+                      </div>
+                      <select
+                        value={formData.blood_group}
+                        onChange={(e) => handleInputChange('blood_group', e.target.value)}
+                        className="w-full pl-9 pr-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-[#F5F7FA] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32]"
+                      >
+                        <option value="">-- {t('bloodGroupSelect')} --</option>
+                        {BLOOD_GROUPS.map((bg) => (
+                          <option key={bg} value={bg}>
+                            {bg === 'Unknown' ? t('bloodGroupUnknown') : bg}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Occupation */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1">
+                      {t('occupationLabel')}
+                    </label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                        <Briefcase className="w-4 h-4" />
+                      </div>
+                      <input
+                        type="text"
+                        value={formData.occupation}
+                        onChange={(e) => handleInputChange('occupation', e.target.value)}
+                        placeholder={t('occupationPlaceholder')}
+                        className="w-full pl-9 pr-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-[#F5F7FA] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32]"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Voter ID & Aadhaar (Protected Optional Fields) */}
+                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600">
+                    <Lock className="w-3.5 h-3.5 text-[#2878B9]" />
+                    <span>{language === 'ta' ? 'பாதுகாக்கப்பட்ட அடையாள ஆவணங்கள் (விருப்பத்தேர்வு)' : 'Protected Identification (Optional)'}</span>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {/* Voter ID */}
+                    <div>
+                      <label className="block text-xs font-medium text-slate-600 mb-1">
+                        {t('voterIdLabel')}
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.voter_id_number}
+                        onChange={(e) => handleInputChange('voter_id_number', e.target.value.toUpperCase())}
+                        placeholder={t('voterIdPlaceholder')}
+                        className="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32]"
+                      />
+                    </div>
+
+                    {/* Aadhaar */}
+                    <div>
+                      <label className="block text-xs font-medium text-slate-600 mb-1">
+                        {t('aadhaarLabel')}
+                      </label>
+                      <input
+                        type="text"
+                        maxLength={12}
+                        value={formData.aadhaar_number}
+                        onChange={(e) => handleInputChange('aadhaar_number', e.target.value.replace(/\D/g, ''))}
+                        placeholder={t('aadhaarPlaceholder')}
+                        className={`w-full px-3 py-2 text-xs rounded-lg border bg-white focus:outline-none focus:ring-2 ${
+                          fieldErrors.aadhaar_number ? 'border-red-400 focus:ring-red-200' : 'border-slate-300 focus:ring-[#91BD32]'
+                        }`}
+                      />
+                      {fieldErrors.aadhaar_number && (
+                        <p className="mt-1 text-[10px] text-red-600 font-medium">{fieldErrors.aadhaar_number}</p>
+                      )}
+                    </div>
+                  </div>
+                  <p className="text-[10px] text-slate-500 italic">
+                    {language === 'ta' 
+                      ? 'ஆதார் மற்றும் வாக்காளர் அட்டை எண்கள் விருப்பத்தேர்வுக்குரியவை, பாதுகாப்பாக வைக்கப்படும் மற்றும் பொது சுயவிவரங்களில் வெளியிடப்படாது.' 
+                      : 'Aadhaar and Voter ID numbers are strictly optional, securely encrypted, and never exposed publicly.'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ----------------------------------------------------------------- */}
+        {/* ACCORDION 3: தன்னார்வப் பங்கேற்பு மற்றும் சமூக ஈடுபாடு (விருப்பத்தேர்வு) */}
+        {/* ----------------------------------------------------------------- */}
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <button
+            type="button"
+            onClick={() => toggleSection('volunteer')}
+            aria-expanded={expandedSections.volunteer}
+            className="w-full flex items-center justify-between p-5 sm:p-6 text-left hover:bg-slate-50/70 transition-colors cursor-pointer"
+          >
+            <div className="pr-4">
+              <h2 className="text-base font-bold text-[#20223E] flex items-center gap-2">
+                <HeartHandshake className="w-5 h-5 text-[#91BD32] flex-shrink-0" />
+                <span>தன்னார்வப் பங்கேற்பு மற்றும் சமூக ஈடுபாடு (விருப்பத்தேர்வு)</span>
+              </h2>
+              <p className="text-xs text-slate-500 mt-1 pl-7">
+                விரிவாக பார்க்க கிளிக் செய்யவும்
+              </p>
+            </div>
+            <div className="flex items-center gap-2.5 flex-shrink-0">
+              <span className="text-xs text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full font-medium">
+                விருப்பத்தேர்வு
+              </span>
+              <span className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-[#20223E] transition-colors">
+                {expandedSections.volunteer ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+              </span>
+            </div>
+          </button>
+
+          <div
+            className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
+              expandedSections.volunteer ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+            }`}
+          >
+            <div className="overflow-hidden">
+              <div className="p-5 sm:p-7 pt-2 border-t border-slate-100 space-y-5">
+                <p className="text-xs text-slate-500">
+                  {t('volunteerSectionSubtitle')}
+                </p>
+
+                <div className="space-y-5">
+                  {/* Question 1: Volunteer Participation */}
+                  <div>
+                    <label className="block text-xs sm:text-sm font-bold text-slate-800 mb-2">
+                      {t('volunteerWillingnessLabel')}
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      {[
+                        { value: 'Yes, I am interested.', label: t('volunteerOptYes'), color: 'hover:border-[#91BD32]' },
+                        { value: 'Maybe, depending on the activity.', label: t('volunteerOptMaybe'), color: 'hover:border-blue-400' },
+                        { value: 'No, not currently.', label: t('volunteerOptNo'), color: 'hover:border-slate-400' },
+                      ].map((opt) => {
+                        const isSelected = formData.volunteer_willingness === opt.value;
+                        return (
+                          <label
+                            key={opt.value}
+                            className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-all ${
+                              isSelected 
+                                ? 'border-[#91BD32] bg-[#91BD32]/10 font-bold text-[#20223E] shadow-xs' 
+                                : `border-slate-200 bg-[#F5F7FA] text-slate-700 ${opt.color}`
+                            }`}
+                          >
+                            <input
+                              type="radio"
+                              name="volunteer_willingness"
+                              value={opt.value}
+                              checked={isSelected}
+                              onChange={() => handleInputChange('volunteer_willingness', opt.value)}
+                              className="mt-0.5 text-[#91BD32] focus:ring-[#91BD32]"
+                            />
+                            <span className="text-xs leading-snug">{opt.label}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Question 2: Blood Donation Willingness */}
+                  <div>
+                    <label className="block text-xs sm:text-sm font-bold text-slate-800 mb-2 flex items-center gap-1.5">
+                      <Droplet className="w-4 h-4 text-red-500 flex-shrink-0" />
+                      <span>{t('bloodDonationLabel')}</span>
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                      {[
+                        { value: 'Yes, I am willing.', label: t('bloodDonationOptYes'), color: 'hover:border-red-400' },
+                        { value: 'Maybe in the future.', label: t('bloodDonationOptMaybe'), color: 'hover:border-amber-400' },
+                        { value: 'No.', label: t('bloodDonationOptNo'), color: 'hover:border-slate-400' },
+                      ].map((opt) => {
+                        const isSelected = formData.blood_donation_willingness === opt.value;
+                        return (
+                          <label
+                            key={opt.value}
+                            className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-all ${
+                              isSelected 
+                                ? 'border-red-400 bg-red-50 font-bold text-[#20223E] shadow-xs' 
+                                : `border-slate-200 bg-[#F5F7FA] text-slate-700 ${opt.color}`
+                            }`}
+                          >
+                            <input
+                              type="radio"
+                              name="blood_donation_willingness"
+                              value={opt.value}
+                              checked={isSelected}
+                              onChange={() => handleInputChange('blood_donation_willingness', opt.value)}
+                              className="mt-0.5 text-red-500 focus:ring-red-400"
+                            />
+                            <span className="text-xs leading-snug">{opt.label}</span>
+                          </label>
+                        );
+                      })}
+                    </div>
+
+                    {/* Medical Eligibility Disclaimer */}
+                    <div className="mt-2.5 p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 text-[11px] text-amber-900 leading-relaxed">
+                      {t('bloodDonationDisclaimer')}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ----------------------------------------------------------------- */}
+        {/* ACCORDION 4: திறன்கள் மற்றும் பொழுதுபோக்குகள் (விருப்பத்தேர்வு)      */}
+        {/* ----------------------------------------------------------------- */}
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <button
+            type="button"
+            onClick={() => toggleSection('skills')}
+            aria-expanded={expandedSections.skills}
+            className="w-full flex items-center justify-between p-5 sm:p-6 text-left hover:bg-slate-50/70 transition-colors cursor-pointer"
+          >
+            <div className="pr-4">
+              <h2 className="text-base font-bold text-[#20223E] flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-[#2878B9] flex-shrink-0" />
+                <span>திறன்கள் மற்றும் பொழுதுபோக்குகள் (விருப்பத்தேர்வு)</span>
+              </h2>
+              <p className="text-xs text-slate-500 mt-1 pl-7">
+                விரிவாக பார்க்க கிளிக் செய்யவும்
+              </p>
+            </div>
+            <div className="flex items-center gap-2.5 flex-shrink-0">
+              <span className="text-xs text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full font-medium">
+                விருப்பத்தேர்வு
+              </span>
+              <span className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-[#20223E] transition-colors">
+                {expandedSections.skills ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+              </span>
+            </div>
+          </button>
+
+          <div
+            className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
+              expandedSections.skills ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+            }`}
+          >
+            <div className="overflow-hidden">
+              <div className="p-5 sm:p-7 pt-2 border-t border-slate-100 space-y-6">
+                <p className="text-xs text-slate-500">
+                  {t('skillsSectionSubtitle')}
+                </p>
+
+                {/* Categorized Checkbox Grid */}
+                <div className="space-y-5">
+                  {SKILL_CATEGORIES.map((category) => (
+                    <div key={category.id} className="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                      <h3 className="text-xs font-black uppercase tracking-wider text-[#20223E] mb-3 flex items-center gap-2">
+                        <span className="w-2 h-2 rounded-full bg-[#91BD32]" />
+                        {t(category.categoryKey)}
+                      </h3>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {category.skills.map((skill) => {
+                          const isChecked = formData.skills.includes(skill.id);
+                          return (
+                            <label
+                              key={skill.id}
+                              className={`flex items-center gap-2.5 p-2 rounded-lg border text-xs cursor-pointer transition-colors ${
+                                isChecked 
+                                  ? 'bg-[#91BD32]/15 border-[#91BD32] text-[#20223E] font-semibold' 
+                                  : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'
+                              }`}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={isChecked}
+                                onChange={() => handleToggleSkill(skill.id)}
+                                className="w-4 h-4 rounded border-slate-300 text-[#91BD32] focus:ring-[#91BD32] accent-[#91BD32] cursor-pointer"
+                              />
+                              <span className="flex-1 select-none">{t(skill.labelKey)}</span>
+                              {isChecked && <Check className="w-3.5 h-3.5 text-[#91BD32] flex-shrink-0" />}
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Other Skills Free-text Field */}
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                    {t('otherSkillsLabel')}
+                  </label>
+                  <input
+                    type="text"
+                    value={formData.other_skills}
+                    onChange={(e) => handleInputChange('other_skills', e.target.value)}
+                    placeholder={t('otherSkillsPlaceholder')}
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 bg-[#F5F7FA] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32]"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 

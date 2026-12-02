@@ -53,7 +53,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
           </div>
           <h1 className="text-2xl sm:text-4xl font-black text-[#20223E] tracking-tight leading-tight font-sans">
             {isTamil 
-              ? 'திரு. APA. மணிகண்டகுமார் – நாம் தி லீடர்ஸ், கிணத்துக்கடவு' 
+              ? 'திரு. APA. மணிகண்டகுமார் – வீ த லீடர்ஸ், கிணத்துக்கடவு' 
               : 'APA Manikandakumar – We The Leaders, Kinathukadavu'}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 font-medium flex items-center justify-center gap-1">
@@ -116,7 +116,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
                 // TAMIL CONTENT
                 <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed font-tamil">
                   <p className="font-semibold text-slate-800">
-                    We The Leaders – Kinathukadavu (நாம் தி லீடர்ஸ்) அமைப்பின் முக்கிய முகமாகத் திகழ்பவர் திரு. APA. மணிகண்டகுமார்.
+                    We The Leaders – Kinathukadavu (வீ த லீடர்ஸ்) அமைப்பின் முக்கிய முகமாகத் திகழ்பவர் திரு. APA. மணிகண்டகுமார்.
                   </p>
                   
                   <p>

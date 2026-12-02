@@ -31,7 +31,7 @@ export function getOrganizationSchema(socialLinks: string[] = []): object {
     name: 'We The Leaders',
     alternateName: [
       'We The Leaders Kinathukadavu',
-      'நாம் தி லீடர்ஸ்',
+      'வீ த லீடர்ஸ்',
       'நாம் தி லீடர்',
       'நாம் தி லீடர் கிணத்துக்கடவு'
     ],

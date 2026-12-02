@@ -149,7 +149,21 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
             </button>
 
             {/* Right: Desktop Navigation, Language Switcher & Hamburger Menu */}
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-3">
+              {/* Mobile-only Direct About Us Button */}
+              <button
+                onClick={() => onNavigate('about')}
+                className={`md:hidden px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors flex items-center gap-1 whitespace-nowrap flex-shrink-0 cursor-pointer ${
+                  currentView === 'about'
+                    ? 'bg-[#91BD32] text-[#20223E]'
+                    : 'text-slate-200 hover:text-white bg-white/10 hover:bg-white/20'
+                }`}
+                title={language === 'ta' ? 'எங்களைப் பற்றி' : 'About Us'}
+              >
+                <Info className="w-3.5 h-3.5 flex-shrink-0" />
+                <span>{language === 'ta' ? 'எங்களைப் பற்றி' : 'About Us'}</span>
+              </button>
+
               {/* Quick Navigation (Desktop Only - Hidden on Mobile) */}
               <nav className="hidden md:flex items-center gap-1 sm:gap-2">
                 <button

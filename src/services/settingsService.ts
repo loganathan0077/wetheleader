@@ -136,7 +136,7 @@ export const DEFAULT_SETTINGS: WebsiteSettings = {
   social_links: DEFAULT_SOCIAL_LINKS,
   seo_title: 'We The Leaders Kinathukadavu | Youth Leadership & Social Service',
   seo_description: 'We The Leaders is a youth leadership and social service organisation in Kinathukadavu, Coimbatore, Tamil Nadu, focused on community development and positive social change.',
-  seo_keywords: 'We The Leaders, We The Leaders Kinathukadavu, APA Manikandakumar, We The Leaders Coimbatore, We The Leaders Pollachi, Social service organisation in Kinathukadavu, Youth leadership organisation in Coimbatore, நாம் தி லீடர்ஸ் கிணத்துக்கடவு',
+  seo_keywords: 'We The Leaders, We The Leaders Kinathukadavu, APA Manikandakumar, We The Leaders Coimbatore, We The Leaders Pollachi, Social service organisation in Kinathukadavu, Youth leadership organisation in Coimbatore, வீ த லீடர்ஸ் கிணத்துக்கடவு',
   seo_og_image: 'https://wetheleader.online/we-the-leader-logo.jpg',
   seo_google_verification: '',
 };

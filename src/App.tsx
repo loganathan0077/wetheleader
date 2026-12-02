@@ -209,7 +209,7 @@ export const AppContent: React.FC = () => {
             'Community service in Kinathukadavu',
             'Youth development in Pollachi',
             'Social activities in Coimbatore',
-            'நாம் தி லீடர்ஸ் கிணத்துக்கடவு',
+            'வீ த லீடர்ஸ் கிணத்துக்கடவு',
             'கிணத்துக்கடவு சமூக சேவை அமைப்பு',
             'கிணத்துக்கடவு இளைஞர் அமைப்பு',
             'கோயம்புத்தூர் சமூக சேவை',
@@ -234,7 +234,7 @@ export const AppContent: React.FC = () => {
             'Community service in Kinathukadavu',
             'Youth development in Pollachi',
             'திரு APA மணிகண்டகுமார்',
-            'நாம் தி லீடர்ஸ் கிணத்துக்கடவு'
+            'வீ த லீடர்ஸ் கிணத்துக்கடவு'
           ]}
           canonicalUrl="https://wetheleader.online/about"
           ogImage="https://wetheleader.online/apa-manikandakumar.jpg"
@@ -256,7 +256,7 @@ export const AppContent: React.FC = () => {
             'volunteer registration Kinathukadavu',
             'youth membership Coimbatore',
             'social service volunteer Pollachi',
-            'உறுப்பினர் பதிவு நாம் தி லீடர்ஸ்'
+            'உறுப்பினர் பதிவு வீ த லீடர்ஸ்'
           ]}
           canonicalUrl="https://wetheleader.online/register"
           breadcrumbs={[

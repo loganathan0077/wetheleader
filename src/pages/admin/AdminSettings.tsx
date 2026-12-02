@@ -1224,7 +1224,7 @@ ON CONFLICT (key) DO NOTHING;
                   type="text"
                   value={settings.seo_keywords || ''}
                   onChange={e => handleTextChange('seo_keywords', e.target.value)}
-                  placeholder="We The Leaders, Kinathukadavu, APA Manikandakumar, Coimbatore, Youth Leadership, நாம் தி லீடர்ஸ்"
+                  placeholder="We The Leaders, Kinathukadavu, APA Manikandakumar, Coimbatore, Youth Leadership, வீ த லீடர்ஸ்"
                   className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#91BD32] text-[#20223E]"
                 />
                 <p className="text-[11px] text-slate-500 mt-1.5">
