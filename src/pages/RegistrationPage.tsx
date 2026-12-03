@@ -821,7 +821,7 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
             <div className="flex-1 min-w-0">
               <h2 className="text-base font-bold text-[#20223E] flex items-start sm:items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#91BD32] flex-shrink-0 mt-1.5 sm:mt-0" />
-                <span className="break-words">கூடுதல் விவரங்கள் (விருப்பத்தேர்வு)</span>
+                <span className="break-words">கூடுதல் விவரங்கள்</span>
               </h2>
               <div className="mt-1.5 md:hidden">
                 <span className="inline-block text-xs text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full font-medium">
@@ -961,7 +961,7 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
             <div className="flex-1 min-w-0">
               <h2 className="text-base font-bold text-[#20223E] flex items-start sm:items-center gap-2">
                 <HeartHandshake className="w-5 h-5 text-[#91BD32] flex-shrink-0 mt-0.5 sm:mt-0" />
-                <span className="break-words">தன்னார்வப் பங்கேற்பு மற்றும் சமூக ஈடுபாடு (விருப்பத்தேர்வு)</span>
+                <span className="break-words">தன்னார்வப் பங்கேற்பு மற்றும் சமூக ஈடுபாடு</span>
               </h2>
               <div className="mt-1.5 md:hidden">
                 <span className="inline-block text-xs text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full font-medium">
@@ -1090,7 +1090,7 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
             <div className="flex-1 min-w-0">
               <h2 className="text-base font-bold text-[#20223E] flex items-start sm:items-center gap-2">
                 <Sparkles className="w-5 h-5 text-[#2878B9] flex-shrink-0 mt-0.5 sm:mt-0" />
-                <span className="break-words">திறன்கள் மற்றும் பொழுதுபோக்குகள் (விருப்பத்தேர்வு)</span>
+                <span className="break-words">திறன்கள் மற்றும் பொழுதுபோக்குகள்</span>
               </h2>
               <div className="mt-1.5 md:hidden">
                 <span className="inline-block text-xs text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full font-medium">
