@@ -629,22 +629,27 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
             type="button"
             onClick={() => toggleSection('personal')}
             aria-expanded={expandedSections.personal}
-            className="w-full flex items-center justify-between p-5 sm:p-6 text-left hover:bg-slate-50/70 transition-colors cursor-pointer"
+            className="w-full flex items-start md:items-center justify-between gap-3 p-4 sm:p-6 text-left hover:bg-slate-50/70 transition-colors cursor-pointer"
           >
-            <div className="pr-4">
-              <h2 className="text-base font-bold text-[#20223E] flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#2878B9] flex-shrink-0" />
-                <span>தனிப்பட்ட விவரங்கள்</span>
+            <div className="flex-1 min-w-0">
+              <h2 className="text-base font-bold text-[#20223E] flex items-start sm:items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#2878B9] flex-shrink-0 mt-1.5 sm:mt-0" />
+                <span className="break-words">தனிப்பட்ட விவரங்கள்</span>
               </h2>
-              <p className="text-xs text-slate-500 mt-1 pl-4.5">
+              <div className="mt-1.5 md:hidden">
+                <span className="inline-block text-xs text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full font-medium">
+                  {t('optional')}
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 mt-1.5 pl-4.5">
                 விரிவாக பார்க்க கிளிக் செய்யவும்
               </p>
             </div>
             <div className="flex items-center gap-2.5 flex-shrink-0">
-              <span className="text-xs text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full font-medium">
+              <span className="hidden md:inline-block text-xs text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full font-medium">
                 {t('optional')}
               </span>
-              <span className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-[#20223E] transition-colors">
+              <span className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-[#20223E] transition-colors flex-shrink-0">
                 {expandedSections.personal ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
               </span>
             </div>
@@ -811,22 +816,27 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
             type="button"
             onClick={() => toggleSection('additional')}
             aria-expanded={expandedSections.additional}
-            className="w-full flex items-center justify-between p-5 sm:p-6 text-left hover:bg-slate-50/70 transition-colors cursor-pointer"
+            className="w-full flex items-start md:items-center justify-between gap-3 p-4 sm:p-6 text-left hover:bg-slate-50/70 transition-colors cursor-pointer"
           >
-            <div className="pr-4">
-              <h2 className="text-base font-bold text-[#20223E] flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#91BD32] flex-shrink-0" />
-                <span>கூடுதல் விவரங்கள் (விருப்பத்தேர்வு)</span>
+            <div className="flex-1 min-w-0">
+              <h2 className="text-base font-bold text-[#20223E] flex items-start sm:items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#91BD32] flex-shrink-0 mt-1.5 sm:mt-0" />
+                <span className="break-words">கூடுதல் விவரங்கள் (விருப்பத்தேர்வு)</span>
               </h2>
-              <p className="text-xs text-slate-500 mt-1 pl-4.5">
+              <div className="mt-1.5 md:hidden">
+                <span className="inline-block text-xs text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full font-medium">
+                  விருப்பத்தேர்வு
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 mt-1.5 pl-4.5">
                 விரிவாக பார்க்க கிளிக் செய்யவும்
               </p>
             </div>
             <div className="flex items-center gap-2.5 flex-shrink-0">
-              <span className="text-xs text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full font-medium">
+              <span className="hidden md:inline-block text-xs text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full font-medium">
                 விருப்பத்தேர்வு
               </span>
-              <span className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-[#20223E] transition-colors">
+              <span className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-[#20223E] transition-colors flex-shrink-0">
                 {expandedSections.additional ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
               </span>
             </div>
@@ -946,22 +956,27 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
             type="button"
             onClick={() => toggleSection('volunteer')}
             aria-expanded={expandedSections.volunteer}
-            className="w-full flex items-center justify-between p-5 sm:p-6 text-left hover:bg-slate-50/70 transition-colors cursor-pointer"
+            className="w-full flex items-start md:items-center justify-between gap-3 p-4 sm:p-6 text-left hover:bg-slate-50/70 transition-colors cursor-pointer"
           >
-            <div className="pr-4">
-              <h2 className="text-base font-bold text-[#20223E] flex items-center gap-2">
-                <HeartHandshake className="w-5 h-5 text-[#91BD32] flex-shrink-0" />
-                <span>தன்னார்வப் பங்கேற்பு மற்றும் சமூக ஈடுபாடு (விருப்பத்தேர்வு)</span>
+            <div className="flex-1 min-w-0">
+              <h2 className="text-base font-bold text-[#20223E] flex items-start sm:items-center gap-2">
+                <HeartHandshake className="w-5 h-5 text-[#91BD32] flex-shrink-0 mt-0.5 sm:mt-0" />
+                <span className="break-words">தன்னார்வப் பங்கேற்பு மற்றும் சமூக ஈடுபாடு (விருப்பத்தேர்வு)</span>
               </h2>
-              <p className="text-xs text-slate-500 mt-1 pl-7">
+              <div className="mt-1.5 md:hidden">
+                <span className="inline-block text-xs text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full font-medium">
+                  விருப்பத்தேர்வு
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 mt-1.5 pl-7">
                 விரிவாக பார்க்க கிளிக் செய்யவும்
               </p>
             </div>
             <div className="flex items-center gap-2.5 flex-shrink-0">
-              <span className="text-xs text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full font-medium">
+              <span className="hidden md:inline-block text-xs text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full font-medium">
                 விருப்பத்தேர்வு
               </span>
-              <span className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-[#20223E] transition-colors">
+              <span className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-[#20223E] transition-colors flex-shrink-0">
                 {expandedSections.volunteer ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
               </span>
             </div>
@@ -1070,22 +1085,27 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
             type="button"
             onClick={() => toggleSection('skills')}
             aria-expanded={expandedSections.skills}
-            className="w-full flex items-center justify-between p-5 sm:p-6 text-left hover:bg-slate-50/70 transition-colors cursor-pointer"
+            className="w-full flex items-start md:items-center justify-between gap-3 p-4 sm:p-6 text-left hover:bg-slate-50/70 transition-colors cursor-pointer"
           >
-            <div className="pr-4">
-              <h2 className="text-base font-bold text-[#20223E] flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#2878B9] flex-shrink-0" />
-                <span>திறன்கள் மற்றும் பொழுதுபோக்குகள் (விருப்பத்தேர்வு)</span>
+            <div className="flex-1 min-w-0">
+              <h2 className="text-base font-bold text-[#20223E] flex items-start sm:items-center gap-2">
+                <Sparkles className="w-5 h-5 text-[#2878B9] flex-shrink-0 mt-0.5 sm:mt-0" />
+                <span className="break-words">திறன்கள் மற்றும் பொழுதுபோக்குகள் (விருப்பத்தேர்வு)</span>
               </h2>
-              <p className="text-xs text-slate-500 mt-1 pl-7">
+              <div className="mt-1.5 md:hidden">
+                <span className="inline-block text-xs text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full font-medium">
+                  விருப்பத்தேர்வு
+                </span>
+              </div>
+              <p className="text-xs text-slate-500 mt-1.5 pl-7">
                 விரிவாக பார்க்க கிளிக் செய்யவும்
               </p>
             </div>
             <div className="flex items-center gap-2.5 flex-shrink-0">
-              <span className="text-xs text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full font-medium">
+              <span className="hidden md:inline-block text-xs text-slate-600 bg-slate-100 px-2.5 py-1 rounded-full font-medium">
                 விருப்பத்தேர்வு
               </span>
-              <span className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-[#20223E] transition-colors">
+              <span className="w-8 h-8 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-[#20223E] transition-colors flex-shrink-0">
                 {expandedSections.skills ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
               </span>
             </div>
