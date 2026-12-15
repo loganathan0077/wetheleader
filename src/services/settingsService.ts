@@ -428,8 +428,9 @@ export const settingsService = {
     }
 
     try {
+      const channelName = `realtime_website_settings_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
       const channel = supabase
-        .channel('realtime_website_settings')
+        .channel(channelName)
         .on(
           'postgres_changes',
           { event: '*', schema: 'public', table: 'website_settings' },

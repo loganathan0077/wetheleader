@@ -337,6 +337,34 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
     }
 
     setErrors(nextErrors);
+
+    const fieldOrder = [
+      'full_name',
+      'mobile_number',
+      'email',
+      'village',
+      'other_village',
+      'street_area',
+      'category',
+      'title',
+      'description',
+      'privacy_consent',
+    ];
+    const firstErrorKey = fieldOrder.find((key) => Boolean(nextErrors[key]));
+    if (firstErrorKey) {
+      requestAnimationFrame(() => {
+        const el =
+          document.getElementById(`complaint-field-${firstErrorKey}`) ||
+          document.getElementById(firstErrorKey);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => {
+            el.focus({ preventScroll: true });
+          }, 250);
+        }
+      });
+    }
+
     return Object.keys(nextErrors).length === 0;
   };
 
@@ -720,6 +748,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                     id="cmp_full_name"
                     type="text"
                     required
+                    aria-invalid={!!errors.full_name}
                     value={formData.full_name}
                     onChange={(e) => handleFieldChange('full_name', e.target.value)}
                     placeholder={isTamil ? 'உங்கள் முழுப் பெயர்' : 'Enter your full name'}
@@ -743,6 +772,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                       inputMode="numeric"
                       required
                       maxLength={13}
+                      aria-invalid={!!errors.mobile_number}
                       value={formData.mobile_number}
                       onChange={(e) => handleFieldChange('mobile_number', e.target.value)}
                       placeholder="10-digit mobile number"
@@ -762,6 +792,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                   <input
                     id="cmp_email"
                     type="email"
+                    aria-invalid={!!errors.email}
                     value={formData.email}
                     onChange={(e) => handleFieldChange('email', e.target.value)}
                     placeholder="example@email.com"
@@ -780,6 +811,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                   <select
                     id="cmp_village"
                     required
+                    aria-invalid={!!errors.village}
                     value={formData.village}
                     onChange={(e) => handleFieldChange('village', e.target.value)}
                     className={`w-full h-11 px-3.5 rounded-xl border text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32] ${
@@ -807,6 +839,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                       id="cmp_other_village"
                       type="text"
                       required
+                      aria-invalid={!!errors.other_village}
                       value={formData.other_village}
                       onChange={(e) => handleFieldChange('other_village', e.target.value)}
                       placeholder={isTamil ? 'உங்கள் ஊர் பெயரை உள்ளிடவும்' : 'Enter your village or town name'}
@@ -842,6 +875,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                     id="cmp_street"
                     type="text"
                     required
+                    aria-invalid={!!errors.street_area}
                     value={formData.street_area}
                     onChange={(e) => handleFieldChange('street_area', e.target.value)}
                     placeholder={isTamil ? 'தெரு பெயர் / பகுதி' : 'Enter street or area name'}
@@ -872,6 +906,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                   <select
                     id="cmp_category"
                     required
+                    aria-invalid={!!errors.category}
                     value={formData.category}
                     onChange={(e) => handleFieldChange('category', e.target.value)}
                     className={`w-full px-3.5 py-2.5 rounded-xl border text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#91BD32] font-tamil ${
@@ -898,6 +933,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                     type="text"
                     required
                     maxLength={200}
+                    aria-invalid={!!errors.title}
                     value={formData.title}
                     onChange={(e) => handleFieldChange('title', e.target.value)}
                     placeholder={isTamil ? 'உங்கள் புகாரைச் சுருக்கமாகத் தலைப்பிடவும்' : 'Brief summary of your complaint'}
@@ -918,6 +954,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                     required
                     rows={5}
                     maxLength={5000}
+                    aria-invalid={!!errors.description}
                     value={formData.description}
                     onChange={(e) => handleFieldChange('description', e.target.value)}
                     placeholder={
@@ -1128,6 +1165,8 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                   >
                     <input
                       type="checkbox"
+                      id="complaint-field-privacy_consent"
+                      aria-invalid={!!errors.privacy_consent}
                       checked={formData.privacy_consent}
                       onChange={(e) => handleFieldChange('privacy_consent', e.target.checked)}
                       className="mt-1 w-4 h-4 rounded text-[#91BD32] focus:ring-[#91BD32] cursor-pointer flex-shrink-0"
