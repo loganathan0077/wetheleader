@@ -6,15 +6,18 @@ Allow: /
 Allow: /about
 Allow: /register
 Allow: /download-id
+Allow: /complaints
+Allow: /privacy
 Allow: /logo.svg
 Allow: /we-the-leader-logo.jpg
 Allow: /apa-manikandakumar.jpg
 Allow: /community-group.jpg
 Allow: /community-activities.jpg
 
-# Protect administrative portal and private verification queries
+# Protect administrative portal and private verification/tracking queries
 Disallow: /admin
 Disallow: /admin/
+Disallow: /complaints/track
 Disallow: /*?verify=*
 Disallow: /*?action=download-id*
 

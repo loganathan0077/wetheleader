@@ -62,4 +62,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wetheleader.online/download-id" />
   </url>
 
+  <!-- 5. Public Grievances / Complaints Portal -->
+  <url>
+    <loc>https://wetheleader.online/complaints</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://wetheleader.online/complaints" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://wetheleader.online/complaints" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wetheleader.online/complaints" />
+  </url>
+
 </urlset>

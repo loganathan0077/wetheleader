@@ -9,7 +9,8 @@ import {
   CreditCard, 
   User, 
   Info, 
-  MapPin 
+  MapPin,
+  Megaphone 
 } from 'lucide-react';
 import { settingsService, WebsiteSettings, buildWhatsAppUrl, SETTINGS_UPDATED_EVENT } from '../services/settingsService';
 import { SocialIcons } from './SocialIcons';
@@ -193,6 +194,19 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
                 </button>
 
                 <button
+                  onClick={() => onNavigate('complaints')}
+                  className={`p-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
+                    currentView === 'complaints' || currentView === 'complaints/track'
+                      ? 'bg-[#E98A32] text-white'
+                      : 'text-slate-200 hover:text-white hover:bg-white/10'
+                  }`}
+                  title={language === 'ta' ? 'மக்கள் குறைகள்' : 'Public Grievances'}
+                >
+                  <Megaphone className="w-4 h-4" />
+                  <span className="hidden sm:inline">{language === 'ta' ? 'மக்கள் குறைகள்' : 'Public Grievances'}</span>
+                </button>
+
+                <button
                   onClick={() => onNavigate('register')}
                   className={`px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-extrabold transition-colors flex items-center gap-1 sm:gap-1.5 cursor-pointer ${
                     currentView === 'register'
@@ -351,6 +365,21 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
                 <span>{language === 'ta' ? 'உறுப்பினர் பதிவு' : 'Register Now'}</span>
               </button>
             </div>
+
+            <button
+              onClick={() => {
+                onNavigate('complaints');
+                setMenuOpen(false);
+              }}
+              className={`w-full py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                currentView === 'complaints' || currentView === 'complaints/track'
+                  ? 'bg-[#E98A32] text-white shadow-xs'
+                  : 'bg-orange-50 hover:bg-orange-100 text-[#20223E] border border-[#E98A32]/40'
+              }`}
+            >
+              <Megaphone className="w-4 h-4 text-[#E98A32]" />
+              <span>{language === 'ta' ? 'மக்கள் குறைகள் (Public Grievances)' : 'Public Grievances / மக்கள் குறைகள்'}</span>
+            </button>
           </div>
 
           {/* SECTION 1: MEMBERSHIP */}

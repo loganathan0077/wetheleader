@@ -15,7 +15,8 @@ import {
   ChevronRight,
   HeartHandshake,
   ExternalLink,
-  Globe
+  Globe,
+  Megaphone
 } from 'lucide-react';
 import { getPublicSiteUrl } from '../utils/subdomain';
 
@@ -35,6 +36,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ activeTab, onTabChange
     { id: 'dashboard', label: t('menuDashboard'), icon: LayoutDashboard },
     { id: 'all-members', label: t('menuAllMembers'), icon: Users },
     { id: 'volunteers', label: t('menuVolunteers'), icon: HeartHandshake },
+    { id: 'complaints', label: language === 'ta' ? 'மக்கள் குறைகள்' : 'Public Grievances', icon: Megaphone },
     { id: 'add-member', label: t('menuAddMember'), icon: UserPlus },
     { id: 'reports', label: t('menuReports'), icon: FileText },
     { id: 'excel-export', label: t('menuExcelExport'), icon: FileSpreadsheet },

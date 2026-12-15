@@ -105,7 +105,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           {/* Links & Admin Access */}
-          <div className="flex flex-col sm:flex-row items-center justify-center md:justify-end gap-3 text-xs">
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-2.5 sm:gap-3 text-xs">
             <button
               onClick={() => onNavigate('about')}
               className="text-slate-300 hover:text-white font-medium transition-colors cursor-pointer"
@@ -114,10 +114,24 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </button>
             <span className="hidden sm:inline text-slate-500">•</span>
             <button
+              onClick={() => onNavigate('complaints')}
+              className="text-[#E98A32] font-semibold hover:underline cursor-pointer"
+            >
+              Public Grievances
+            </button>
+            <span className="hidden sm:inline text-slate-500">•</span>
+            <button
               onClick={() => onNavigate('register')}
               className="text-[#91BD32] font-semibold hover:underline cursor-pointer"
             >
               {t('navRegister')}
+            </button>
+            <span className="hidden sm:inline text-slate-500">•</span>
+            <button
+              onClick={() => onNavigate('privacy')}
+              className="text-slate-300 hover:text-white font-medium transition-colors cursor-pointer"
+            >
+              Privacy Policy
             </button>
             <span className="hidden sm:inline text-slate-500">•</span>
             <a

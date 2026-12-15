@@ -8,11 +8,15 @@ import { RegistrationPage } from './pages/RegistrationPage';
 import { RegistrationSuccessPage } from './pages/RegistrationSuccessPage';
 import { DownloadIdCardPage } from './pages/DownloadIdCardPage';
 import { AboutUsPage } from './pages/AboutUsPage';
+import { ComplaintsPage } from './pages/ComplaintsPage';
+import { ComplaintTrackPage } from './pages/ComplaintTrackPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { AdminLoginPage } from './pages/admin/AdminLoginPage';
 import { AdminLayout } from './components/AdminLayout';
 import { AdminDashboard } from './pages/admin/AdminDashboard';
 import { MemberManagement } from './pages/admin/MemberManagement';
 import { VolunteerDirectory } from './pages/admin/VolunteerDirectory';
+import { ComplaintManagement } from './pages/admin/ComplaintManagement';
 import { ReportsExportPage } from './pages/admin/ReportsExportPage';
 import { AdminSettings } from './pages/admin/AdminSettings';
 import { Member } from './types';
@@ -28,6 +32,7 @@ export const AppContent: React.FC = () => {
   const { language } = useLanguage();
   const [adminTab, setAdminTab] = useState('dashboard');
   const [selectedMemberForDetail, setSelectedMemberForDetail] = useState<Member | null>(null);
+  const [trackPrefill, setTrackPrefill] = useState<{ number: string; mobile: string }>({ number: '', mobile: '' });
 
   // Check if current host is the admin subdomain (admin.wetheleader.online)
   const isAdminDomain = isAdminHost();
@@ -46,8 +51,13 @@ export const AppContent: React.FC = () => {
   // Sync tab with URL hash or pathname for admin subdomain persistence on page refresh
   useEffect(() => {
     if (isAdminDomain && typeof window !== 'undefined') {
+      const pathname = window.location.pathname.toLowerCase().replace(/\/$/, '');
+      if (pathname === '/admin/complaints') {
+        setAdminTab('complaints');
+        return;
+      }
       const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
-      const validTabs = ['dashboard', 'all-members', 'volunteers', 'add-member', 'reports', 'excel-export', 'settings'];
+      const validTabs = ['dashboard', 'all-members', 'volunteers', 'complaints', 'add-member', 'reports', 'excel-export', 'settings'];
       if (hash && validTabs.includes(hash)) {
         setAdminTab(hash);
       }
@@ -97,6 +107,12 @@ export const AppContent: React.FC = () => {
 
       if (pathname === '/about' || view === 'about' || hash === '#about' || hash === '#about-us') {
         setCurrentView('about');
+      } else if (pathname === '/complaints/track' || view === 'complaints/track' || hash === '#complaints/track') {
+        setCurrentView('complaints/track');
+      } else if (pathname === '/complaints' || view === 'complaints' || hash === '#complaints') {
+        setCurrentView('complaints');
+      } else if (pathname === '/privacy' || view === 'privacy' || hash === '#privacy') {
+        setCurrentView('privacy');
       } else if (pathname === '/register' || view === 'register' || hash === '#register') {
         setCurrentView('register');
       } else if (pathname === '/download-id' || action === 'download-id' || hash === '#download-id') {
@@ -170,6 +186,9 @@ export const AppContent: React.FC = () => {
         )}
         {adminTab === 'volunteers' && (
           <VolunteerDirectory />
+        )}
+        {adminTab === 'complaints' && (
+          <ComplaintManagement />
         )}
         {adminTab === 'add-member' && (
           <MemberManagement />
@@ -288,6 +307,42 @@ export const AppContent: React.FC = () => {
         />
       )}
 
+      {currentView === 'complaints' && (
+        <SEOHead
+          title="மக்கள் குறைகள் மற்றும் புகார் பதிவு | We The Leaders"
+          description="கிணத்துக்கடவு மற்றும் சுற்றுவட்டாரப் பகுதிகளில் உள்ள குடிநீர், சாலை, தெருவிளக்கு, சுகாதாரம் மற்றும் பொதுமக்கள் நலன் சார்ந்த பிரச்சினைகளை We The Leaders இணையதளத்தில் பதிவு செய்யுங்கள்."
+          keywords={[
+            'மக்கள் குறைகள்',
+            'புகார் பதிவு கிணத்துக்கடவு',
+            'We The Leaders Public Grievances',
+            'Kinathukadavu civic issues',
+            'Coimbatore community complaints',
+          ]}
+          canonicalUrl="https://wetheleader.online/complaints"
+          breadcrumbs={[
+            { name: 'Home', url: '/' },
+            { name: 'மக்கள் குறைகள் (Public Grievances)', url: '/complaints' },
+          ]}
+        />
+      )}
+
+      {currentView === 'complaints/track' && (
+        <SEOHead
+          title="புகார் நிலை கண்காணிப்பு | We The Leaders"
+          description="Track your public grievance status securely with We The Leaders Kinathukadavu."
+          canonicalUrl="https://wetheleader.online/complaints/track"
+          noindex={true}
+        />
+      )}
+
+      {currentView === 'privacy' && (
+        <SEOHead
+          title="Privacy Policy & Data Retention | We The Leaders"
+          description="Privacy notice and data retention policy for We The Leaders Kinathukadavu public grievance and membership portal."
+          canonicalUrl="https://wetheleader.online/privacy"
+        />
+      )}
+
       <Header 
         currentView={currentView} 
         onNavigate={(view) => navigateToView(view)} 
@@ -303,6 +358,52 @@ export const AppContent: React.FC = () => {
             }}
             onDownloadIdClick={() => {
               navigateToView('download-id');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onComplaintsClick={() => {
+              navigateToView('complaints');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
+
+        {currentView === 'complaints' && (
+          <ComplaintsPage
+            onTrackClick={(num, mob) => {
+              setTrackPrefill({ number: num || '', mobile: mob || '' });
+              navigateToView('complaints/track');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onHomeClick={() => {
+              navigateToView('home');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onPrivacyClick={() => {
+              navigateToView('privacy');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
+
+        {currentView === 'complaints/track' && (
+          <ComplaintTrackPage
+            initialComplaintNumber={trackPrefill.number}
+            initialMobileNumber={trackPrefill.mobile}
+            onBackToComplaints={() => {
+              navigateToView('complaints');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
+
+        {currentView === 'privacy' && (
+          <PrivacyPolicyPage
+            onBackClick={() => {
+              navigateToView('home');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onComplaintsClick={() => {
+              navigateToView('complaints');
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           />

@@ -18,16 +18,18 @@ import {
   CreditCard,
   MessageCircle,
   Phone,
-  User
+  User,
+  Megaphone
 } from 'lucide-react';
 
 interface HomePageProps {
   onRegisterClick: () => void;
   onDownloadIdClick?: () => void;
+  onComplaintsClick?: () => void;
   onAdminClick?: () => void;
 }
 
-export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadIdClick }) => {
+export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadIdClick, onComplaintsClick }) => {
   const { t, language } = useLanguage();
 
   const isTamil = language === 'ta';
@@ -587,6 +589,41 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
               </div>
             </div>
 
+          </div>
+        </section>
+      )}
+
+      {/* =========================================================================
+          5B. PUBLIC GRIEVANCES / COMPLAINTS QUICK-ACCESS SECTION
+         ========================================================================= */}
+      {onComplaintsClick && (
+        <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
+          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border-2 border-[#E98A32]/40 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex items-start gap-4 text-left">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-orange-50 text-[#E98A32] flex items-center justify-center flex-shrink-0 border border-orange-200">
+                <Megaphone className="w-6 h-6 sm:w-7 sm:h-7" />
+              </div>
+              <div>
+                <span className="text-[11px] font-black tracking-wider uppercase text-[#E98A32] block font-tamil">
+                  {isTamil ? 'மக்கள் குறைதீர்ப்பு மையம்' : 'PUBLIC GRIEVANCE PORTAL'}
+                </span>
+                <h2 className="text-xl sm:text-2xl font-black text-[#20223E] font-tamil mt-0.5">
+                  உங்கள் பகுதியில் ஏதேனும் பிரச்சினையா?
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1.5 font-tamil leading-relaxed max-w-xl">
+                  சாலை, குடிநீர், தெருவிளக்கு, சுகாதாரம் அல்லது பொதுமக்கள் நலன் சார்ந்த பிரச்சினைகளை எங்களிடம் பதிவு செய்யுங்கள்.
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={onComplaintsClick}
+              className="w-full md:w-auto px-6 py-3.5 rounded-xl bg-[#E98A32] hover:bg-[#d87a22] text-white font-black text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer font-tamil"
+            >
+              <span>மக்கள் குறைகளைப் பதிவு செய்யுங்கள்</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
         </section>
       )}
