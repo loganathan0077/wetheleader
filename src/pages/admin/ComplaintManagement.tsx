@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { supabase, isSupabaseConfigured } from '../../lib/supabase';
 import {
   Complaint,
   ComplaintAttachment,
@@ -86,8 +87,11 @@ export const ComplaintManagement: React.FC = () => {
   const [newVillageEn, setNewVillageEn] = useState('');
   const [newVillageTa, setNewVillageTa] = useState('');
 
+  const [loadError, setLoadError] = useState<string | null>(null);
+
   const loadAll = async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       const [cmpList, teamList, coordList, villageList] = await Promise.all([
         complaintService.getAllComplaintsAdmin(),
@@ -99,6 +103,8 @@ export const ComplaintManagement: React.FC = () => {
       setTeams(teamList);
       setCoordinators(coordList);
       setVillages(villageList);
+    } catch (err: any) {
+      setLoadError(err?.message || 'Failed to load complaints from database.');
     } finally {
       setLoading(false);
     }
@@ -106,6 +112,22 @@ export const ComplaintManagement: React.FC = () => {
 
   useEffect(() => {
     loadAll();
+
+    if (!isSupabaseConfigured || !supabase) return;
+    const channel = supabase
+      .channel('wtl_complaints_admin_realtime')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'wtl_complaints' },
+        () => {
+          void loadAll();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      void supabase?.removeChannel(channel);
+    };
   }, []);
 
   const stats = useMemo(() => complaintService.computeStats(complaints), [complaints]);

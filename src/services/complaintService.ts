@@ -33,8 +33,11 @@ export const ALLOWED_ATTACHMENT_TYPES = [
   'video/quicktime',
 ];
 
-export const MAX_ATTACHMENT_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
-export const MAX_ATTACHMENTS_PER_COMPLAINT = 5;
+export const MAX_PHOTO_SIZE_BYTES = 1 * 1024 * 1024; // 1 MB
+export const MAX_VIDEO_SIZE_BYTES = 3 * 1024 * 1024; // 3 MB
+export const MAX_PHOTOS_PER_COMPLAINT = 5;
+export const MAX_VIDEOS_PER_COMPLAINT = 1;
+export const MAX_ATTACHMENTS_PER_COMPLAINT = MAX_PHOTOS_PER_COMPLAINT + MAX_VIDEOS_PER_COMPLAINT;
 
 export function normalizeIndianMobile(raw: string): string {
   let digits = (raw || '').replace(/\D/g, '');
@@ -57,11 +60,14 @@ export function sanitizeText(input: string, maxLen = 5000): string {
 }
 
 export function validateAttachmentFile(file: File): string | null {
+  const isVideo = file.type.startsWith('video/');
   if (!ALLOWED_ATTACHMENT_TYPES.includes(file.type)) {
-    return `${file.name}: Unsupported file type. Allowed: JPG, PNG, WebP, MP4, WebM.`;
+    return `${file.name}: Unsupported file type. Allowed: JPG, PNG, WebP, MP4, MOV.`;
   }
-  if (file.size <= 0 || file.size > MAX_ATTACHMENT_SIZE_BYTES) {
-    return `${file.name}: File size exceeds 10MB limit.`;
+  const maxBytes = isVideo ? MAX_VIDEO_SIZE_BYTES : MAX_PHOTO_SIZE_BYTES;
+  const maxLabel = isVideo ? '3 MB' : '1 MB';
+  if (file.size <= 0 || file.size > maxBytes) {
+    return `${file.name}: Compressed file size exceeds ${maxLabel} limit.`;
   }
   return null;
 }
@@ -419,8 +425,21 @@ export const complaintService = {
         .order('created_at', { ascending: false });
 
       if (error) {
-        console.error('Error fetching complaints:', error.message);
-        return [];
+        // Fallback without foreign-key join in case relationship/RLS on teams blocks the join
+        const { data: plainData, error: plainError } = await supabase
+          .from('wtl_complaints')
+          .select('*')
+          .order('created_at', { ascending: false });
+
+        if (plainError) {
+          console.error('Error fetching complaints:', plainError.message);
+          throw new Error(plainError.message || 'Failed to load complaints.');
+        }
+
+        return (plainData || []).map((row: any) => ({
+          ...row,
+          assigned_team_name: null,
+        }));
       }
 
       return (data || []).map((row: any) => ({

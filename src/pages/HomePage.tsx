@@ -486,6 +486,75 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
       {/* =========================================================================
           5. HOMEPAGE CONTACT SECTION: CONTACT KINATHUKADAVU ADMIN & WHATSAPP
          ========================================================================= */}
+      {/* =========================================================================
+          5A. PUBLIC GRIEVANCES / COMPLAINTS QUICK-ACCESS SECTION
+         ========================================================================= */}
+      {onComplaintsClick && (
+        <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
+          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border-2 border-[#E98A32]/40 flex flex-col md:flex-row items-center gap-6 md:gap-10">
+            {/* Illustration: Citizen reporting civic issue on smartphone */}
+            <div className="w-40 h-40 sm:w-48 sm:h-48 flex-shrink-0 rounded-2xl bg-gradient-to-br from-orange-50 via-amber-50/60 to-blue-50 border border-[#E98A32]/20 flex items-center justify-center p-4">
+              <svg viewBox="0 0 180 180" className="w-full h-full" aria-hidden="true">
+                {/* Background civic circle */}
+                <circle cx="90" cy="90" r="76" fill="#FFF7ED" stroke="#FDBA74" strokeWidth="2" />
+                {/* Smartphone frame */}
+                <rect x="54" y="28" width="72" height="124" rx="14" fill="#20223E" />
+                <rect x="60" y="38" width="60" height="104" rx="8" fill="#FFFFFF" />
+                <rect x="78" y="32" width="24" height="3" rx="1.5" fill="#64748B" />
+                {/* Report header inside phone */}
+                <rect x="66" y="45" width="48" height="14" rx="4" fill="#E98A32" />
+                <circle cx="74" cy="52" r="3" fill="#FFFFFF" />
+                <rect x="80" y="50" width="26" height="4" rx="2" fill="#FFFFFF" />
+                {/* Issue lines inside phone */}
+                <rect x="66" y="66" width="48" height="22" rx="4" fill="#F1F5F9" stroke="#CBD5E1" strokeWidth="1" />
+                <rect x="71" y="72" width="28" height="4" rx="2" fill="#20223E" />
+                <rect x="71" y="79" width="36" height="3" rx="1.5" fill="#64748B" />
+                {/* Green check / submit bar */}
+                <rect x="66" y="95" width="48" height="16" rx="5" fill="#91BD32" />
+                <path d="M84 103l3 3 6-6" fill="none" stroke="#20223E" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                {/* Megaphone badge */}
+                <circle cx="132" cy="52" r="18" fill="#2878B9" stroke="#FFFFFF" strokeWidth="3" />
+                <path d="M125 54v-4l10-4v12l-10-4zm12-2h3" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                {/* Community support badge */}
+                <circle cx="46" cy="126" r="16" fill="#91BD32" stroke="#FFFFFF" strokeWidth="3" />
+                <circle cx="46" cy="122" r="3.5" fill="#20223E" />
+                <path d="M39 132c0-3.5 3-5.5 7-5.5s7 2 7 5.5" fill="none" stroke="#20223E" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            </div>
+
+            {/* Content & CTA */}
+            <div className="flex-1 text-center md:text-left space-y-4">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 text-[#E98A32] border border-orange-200 text-[11px] font-black tracking-wider uppercase font-tamil">
+                <Megaphone className="w-3.5 h-3.5" />
+                <span>{isTamil ? 'மக்கள் குறைதீர்ப்பு மையம்' : 'PUBLIC GRIEVANCE PORTAL'}</span>
+              </div>
+
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#20223E] font-tamil leading-snug">
+                உங்கள் பகுதியில் ஏதேனும் பிரச்சினையா?
+              </h2>
+
+              <p className="text-xs sm:text-sm text-slate-600 font-tamil leading-relaxed max-w-xl mx-auto md:mx-0">
+                சாலை, குடிநீர், தெருவிளக்கு, சுகாதாரம் அல்லது பொதுமக்கள் நலன் சார்ந்த பிரச்சினைகளை எங்களிடம் பதிவு செய்யுங்கள்.
+              </p>
+
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={onComplaintsClick}
+                  className="w-full md:w-auto px-6 py-3.5 rounded-xl bg-[#E98A32] hover:bg-[#d87a22] text-white font-black text-sm shadow-md hover:shadow-lg transition-all inline-flex items-center justify-center gap-2 cursor-pointer font-tamil"
+                >
+                  <span>மக்கள் குறைகளைப் பதிவு செய்யுங்கள்</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* =========================================================================
+          5B. CONTACT US & WHATSAPP SUPPORT SECTION
+         ========================================================================= */}
       {settings.show_contact_section && (
         <section id="contact" className="py-12 sm:py-16 bg-[#F5F7FA] border-t border-slate-200">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -589,41 +658,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
               </div>
             </div>
 
-          </div>
-        </section>
-      )}
-
-      {/* =========================================================================
-          5B. PUBLIC GRIEVANCES / COMPLAINTS QUICK-ACCESS SECTION
-         ========================================================================= */}
-      {onComplaintsClick && (
-        <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
-          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border-2 border-[#E98A32]/40 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-start gap-4 text-left">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-orange-50 text-[#E98A32] flex items-center justify-center flex-shrink-0 border border-orange-200">
-                <Megaphone className="w-6 h-6 sm:w-7 sm:h-7" />
-              </div>
-              <div>
-                <span className="text-[11px] font-black tracking-wider uppercase text-[#E98A32] block font-tamil">
-                  {isTamil ? 'மக்கள் குறைதீர்ப்பு மையம்' : 'PUBLIC GRIEVANCE PORTAL'}
-                </span>
-                <h2 className="text-xl sm:text-2xl font-black text-[#20223E] font-tamil mt-0.5">
-                  உங்கள் பகுதியில் ஏதேனும் பிரச்சினையா?
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-600 mt-1.5 font-tamil leading-relaxed max-w-xl">
-                  சாலை, குடிநீர், தெருவிளக்கு, சுகாதாரம் அல்லது பொதுமக்கள் நலன் சார்ந்த பிரச்சினைகளை எங்களிடம் பதிவு செய்யுங்கள்.
-                </p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={onComplaintsClick}
-              className="w-full md:w-auto px-6 py-3.5 rounded-xl bg-[#E98A32] hover:bg-[#d87a22] text-white font-black text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer font-tamil"
-            >
-              <span>மக்கள் குறைகளைப் பதிவு செய்யுங்கள்</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
           </div>
         </section>
       )}

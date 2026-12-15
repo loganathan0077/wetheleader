@@ -10,9 +10,16 @@ import {
 import {
   complaintService,
   isValidIndianMobile,
-  MAX_ATTACHMENTS_PER_COMPLAINT,
-  validateAttachmentFile,
+  MAX_PHOTOS_PER_COMPLAINT,
+  MAX_VIDEOS_PER_COMPLAINT,
 } from '../services/complaintService';
+import {
+  compressImage,
+  compressVideo,
+  formatFileSize,
+  SUPPORTED_IMAGE_TYPES,
+  SUPPORTED_VIDEO_TYPES,
+} from '../utils/mediaCompression';
 import {
   Megaphone,
   FilePlus2,
@@ -36,6 +43,7 @@ import {
   Image as ImageIcon,
   Film,
   Info,
+  RefreshCw,
 } from 'lucide-react';
 
 interface ComplaintsPageProps {
@@ -70,7 +78,23 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
 
   const [villages, setVillages] = useState<ComplaintVillage[]>([]);
   const [formData, setFormData] = useState<ComplaintFormData>(INITIAL_FORM);
-  const [files, setFiles] = useState<File[]>([]);
+  interface AttachmentItem {
+    id: string;
+    kind: 'photo' | 'video';
+    file: File | null;
+    originalName: string;
+    status: 'compressing' | 'done' | 'error';
+    progress: number;
+    previewUrl?: string;
+    error?: string;
+  }
+
+  const [attachments, setAttachments] = useState<AttachmentItem[]>([]);
+  const replaceInputRef = useRef<HTMLInputElement | null>(null);
+  const replaceTargetIdRef = useRef<string | null>(null);
+  const files = attachments
+    .filter((a): a is AttachmentItem & { file: File } => a.status === 'done' && a.file !== null)
+    .map((a) => a.file);
   const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -105,26 +129,47 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
     if (submitError) setSubmitError(null);
   };
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selected = Array.from(e.target.files || []);
-    if (!selected.length) return;
-
-    const nextFiles = [...files];
+  const processAndAddFiles = async (selected: File[], replaceId?: string) => {
+    let photoCount = attachments.filter((a) => a.kind === 'photo' && a.id !== replaceId).length;
+    let videoCount = attachments.filter((a) => a.kind === 'video' && a.id !== replaceId).length;
     let fileErr = '';
 
+    const toProcess: { id: string; kind: 'photo' | 'video'; raw: File }[] = [];
+
     for (const file of selected) {
-      if (nextFiles.length >= MAX_ATTACHMENTS_PER_COMPLAINT) {
+      const isImage = SUPPORTED_IMAGE_TYPES.includes(file.type);
+      const isVideo = SUPPORTED_VIDEO_TYPES.includes(file.type);
+
+      if (!isImage && !isVideo) {
         fileErr = isTamil
-          ? `அதிகபட்சம் ${MAX_ATTACHMENTS_PER_COMPLAINT} கோப்புகள் மட்டுமே இணைக்க முடியும்.`
-          : `Maximum ${MAX_ATTACHMENTS_PER_COMPLAINT} attachments allowed.`;
+          ? `${file.name}: ஆதரிக்கப்படாத கோப்பு வகை. (JPG, PNG, WebP, MP4, MOV மட்டும்).`
+          : `${file.name}: Unsupported file type. Allowed: JPG, PNG, WebP, MP4, MOV.`;
         break;
       }
-      const err = validateAttachmentFile(file);
-      if (err) {
-        fileErr = err;
-        break;
+
+      if (isImage) {
+        if (photoCount >= MAX_PHOTOS_PER_COMPLAINT) {
+          fileErr = isTamil
+            ? `அதிகபட்சம் ${MAX_PHOTOS_PER_COMPLAINT} புகைப்படங்கள் மட்டுமே இணைக்க முடியும்.`
+            : `Maximum ${MAX_PHOTOS_PER_COMPLAINT} photos allowed.`;
+          break;
+        }
+        photoCount += 1;
+      } else {
+        if (videoCount >= MAX_VIDEOS_PER_COMPLAINT) {
+          fileErr = isTamil
+            ? 'ஒரு வீடியோ மட்டுமே இணைக்க முடியும்.'
+            : 'Only 1 video is allowed per complaint.';
+          break;
+        }
+        videoCount += 1;
       }
-      nextFiles.push(file);
+
+      toProcess.push({
+        id: replaceId || `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        kind: isImage ? 'photo' : 'video',
+        raw: file,
+      });
     }
 
     if (fileErr) {
@@ -136,12 +181,98 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
         return next;
       });
     }
-    setFiles(nextFiles);
-    e.target.value = '';
+
+    if (!toProcess.length) return;
+
+    // Add placeholders in compressing state
+    setAttachments((prev) => {
+      const base = replaceId
+        ? prev.filter((a) => {
+            if (a.id === replaceId && a.previewUrl) URL.revokeObjectURL(a.previewUrl);
+            return a.id !== replaceId;
+          })
+        : prev;
+      return [
+        ...base,
+        ...toProcess.map((item) => ({
+          id: item.id,
+          kind: item.kind,
+          file: null,
+          originalName: item.raw.name,
+          status: 'compressing' as const,
+          progress: 5,
+        })),
+      ];
+    });
+
+    // Process sequentially to avoid memory spikes on mobile
+    for (const item of toProcess) {
+      try {
+        const onProgress = (pct: number) => {
+          setAttachments((prev) =>
+            prev.map((a) => (a.id === item.id ? { ...a, progress: pct } : a))
+          );
+        };
+        const compressed =
+          item.kind === 'photo'
+            ? await compressImage(item.raw, onProgress)
+            : await compressVideo(item.raw, onProgress);
+
+        const previewUrl = URL.createObjectURL(compressed);
+        setAttachments((prev) =>
+          prev.map((a) =>
+            a.id === item.id
+              ? {
+                  ...a,
+                  file: compressed,
+                  status: 'done',
+                  progress: 100,
+                  previewUrl,
+                  error: undefined,
+                }
+              : a
+          )
+        );
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Compression failed';
+        setAttachments((prev) =>
+          prev.map((a) =>
+            a.id === item.id
+              ? { ...a, status: 'error', progress: 0, error: msg }
+              : a
+          )
+        );
+      }
+    }
   };
 
-  const removeFile = (index: number) => {
-    setFiles((prev) => prev.filter((_, i) => i !== index));
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selected = Array.from(e.target.files || []);
+    e.target.value = '';
+    if (!selected.length) return;
+    void processAndAddFiles(selected);
+  };
+
+  const handleReplaceClick = (id: string) => {
+    replaceTargetIdRef.current = id;
+    replaceInputRef.current?.click();
+  };
+
+  const handleReplaceFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selected = Array.from(e.target.files || []);
+    e.target.value = '';
+    const targetId = replaceTargetIdRef.current;
+    replaceTargetIdRef.current = null;
+    if (!selected.length || !targetId) return;
+    void processAndAddFiles([selected[0]], targetId);
+  };
+
+  const removeAttachment = (id: string) => {
+    setAttachments((prev) => {
+      const target = prev.find((a) => a.id === id);
+      if (target?.previewUrl) URL.revokeObjectURL(target.previewUrl);
+      return prev.filter((a) => a.id !== id);
+    });
   };
 
   const validateForm = (): boolean => {
@@ -237,7 +368,10 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
         setSubmittedMobile(formData.mobile_number);
         setSubmissionResult(res.data);
         setFormData(INITIAL_FORM);
-        setFiles([]);
+        attachments.forEach((a) => {
+          if (a.previewUrl) URL.revokeObjectURL(a.previewUrl);
+        });
+        setAttachments([]);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         setSubmitError(
@@ -279,7 +413,9 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
               <CheckCircle2 className="w-10 h-10" />
             </div>
             <h1 className="text-2xl sm:text-3xl font-black font-tamil leading-snug">
-              உங்கள் புகார் வெற்றிகரமாகப் பதிவு செய்யப்பட்டது!
+              {isTamil
+                ? 'உங்கள் புகார் வெற்றிகரமாகப் பதிவு செய்யப்பட்டது!'
+                : 'Your complaint has been registered successfully!'}
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-xl mx-auto font-tamil leading-relaxed">
               தங்கள் புகாரை எங்களிடம் பதிவு செய்ததற்கு நன்றி. உங்கள் புகார் எங்களால் ஆய்வு செய்யப்பட்டு, அதன் நிலை தொடர்பான தகவல்கள் வழங்கப்படும்.
@@ -356,7 +492,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 className="w-full py-3.5 px-4 rounded-xl bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer font-tamil"
               >
                 <SearchCheck className="w-4 h-4" />
-                <span>புகார் நிலையைப் பார்க்கவும்</span>
+                <span>{isTamil ? 'புகார் நிலையைப் பார்க்கவும்' : 'Track Complaint Status'}</span>
               </button>
 
               <button
@@ -365,7 +501,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 className="w-full py-3.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#20223E] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer font-tamil"
               >
                 <Home className="w-4 h-4" />
-                <span>முகப்புப் பக்கத்திற்குச் செல்லவும்</span>
+                <span>{isTamil ? 'முகப்புப் பக்கத்திற்குச் செல்லவும்' : 'Go to Home'}</span>
               </button>
             </div>
           </div>
@@ -386,11 +522,11 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
             <div className="flex flex-wrap items-center justify-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#91BD32]/20 text-[#20223E] text-xs font-black tracking-wider uppercase font-tamil">
                 <Megaphone className="w-3.5 h-3.5 text-[#91BD32]" />
-                <span>மக்கள் குறைதீர்ப்பு மையம்</span>
+                <span>{isTamil ? 'மக்கள் குறைதீர்ப்பு மையம்' : 'Public Grievance Portal'}</span>
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#20223E] text-white text-xs font-bold tracking-wide font-tamil">
                 <MapPin className="w-3.5 h-3.5 text-[#E98A32]" />
-                <span>நம் மண், நம் மக்கள், நம் பொறுப்பு!</span>
+                <span>{isTamil ? 'நம் மண், நம் மக்கள், நம் பொறுப்பு!' : 'Our Land, Our People, Our Responsibility!'}</span>
               </span>
             </div>
 
@@ -398,11 +534,11 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
               className="font-black text-[#20223E] font-tamil tracking-tight leading-[1.35] pt-1 pb-1"
               style={{ fontSize: 'clamp(24px, 3vw, 40px)' }}
             >
-              மக்கள் குறைகளைப் பதிவு செய்யுங்கள்
+              {isTamil ? 'மக்கள் குறைகளைப் பதிவு செய்யுங்கள்' : 'Register Public Grievances'}
             </h1>
 
             <p className="text-base sm:text-xl font-extrabold text-[#E98A32] font-tamil">
-              உங்கள் குரல் – எங்கள் கவனம்!
+              {isTamil ? 'உங்கள் குரல் – எங்கள் கவனம்!' : 'Your Voice – Our Priority!'}
             </p>
 
             <div className="text-xs sm:text-base text-slate-600 max-w-3xl mx-auto space-y-2 leading-relaxed font-tamil">
@@ -410,7 +546,9 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 உங்கள் பகுதி மற்றும் கிராமங்களில் உள்ள பொதுப் பிரச்சினைகள், அடிப்படை வசதிகள் குறைபாடுகள் மற்றும் மக்கள் நலன் சார்ந்த கோரிக்கைகளை எங்களிடம் பதிவு செய்யுங்கள்.
               </p>
               <p>
-                உங்கள் புகார்கள் ஆய்வு செய்யப்பட்டு, சம்பந்தப்பட்ட துறைகளின் கவனத்திற்கு கொண்டு செல்லத் தேவையான நடவடிக்கைகள் மேற்கொள்ளப்படும்.
+                {isTamil
+                  ? 'உங்கள் புகார்கள் ஆய்வு செய்யப்பட்டு, சம்பந்தப்பட்ட துறைகளின் கவனத்திற்கு கொண்டு செல்லத் தேவையான நடவடிக்கைகள் மேற்கொள்ளப்படும்.'
+                  : 'Your complaints will be reviewed and escalated to the relevant authorities or departments for necessary action.'}
               </p>
             </div>
 
@@ -420,7 +558,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 onClick={scrollToForm}
                 className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] font-black text-sm sm:text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer font-tamil"
               >
-                <span>புகாரைப் பதிவு செய்யுங்கள்</span>
+                <span>{isTamil ? 'புகாரைப் பதிவு செய்யுங்கள்' : 'Submit a Complaint'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -430,7 +568,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#20223E] hover:bg-[#2d3056] text-white font-bold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer font-tamil"
               >
                 <SearchCheck className="w-4 h-4 text-[#91BD32]" />
-                <span>எனது புகார் நிலையை அறியுங்கள்</span>
+                <span>{isTamil ? 'எனது புகார் நிலையை அறியுங்கள்' : 'Track My Complaint'}</span>
               </button>
             </div>
           </div>
@@ -442,7 +580,9 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 <FilePlus2 className="w-5 h-5 text-[#20223E]" />
               </div>
               <div>
-                <h2 className="text-sm font-black text-[#20223E] font-tamil">1. புகார் பதிவு</h2>
+                <h2 className="text-sm font-black text-[#20223E] font-tamil">
+                  {isTamil ? '1. புகார் பதிவு' : '1. Submit Complaint'}
+                </h2>
                 <p className="text-xs text-slate-600 mt-1">
                   {isTamil ? 'உங்கள் பகுதிப் பிரச்சினைகளை எளிதாகப் பதிவு செய்யுங்கள்.' : 'Register your complaint.'}
                 </p>
@@ -454,7 +594,9 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 <SearchCheck className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-sm font-black text-[#20223E] font-tamil">2. புகார் கண்காணிப்பு</h2>
+                <h2 className="text-sm font-black text-[#20223E] font-tamil">
+                  {isTamil ? '2. புகார் கண்காணிப்பு' : '2. Track Status'}
+                </h2>
                 <p className="text-xs text-slate-600 mt-1">
                   {isTamil ? 'புகார் எண் மூலம் நிலையை உடனுக்குடன் அறியலாம்.' : 'Track your complaint.'}
                 </p>
@@ -466,7 +608,9 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 <Activity className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-sm font-black text-[#20223E] font-tamil">3. நடவடிக்கை நிலை</h2>
+                <h2 className="text-sm font-black text-[#20223E] font-tamil">
+                  {isTamil ? '3. நடவடிக்கை நிலை' : '3. Action Updates'}
+                </h2>
                 <p className="text-xs text-slate-600 mt-1">
                   {isTamil ? 'ஒவ்வொரு கட்ட நடவடிக்கை தகவல்களையும் காணலாம்.' : 'View action updates.'}
                 </p>
@@ -478,7 +622,9 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 <Users className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-sm font-black text-[#20223E] font-tamil">4. மக்கள் பங்கேற்பு</h2>
+                <h2 className="text-sm font-black text-[#20223E] font-tamil">
+                  {isTamil ? '4. மக்கள் பங்கேற்பு' : '4. Community Participation'}
+                </h2>
                 <p className="text-xs text-slate-600 mt-1">
                   {isTamil ? 'நமது சமூக மேம்பாட்டிற்கு ஒன்றிணைந்து உதவுங்கள்.' : 'Help improve our community.'}
                 </p>
@@ -499,7 +645,9 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 {isTamil ? 'முக்கிய அறிவிப்பு (Disclaimer):' : 'Important Notice (Disclaimer):'}
               </p>
               <p>
-                இந்த இணையதளம் We The Leaders அமைப்பின் தன்னார்வ மக்கள் குறை பதிவு மற்றும் ஒருங்கிணைப்பு தளமாகும். இது அரசு அதிகாரப்பூர்வ புகார் இணையதளம் அல்ல. இங்கு பதிவு செய்யப்படும் புகார்கள் ஆய்வு செய்யப்பட்டு, தேவைக்கேற்ப சம்பந்தப்பட்ட அதிகாரிகள் அல்லது துறைகளின் கவனத்திற்கு கொண்டு செல்லப்படலாம். புகார் பதிவு செய்வதால் அரசு நடவடிக்கை அல்லது தீர்வு உறுதி செய்யப்படாது. அவசரநிலைகளில் சம்பந்தப்பட்ட அதிகாரப்பூர்வ அவசர சேவைகளை நேரடியாகத் தொடர்பு கொள்ளவும்.
+                {isTamil
+                  ? 'இந்த இணையதளம் We The Leaders அமைப்பின் தன்னார்வ மக்கள் குறை பதிவு மற்றும் ஒருங்கிணைப்பு தளமாகும். இது அரசு அதிகாரப்பூர்வ புகார் இணையதளம் அல்ல. இங்கு பதிவு செய்யப்படும் புகார்கள் ஆய்வு செய்யப்பட்டு, தேவைக்கேற்ப சம்பந்தப்பட்ட அதிகாரிகள் அல்லது துறைகளின் கவனத்திற்கு கொண்டு செல்லப்படும். புகார் பதிவு செய்வதால் அரசு நடவடிக்கை அல்லது தீர்வு உறுதி செய்யப்படாது. அவசரநிலைகளில் சம்பந்தப்பட்ட அதிகாரப்பூர்வ அவசர சேவைகளை நேரடியாகத் தொடர்பு கொள்ளவும்.'
+                  : 'This portal is a voluntary public grievance registration and coordination platform run by We The Leaders. It is not an official government complaint portal. Submitted complaints are reviewed and, where appropriate, brought to the attention of relevant officials or departments. Submitting a complaint does not guarantee government action or resolution. For emergencies, please contact official emergency services directly.'}
               </p>
               <div className="pt-1 flex flex-wrap items-center gap-3 text-xs">
                 <button
@@ -566,7 +714,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 {/* 1. Full Name */}
                 <div className="flex flex-col">
                   <label htmlFor="cmp_full_name" className="block sm:min-h-[2.5rem] sm:flex sm:items-end text-xs sm:text-sm font-bold text-[#20223E] mb-2 font-tamil leading-snug">
-                    <span>பெயர் (Full Name) <span className="text-red-500">*</span></span>
+                    <span>{isTamil ? 'பெயர் (Full Name)' : 'Full Name'} <span className="text-red-500">*</span></span>
                   </label>
                   <input
                     id="cmp_full_name"
@@ -585,7 +733,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 {/* 2. Mobile Number */}
                 <div className="flex flex-col">
                   <label htmlFor="cmp_mobile" className="block sm:min-h-[2.5rem] sm:flex sm:items-end text-xs sm:text-sm font-bold text-[#20223E] mb-2 font-tamil leading-snug">
-                    <span>கைபேசி எண் (Mobile Number) <span className="text-red-500">*</span></span>
+                    <span>{isTamil ? 'கைபேசி எண் (Mobile Number)' : 'Mobile Number'} <span className="text-red-500">*</span></span>
                   </label>
                   <div className="relative">
                     <Phone className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -627,7 +775,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 {/* 4. Village / Town */}
                 <div className="flex flex-col">
                   <label htmlFor="cmp_village" className="block sm:min-h-[2.5rem] sm:flex sm:items-end text-xs sm:text-sm font-bold text-[#20223E] mb-2 font-tamil leading-snug">
-                    <span>ஊர் / கிராமம் (Village / Town) <span className="text-red-500">*</span></span>
+                    <span>{isTamil ? 'ஊர் / கிராமம் (Village / Town)' : 'Village / Town'} <span className="text-red-500">*</span></span>
                   </label>
                   <select
                     id="cmp_village"
@@ -653,7 +801,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 {formData.village === '__OTHER__' && (
                   <div className="sm:col-span-2 flex flex-col">
                     <label htmlFor="cmp_other_village" className="block text-xs sm:text-sm font-bold text-[#20223E] mb-2 font-tamil leading-snug">
-                      ஊர் / கிராமத்தின் பெயர் <span className="text-red-500">*</span>
+                      {isTamil ? 'ஊர் / கிராமத்தின் பெயர்' : 'Village / Town Name'} <span className="text-red-500">*</span>
                     </label>
                     <input
                       id="cmp_other_village"
@@ -688,7 +836,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 {/* 6. Street / Area */}
                 <div className="flex flex-col">
                   <label htmlFor="cmp_street" className="block sm:min-h-[2.5rem] sm:flex sm:items-end text-xs sm:text-sm font-bold text-[#20223E] mb-2 font-tamil leading-snug">
-                    <span>தெரு / பகுதி (Street / Area) <span className="text-red-500">*</span></span>
+                    <span>{isTamil ? 'தெரு / பகுதி (Street / Area)' : 'Street / Area'} <span className="text-red-500">*</span></span>
                   </label>
                   <input
                     id="cmp_street"
@@ -719,7 +867,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 {/* 1. Category */}
                 <div>
                   <label htmlFor="cmp_category" className="block text-xs sm:text-sm font-bold text-[#20223E] mb-1.5 font-tamil">
-                    புகார் வகை (Complaint Category) <span className="text-red-500">*</span>
+                    {isTamil ? 'புகார் வகை (Complaint Category)' : 'Complaint Category'} <span className="text-red-500">*</span>
                   </label>
                   <select
                     id="cmp_category"
@@ -743,7 +891,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 {/* 2. Title */}
                 <div>
                   <label htmlFor="cmp_title" className="block text-xs sm:text-sm font-bold text-[#20223E] mb-1.5 font-tamil">
-                    புகாரின் தலைப்பு (Complaint Title) <span className="text-red-500">*</span>
+                    {isTamil ? 'புகாரின் தலைப்பு (Complaint Title)' : 'Complaint Title'} <span className="text-red-500">*</span>
                   </label>
                   <input
                     id="cmp_title"
@@ -763,7 +911,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 {/* 3. Description */}
                 <div>
                   <label htmlFor="cmp_description" className="block text-xs sm:text-sm font-bold text-[#20223E] mb-1.5 font-tamil">
-                    முழு விவரம் (Complaint Description) <span className="text-red-500">*</span>
+                    {isTamil ? 'முழு விவரம் (Complaint Description)' : 'Complaint Description'} <span className="text-red-500">*</span>
                   </label>
                   <textarea
                     id="cmp_description"
@@ -829,48 +977,144 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                         : 'Click to upload photos or videos'}
                     </span>
                     <span className="text-[11px] text-slate-500 mt-1 text-center">
-                      JPG, PNG, WebP, MP4, WebM &bull; Max {MAX_ATTACHMENTS_PER_COMPLAINT} files, 10MB each
+                      JPG, JPEG, PNG, WebP (Max {MAX_PHOTOS_PER_COMPLAINT}, 1 MB) &bull; MP4, MOV (Max {MAX_VIDEOS_PER_COMPLAINT}, 3 MB)
                     </span>
                     <input
                       type="file"
                       multiple
-                      accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"
+                      accept="image/jpeg,image/jpg,image/png,image/webp,video/mp4,video/quicktime"
                       onChange={handleFileSelect}
                       className="hidden"
                     />
                   </label>
-                  {errors.files && <p className="text-xs text-red-600 mt-1">{errors.files}</p>}
+                  <input
+                    ref={replaceInputRef}
+                    type="file"
+                    accept="image/jpeg,image/jpg,image/png,image/webp,video/mp4,video/quicktime"
+                    onChange={handleReplaceFileChange}
+                    className="hidden"
+                  />
+                  {errors.files && <p className="text-xs text-red-600 mt-1.5 font-medium">{errors.files}</p>}
 
-                  {files.length > 0 && (
-                    <div className="mt-3 space-y-2">
-                      {files.map((f, idx) => (
-                        <div
-                          key={`${f.name}-${idx}`}
-                          className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs"
-                        >
-                          <div className="flex items-center gap-2 min-w-0">
-                            {f.type.startsWith('video/') ? (
-                              <Film className="w-4 h-4 text-[#E98A32] flex-shrink-0" />
-                            ) : (
-                              <ImageIcon className="w-4 h-4 text-[#2878B9] flex-shrink-0" />
-                            )}
-                            <span className="font-semibold text-[#20223E] truncate">{f.name}</span>
-                            <span className="text-slate-400 flex-shrink-0">
-                              ({(f.size / (1024 * 1024)).toFixed(2)} MB)
-                            </span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => removeFile(idx)}
-                            className="p-1 text-slate-400 hover:text-red-600 cursor-pointer"
-                            aria-label="Remove attachment"
+                  {attachments.length > 0 && (
+                    <div className="mt-3 space-y-2.5">
+                      {attachments.map((item) => {
+                        const sameKindIndex =
+                          attachments
+                            .filter((a) => a.kind === item.kind)
+                            .findIndex((a) => a.id === item.id) + 1;
+                        const labelPrefix = item.kind === 'photo' ? `Photo ${sameKindIndex}` : `Video ${sameKindIndex}`;
+
+                        return (
+                          <div
+                            key={item.id}
+                            className={`p-3 rounded-xl border text-xs ${
+                              item.status === 'error'
+                                ? 'bg-red-50 border-red-200'
+                                : 'bg-slate-50 border-slate-200'
+                            }`}
                           >
-                            <X className="w-4 h-4" />
-                          </button>
-                        </div>
-                      ))}
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex items-center gap-2.5 min-w-0">
+                                {item.status === 'done' && item.previewUrl ? (
+                                  item.kind === 'photo' ? (
+                                    <img
+                                      src={item.previewUrl}
+                                      alt={item.originalName}
+                                      className="w-10 h-10 rounded-lg object-cover border border-slate-200 flex-shrink-0"
+                                    />
+                                  ) : (
+                                    <video
+                                      src={item.previewUrl}
+                                      className="w-12 h-10 rounded-lg object-cover border border-slate-200 flex-shrink-0 bg-black"
+                                      controls
+                                      playsInline
+                                    />
+                                  )
+                                ) : item.kind === 'video' ? (
+                                  <Film className="w-4 h-4 text-[#E98A32] flex-shrink-0" />
+                                ) : (
+                                  <ImageIcon className="w-4 h-4 text-[#2878B9] flex-shrink-0" />
+                                )}
+
+                                <div className="min-w-0">
+                                  {item.status === 'compressing' && (
+                                    <div className="flex items-center gap-1.5 font-semibold text-[#20223E]">
+                                      <Loader2 className="w-3.5 h-3.5 animate-spin text-[#2878B9] flex-shrink-0" />
+                                      <span className="truncate">
+                                        {labelPrefix} – {isTamil ? 'சுருக்கப்படுகிறது...' : 'Compressing...'} ({item.progress}%)
+                                      </span>
+                                    </div>
+                                  )}
+                                  {item.status === 'done' && item.file && (
+                                    <div className="font-semibold text-[#20223E] truncate">
+                                      {labelPrefix} – {formatFileSize(item.file.size)} –{' '}
+                                      <span className="text-emerald-700 font-bold">Compressed ✓</span>
+                                    </div>
+                                  )}
+                                  {item.status === 'error' && (
+                                    <div className="font-semibold text-red-700">
+                                      {labelPrefix} – {item.error || 'Compression failed'}
+                                    </div>
+                                  )}
+                                  <p className="text-[11px] text-slate-400 truncate">{item.originalName}</p>
+                                </div>
+                              </div>
+
+                              <div className="flex items-center gap-1 flex-shrink-0">
+                                {item.status !== 'compressing' && (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleReplaceClick(item.id)}
+                                    className="p-1.5 text-slate-500 hover:text-[#2878B9] cursor-pointer"
+                                    title={isTamil ? 'மாற்று' : 'Replace'}
+                                    aria-label="Replace attachment"
+                                  >
+                                    <RefreshCw className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => removeAttachment(item.id)}
+                                  className="p-1.5 text-slate-400 hover:text-red-600 cursor-pointer"
+                                  title={isTamil ? 'நீக்கு' : 'Remove'}
+                                  aria-label="Remove attachment"
+                                >
+                                  <X className="w-4 h-4" />
+                                </button>
+                              </div>
+                            </div>
+
+                            {item.status === 'compressing' && (
+                              <div className="mt-2 w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                                <div
+                                  className="h-full bg-[#2878B9] transition-all duration-200"
+                                  style={{ width: `${item.progress}%` }}
+                                />
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
+
+                  <div className="mt-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] sm:text-xs text-slate-600 space-y-1 font-tamil">
+                    <p>
+                      <strong className="text-[#20223E]">{isTamil ? 'புகைப்படங்கள்:' : 'Photos:'}</strong>{' '}
+                      {isTamil ? 'அதிகபட்சம் 5 படங்கள் (ஒவ்வொன்றும் 1 MB வரை).' : 'Maximum 5 photos (up to 1 MB each).'}
+                    </p>
+                    <p>
+                      <strong className="text-[#20223E]">{isTamil ? 'வீடியோ:' : 'Video:'}</strong>{' '}
+                      {isTamil ? 'ஒரு வீடியோ மட்டும் (3 MB வரை).' : 'Only 1 video (up to 3 MB).'}
+                    </p>
+                    <p>
+                      <strong className="text-[#20223E]">{isTamil ? 'குறிப்பு:' : 'Note:'}</strong>{' '}
+                      {isTamil
+                        ? 'பதிவேற்றுவதற்கு முன்பு புகைப்படங்கள் மற்றும் வீடியோக்கள் தானாகவே சுருக்கப்படும்.'
+                        : 'Photos and videos are automatically compressed before upload.'}
+                    </p>
+                  </div>
                 </div>
 
                 {/* 7. Consent Checkbox */}
@@ -889,7 +1133,10 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                       className="mt-1 w-4 h-4 rounded text-[#91BD32] focus:ring-[#91BD32] cursor-pointer flex-shrink-0"
                     />
                     <span className="text-xs sm:text-sm text-[#20223E] font-semibold leading-relaxed font-tamil">
-                      நான் வழங்கிய தகவல்கள் எனக்குத் தெரிந்தவரை உண்மையானவை என்றும், புகார் தொடர்பாக என்னைத் தொடர்பு கொள்ள அனுமதிக்கிறேன் என்றும் உறுதிப்படுத்துகிறேன். <span className="text-red-500">*</span>
+                      {isTamil
+                        ? 'நான் வழங்கிய தகவல்கள் எனக்குத் தெரிந்தவரை உண்மையானவை என்றும், புகார் தொடர்பாக என்னைத் தொடர்பு கொள்ள அனுமதிக்கிறேன் என்றும் உறுதிப்படுத்துகிறேன்.'
+                        : 'I confirm that the information provided is true to the best of my knowledge and I consent to being contacted regarding this complaint.'}{' '}
+                      <span className="text-red-500">*</span>
                     </span>
                   </label>
                   {errors.privacy_consent && (
@@ -923,7 +1170,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                   </>
                 ) : (
                   <>
-                    <span>புகாரைச் சமர்ப்பிக்கவும்</span>
+                    <span>{isTamil ? 'புகாரைச் சமர்ப்பிக்கவும்' : 'Submit Complaint'}</span>
                     <ArrowRight className="w-5 h-5" />
                   </>
                 )}

@@ -195,15 +195,15 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
 
                 <button
                   onClick={() => onNavigate('complaints')}
-                  className={`p-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-sm font-extrabold transition-colors flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shadow-sm cursor-pointer ${
                     currentView === 'complaints' || currentView === 'complaints/track'
-                      ? 'bg-[#E98A32] text-white'
-                      : 'text-slate-200 hover:text-white hover:bg-white/10'
+                      ? 'bg-[#7aa327] text-white ring-2 ring-white/40'
+                      : 'bg-[#91BD32] hover:bg-[#80a82b] text-white'
                   }`}
                   title={language === 'ta' ? 'மக்கள் குறைகள்' : 'Public Grievances'}
                 >
-                  <Megaphone className="w-4 h-4" />
-                  <span className="hidden sm:inline">{language === 'ta' ? 'மக்கள் குறைகள்' : 'Public Grievances'}</span>
+                  <Megaphone className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
+                  <span>{language === 'ta' ? 'மக்கள் குறைகள்' : 'Public Grievances'}</span>
                 </button>
 
                 <button

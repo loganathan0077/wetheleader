@@ -153,9 +153,11 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
 
               {/* Prominent Motto Ribbon */}
               <div className="p-4 sm:p-5 rounded-2xl bg-[#20223E] text-white text-center shadow-md border-2 border-[#91BD32]">
-                <p className="text-xs font-extrabold text-[#91BD32] uppercase tracking-widest mb-1">
-                  {isTamil ? 'முழக்கம்' : 'OUR CORE MOTTO'}
-                </p>
+                {!isTamil && (
+                  <p className="text-xs font-extrabold text-[#91BD32] uppercase tracking-widest mb-1">
+                    OUR CORE MOTTO
+                  </p>
+                )}
                 <h3 className="text-base sm:text-xl font-black text-white tracking-tight">
                   {isTamil
                     ? '"மாறுவோம்; மாற்றுவோம்.."'
