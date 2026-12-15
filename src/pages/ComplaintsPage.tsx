@@ -11,14 +11,11 @@ import {
   complaintService,
   isValidIndianMobile,
   MAX_PHOTOS_PER_COMPLAINT,
-  MAX_VIDEOS_PER_COMPLAINT,
 } from '../services/complaintService';
 import {
   compressImage,
-  compressVideo,
   formatFileSize,
   SUPPORTED_IMAGE_TYPES,
-  SUPPORTED_VIDEO_TYPES,
 } from '../utils/mediaCompression';
 import {
   Megaphone,
@@ -80,7 +77,6 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
   const [formData, setFormData] = useState<ComplaintFormData>(INITIAL_FORM);
   interface AttachmentItem {
     id: string;
-    kind: 'photo' | 'video';
     file: File | null;
     originalName: string;
     status: 'compressing' | 'done' | 'error';
@@ -130,44 +126,31 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
   };
 
   const processAndAddFiles = async (selected: File[], replaceId?: string) => {
-    let photoCount = attachments.filter((a) => a.kind === 'photo' && a.id !== replaceId).length;
-    let videoCount = attachments.filter((a) => a.kind === 'video' && a.id !== replaceId).length;
+    let photoCount = attachments.filter((a) => a.id !== replaceId).length;
     let fileErr = '';
 
-    const toProcess: { id: string; kind: 'photo' | 'video'; raw: File }[] = [];
+    const toProcess: { id: string; raw: File }[] = [];
 
     for (const file of selected) {
       const isImage = SUPPORTED_IMAGE_TYPES.includes(file.type);
-      const isVideo = SUPPORTED_VIDEO_TYPES.includes(file.type);
 
-      if (!isImage && !isVideo) {
+      if (!isImage) {
         fileErr = isTamil
-          ? `${file.name}: ஆதரிக்கப்படாத கோப்பு வகை. (JPG, PNG, WebP, MP4, MOV மட்டும்).`
-          : `${file.name}: Unsupported file type. Allowed: JPG, PNG, WebP, MP4, MOV.`;
+          ? `${file.name}: ஆதரிக்கப்படாத கோப்பு வகை. (JPG, JPEG, PNG, WebP மட்டும்).`
+          : `${file.name}: Unsupported file type. Allowed: JPG, JPEG, PNG, WebP.`;
         break;
       }
 
-      if (isImage) {
-        if (photoCount >= MAX_PHOTOS_PER_COMPLAINT) {
-          fileErr = isTamil
-            ? `அதிகபட்சம் ${MAX_PHOTOS_PER_COMPLAINT} புகைப்படங்கள் மட்டுமே இணைக்க முடியும்.`
-            : `Maximum ${MAX_PHOTOS_PER_COMPLAINT} photos allowed.`;
-          break;
-        }
-        photoCount += 1;
-      } else {
-        if (videoCount >= MAX_VIDEOS_PER_COMPLAINT) {
-          fileErr = isTamil
-            ? 'ஒரு வீடியோ மட்டுமே இணைக்க முடியும்.'
-            : 'Only 1 video is allowed per complaint.';
-          break;
-        }
-        videoCount += 1;
+      if (photoCount >= MAX_PHOTOS_PER_COMPLAINT) {
+        fileErr = isTamil
+          ? `அதிகபட்சம் ${MAX_PHOTOS_PER_COMPLAINT} புகைப்படங்கள் மட்டுமே இணைக்க முடியும்.`
+          : `Maximum ${MAX_PHOTOS_PER_COMPLAINT} photos allowed.`;
+        break;
       }
+      photoCount += 1;
 
       toProcess.push({
         id: replaceId || `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-        kind: isImage ? 'photo' : 'video',
         raw: file,
       });
     }
@@ -196,7 +179,6 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
         ...base,
         ...toProcess.map((item) => ({
           id: item.id,
-          kind: item.kind,
           file: null,
           originalName: item.raw.name,
           status: 'compressing' as const,
@@ -213,10 +195,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
             prev.map((a) => (a.id === item.id ? { ...a, progress: pct } : a))
           );
         };
-        const compressed =
-          item.kind === 'photo'
-            ? await compressImage(item.raw, onProgress)
-            : await compressVideo(item.raw, onProgress);
+        const compressed = await compressImage(item.raw, onProgress);
 
         const previewUrl = URL.createObjectURL(compressed);
         setAttachments((prev) =>
@@ -1001,25 +980,25 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                   </div>
                 </div>
 
-                {/* 6. Photo / Video Upload */}
+                {/* 6. Photo Upload */}
                 <div>
                   <label className="block text-xs sm:text-sm font-bold text-[#20223E] mb-1.5 font-tamil">
-                    புகைப்படம் / வீடியோ இணைக்கவும் (Photo / Video Upload) <span className="text-slate-400 font-normal">({isTamil ? 'விருப்பம்' : 'Optional'})</span>
+                    புகைப்படம் இணைக்கவும் (Photo Upload) <span className="text-slate-400 font-normal">({isTamil ? 'விருப்பம்' : 'Optional'})</span>
                   </label>
                   <label className="flex flex-col items-center justify-center p-5 border-2 border-dashed border-slate-300 hover:border-[#91BD32] rounded-2xl bg-slate-50/70 hover:bg-[#91BD32]/5 transition-all cursor-pointer">
                     <Upload className="w-6 h-6 text-[#2878B9] mb-1.5" />
                     <span className="text-xs sm:text-sm font-bold text-[#20223E] font-tamil text-center">
                       {isTamil
-                        ? 'புகைப்படம் அல்லது வீடியோவைத் தேர்ந்தெடுக்க இங்கே கிளிக் செய்யவும்'
-                        : 'Click to upload photos or videos'}
+                        ? 'புகைப்படங்களைத் தேர்ந்தெடுக்க இங்கே கிளிக் செய்யவும்'
+                        : 'Click to upload photos'}
                     </span>
                     <span className="text-[11px] text-slate-500 mt-1 text-center">
-                      JPG, JPEG, PNG, WebP (Max {MAX_PHOTOS_PER_COMPLAINT}, 1 MB) &bull; MP4, MOV (Max {MAX_VIDEOS_PER_COMPLAINT}, 3 MB)
+                      JPG, JPEG, PNG, WebP &bull; Max {MAX_PHOTOS_PER_COMPLAINT} photos, 700 KB each
                     </span>
                     <input
                       type="file"
                       multiple
-                      accept="image/jpeg,image/jpg,image/png,image/webp,video/mp4,video/quicktime"
+                      accept="image/jpeg,image/jpg,image/png,image/webp"
                       onChange={handleFileSelect}
                       className="hidden"
                     />
@@ -1027,7 +1006,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                   <input
                     ref={replaceInputRef}
                     type="file"
-                    accept="image/jpeg,image/jpg,image/png,image/webp,video/mp4,video/quicktime"
+                    accept="image/jpeg,image/jpg,image/png,image/webp"
                     onChange={handleReplaceFileChange}
                     className="hidden"
                   />
@@ -1035,12 +1014,8 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
 
                   {attachments.length > 0 && (
                     <div className="mt-3 space-y-2.5">
-                      {attachments.map((item) => {
-                        const sameKindIndex =
-                          attachments
-                            .filter((a) => a.kind === item.kind)
-                            .findIndex((a) => a.id === item.id) + 1;
-                        const labelPrefix = item.kind === 'photo' ? `Photo ${sameKindIndex}` : `Video ${sameKindIndex}`;
+                      {attachments.map((item, idx) => {
+                        const labelPrefix = `Photo ${idx + 1}`;
 
                         return (
                           <div
@@ -1054,22 +1029,11 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2.5 min-w-0">
                                 {item.status === 'done' && item.previewUrl ? (
-                                  item.kind === 'photo' ? (
-                                    <img
-                                      src={item.previewUrl}
-                                      alt={item.originalName}
-                                      className="w-10 h-10 rounded-lg object-cover border border-slate-200 flex-shrink-0"
-                                    />
-                                  ) : (
-                                    <video
-                                      src={item.previewUrl}
-                                      className="w-12 h-10 rounded-lg object-cover border border-slate-200 flex-shrink-0 bg-black"
-                                      controls
-                                      playsInline
-                                    />
-                                  )
-                                ) : item.kind === 'video' ? (
-                                  <Film className="w-4 h-4 text-[#E98A32] flex-shrink-0" />
+                                  <img
+                                    src={item.previewUrl}
+                                    alt={item.originalName}
+                                    className="w-10 h-10 rounded-lg object-cover border border-slate-200 flex-shrink-0"
+                                  />
                                 ) : (
                                   <ImageIcon className="w-4 h-4 text-[#2878B9] flex-shrink-0" />
                                 )}
@@ -1136,20 +1100,11 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                     </div>
                   )}
 
-                  <div className="mt-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] sm:text-xs text-slate-600 space-y-1 font-tamil">
+                  <div className="mt-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] sm:text-xs text-slate-600 font-tamil">
                     <p>
-                      <strong className="text-[#20223E]">{isTamil ? 'புகைப்படங்கள்:' : 'Photos:'}</strong>{' '}
-                      {isTamil ? 'அதிகபட்சம் 5 படங்கள் (ஒவ்வொன்றும் 1 MB வரை).' : 'Maximum 5 photos (up to 1 MB each).'}
-                    </p>
-                    <p>
-                      <strong className="text-[#20223E]">{isTamil ? 'வீடியோ:' : 'Video:'}</strong>{' '}
-                      {isTamil ? 'ஒரு வீடியோ மட்டும் (3 MB வரை).' : 'Only 1 video (up to 3 MB).'}
-                    </p>
-                    <p>
-                      <strong className="text-[#20223E]">{isTamil ? 'குறிப்பு:' : 'Note:'}</strong>{' '}
                       {isTamil
-                        ? 'பதிவேற்றுவதற்கு முன்பு புகைப்படங்கள் மற்றும் வீடியோக்கள் தானாகவே சுருக்கப்படும்.'
-                        : 'Photos and videos are automatically compressed before upload.'}
+                        ? 'அதிகபட்சம் 5 புகைப்படங்கள் மட்டும் பதிவேற்றலாம். ஒவ்வொரு புகைப்படமும் தானாகவே சுருக்கப்பட்டு 700 KB-க்குள் பதிவேற்றப்படும்.'
+                        : 'Upload up to 5 photos. Each photo will be automatically compressed to a maximum of 700 KB before upload.'}
                     </p>
                   </div>
                 </div>

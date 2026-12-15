@@ -26,18 +26,14 @@ const LOCAL_COUNTER_KEY = 'wtl_dev_complaint_counter';
 
 export const ALLOWED_ATTACHMENT_TYPES = [
   'image/jpeg',
+  'image/jpg',
   'image/png',
   'image/webp',
-  'video/mp4',
-  'video/webm',
-  'video/quicktime',
 ];
 
-export const MAX_PHOTO_SIZE_BYTES = 1 * 1024 * 1024; // 1 MB
-export const MAX_VIDEO_SIZE_BYTES = 3 * 1024 * 1024; // 3 MB
+export const MAX_PHOTO_SIZE_BYTES = 700 * 1024; // 700 KB
 export const MAX_PHOTOS_PER_COMPLAINT = 5;
-export const MAX_VIDEOS_PER_COMPLAINT = 1;
-export const MAX_ATTACHMENTS_PER_COMPLAINT = MAX_PHOTOS_PER_COMPLAINT + MAX_VIDEOS_PER_COMPLAINT;
+export const MAX_ATTACHMENTS_PER_COMPLAINT = MAX_PHOTOS_PER_COMPLAINT;
 
 export function normalizeIndianMobile(raw: string): string {
   let digits = (raw || '').replace(/\D/g, '');
@@ -60,14 +56,11 @@ export function sanitizeText(input: string, maxLen = 5000): string {
 }
 
 export function validateAttachmentFile(file: File): string | null {
-  const isVideo = file.type.startsWith('video/');
   if (!ALLOWED_ATTACHMENT_TYPES.includes(file.type)) {
-    return `${file.name}: Unsupported file type. Allowed: JPG, PNG, WebP, MP4, MOV.`;
+    return `${file.name}: Unsupported file type. Allowed: JPG, JPEG, PNG, WebP.`;
   }
-  const maxBytes = isVideo ? MAX_VIDEO_SIZE_BYTES : MAX_PHOTO_SIZE_BYTES;
-  const maxLabel = isVideo ? '3 MB' : '1 MB';
-  if (file.size <= 0 || file.size > maxBytes) {
-    return `${file.name}: Compressed file size exceeds ${maxLabel} limit.`;
+  if (file.size <= 0 || file.size > MAX_PHOTO_SIZE_BYTES) {
+    return `${file.name}: Compressed photo size exceeds 700 KB limit.`;
   }
   return null;
 }
