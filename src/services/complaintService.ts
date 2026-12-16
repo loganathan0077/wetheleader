@@ -224,6 +224,7 @@ export const complaintService = {
           let storedPath: string | null = null;
 
           try {
+            console.info(`[Upload] Requesting R2 presigned URL for ${file.name} (${file.type}, ${file.size} bytes)`);
             const { data: presignData, error: presignErr } = await supabase.functions.invoke('r2-presign', {
               body: {
                 action: 'upload',
@@ -234,22 +235,37 @@ export const complaintService = {
               },
             });
 
-            if (!presignErr && presignData?.uploadUrl && presignData?.storagePath) {
+            if (presignErr) {
+              console.warn(`[Upload] r2-presign error for ${file.name}:`, presignErr.message);
+            } else if (!presignData?.uploadUrl || !presignData?.storagePath) {
+              console.warn(`[Upload] r2-presign returned incomplete payload for ${file.name}.`);
+            } else {
+              const presignHost = (() => {
+                try {
+                  return new URL(presignData.uploadUrl).host;
+                } catch {
+                  return 'invalid-url';
+                }
+              })();
+              console.info(`[Upload] Sending R2 PUT to ${presignHost} for ${presignData.storagePath}`);
+
               const putRes = await fetch(presignData.uploadUrl, {
                 method: 'PUT',
                 headers: { 'Content-Type': file.type },
                 body: file,
               });
               if (putRes.ok) {
+                console.info(`[Upload] R2 PUT succeeded (${putRes.status}) for ${presignData.storagePath}`);
                 storedPath = presignData.storagePath;
               } else {
-                console.warn(`R2 PUT upload failed (${putRes.status}) for ${file.name}, falling back to Supabase Storage.`);
+                const errText = await putRes.text().catch(() => '');
+                console.warn(
+                  `[Upload] R2 PUT failed (${putRes.status} ${putRes.statusText}) for ${file.name}: ${errText.slice(0, 300)}`
+                );
               }
-            } else if (presignErr) {
-              console.warn(`R2 presign failed for ${file.name}, falling back to Supabase Storage:`, presignErr.message);
             }
           } catch (r2Err) {
-            console.warn(`R2 upload error for ${file.name}, falling back to Supabase Storage:`, r2Err);
+            console.warn(`[Upload] R2 upload exception for ${file.name}, falling back to Supabase Storage:`, r2Err);
           }
 
           if (!storedPath) {
