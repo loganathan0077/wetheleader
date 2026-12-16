@@ -232,6 +232,32 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
     }
 
     setFieldErrors(errors);
+
+    const fieldOrder = [
+      'full_name',
+      'mobile_number',
+      'date_of_birth',
+      'gender',
+      'village_name',
+      'street_name',
+      'aadhaar_number',
+      'consent',
+    ];
+    const firstErrorKey = fieldOrder.find((key) => Boolean(errors[key]));
+    if (firstErrorKey) {
+      requestAnimationFrame(() => {
+        const el =
+          (document.querySelector(`[name="${firstErrorKey}"]`) as HTMLElement | null) ||
+          (document.getElementById(firstErrorKey) as HTMLElement | null);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => {
+            el.focus({ preventScroll: true });
+          }, 250);
+        }
+      });
+    }
+
     return Object.keys(errors).length === 0;
   };
 
@@ -329,10 +355,13 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setErrorMessage(null);
 
     if (!validateForm()) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      setErrorMessage(
+        'கட்டாய விவரங்களைச் சரிபார்க்கவும். கட்டாயமாக நிரப்ப வேண்டிய விவரங்களைச் சரிபார்த்து மீண்டும் சமர்ப்பிக்கவும்.'
+      );
       return;
     }
 
