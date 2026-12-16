@@ -29,6 +29,17 @@ function getR2Client() {
   });
 }
 
+function getJwtRole(token: string): string {
+  try {
+    const parts = token.split('.');
+    if (parts.length !== 3) return 'invalid-jwt';
+    const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+    return String(payload?.role || 'unknown');
+  } catch {
+    return 'unparseable';
+  }
+}
+
 function jsonResponse(payload: Record<string, unknown>, status = 200) {
   return new Response(JSON.stringify(payload), {
     status,
@@ -70,6 +81,15 @@ serve(async (req) => {
       if (!supabaseUrl || !supabaseServiceKey) {
         console.error('Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in Edge Function env');
         return jsonResponse({ error: 'Server database configuration error' }, 500);
+      }
+
+      const keyRole = getJwtRole(supabaseServiceKey);
+      if (keyRole !== 'service_role') {
+        console.error(`Invalid service key role in Edge Function env: ${keyRole}`);
+        return jsonResponse(
+          { error: 'Server database configuration error', details: `Service key role is '${keyRole}', expected 'service_role'` },
+          500
+        );
       }
 
       // Enforce max 5 photos per complaint on the server side using Service Role client
