@@ -236,7 +236,21 @@ export const complaintService = {
             });
 
             if (presignErr) {
-              console.warn(`[Upload] r2-presign error for ${file.name}:`, presignErr.message);
+              const ctx = (presignErr as any).context;
+              const status = ctx?.status ?? 'unknown';
+              let bodyText = '';
+              try {
+                if (ctx && typeof ctx.text === 'function') {
+                  bodyText = await ctx.text();
+                }
+              } catch {
+                // ignore body read error
+              }
+              console.warn(
+                `[Upload] r2-presign error (${status}) for ${file.name}:`,
+                presignErr.message,
+                bodyText ? `| Response: ${bodyText.slice(0, 300)}` : ''
+              );
             } else if (!presignData?.uploadUrl || !presignData?.storagePath) {
               console.warn(`[Upload] r2-presign returned incomplete payload for ${file.name}.`);
             } else {

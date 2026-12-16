@@ -70,14 +70,22 @@ serve(async (req) => {
       // Enforce max 5 photos per complaint on the server side
       if (supabaseUrl && supabaseServiceKey) {
         const adminClient = createClient(supabaseUrl, supabaseServiceKey);
-        const { data: complaintRow } = await adminClient
+        const { data: complaintRow, error: lookupErr } = await adminClient
           .from('wtl_complaints')
           .select('id')
           .eq('complaint_number', complaintNumber)
           .maybeSingle();
 
+        if (lookupErr) {
+          console.error('wtl_complaints lookup error:', lookupErr.message);
+          return jsonResponse({ error: 'Database lookup failed', details: lookupErr.message }, 500);
+        }
+
         if (!complaintRow) {
-          return jsonResponse({ error: 'Complaint record not found' }, 404);
+          return jsonResponse(
+            { error: 'Complaint record not found', complaint_number: complaintNumber },
+            404
+          );
         }
 
         const { count } = await adminClient
