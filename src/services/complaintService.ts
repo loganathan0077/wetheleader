@@ -219,19 +219,56 @@ export const complaintService = {
 
         const result = data as ComplaintSubmissionResult;
 
-        // Upload attachments to private bucket & register metadata via secure RPC
+        // Upload compressed photos to Cloudflare R2 (with Supabase Storage fallback) & register metadata
         for (const file of files) {
-          const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-          const storagePath = `${result.complaint_number}/${safeName}`;
-          const { error: uploadErr } = await supabase.storage
-            .from('complaint-attachments')
-            .upload(storagePath, file, { contentType: file.type, upsert: false });
+          let storedPath: string | null = null;
 
-          if (!uploadErr) {
+          try {
+            const { data: presignData, error: presignErr } = await supabase.functions.invoke('r2-presign', {
+              body: {
+                action: 'upload',
+                complaint_number: result.complaint_number,
+                filename: file.name,
+                content_type: file.type,
+                file_size: file.size,
+              },
+            });
+
+            if (!presignErr && presignData?.uploadUrl && presignData?.storagePath) {
+              const putRes = await fetch(presignData.uploadUrl, {
+                method: 'PUT',
+                headers: { 'Content-Type': file.type },
+                body: file,
+              });
+              if (putRes.ok) {
+                storedPath = presignData.storagePath;
+              } else {
+                console.warn(`R2 PUT upload failed (${putRes.status}) for ${file.name}, falling back to Supabase Storage.`);
+              }
+            } else if (presignErr) {
+              console.warn(`R2 presign failed for ${file.name}, falling back to Supabase Storage:`, presignErr.message);
+            }
+          } catch (r2Err) {
+            console.warn(`R2 upload error for ${file.name}, falling back to Supabase Storage:`, r2Err);
+          }
+
+          if (!storedPath) {
+            const safeName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+            const fallbackPath = `${result.complaint_number}/${safeName}`;
+            const { error: uploadErr } = await supabase.storage
+              .from('complaint-attachments')
+              .upload(fallbackPath, file, { contentType: file.type, upsert: false });
+
+            if (!uploadErr) {
+              storedPath = fallbackPath;
+            }
+          }
+
+          if (storedPath) {
             await supabase.rpc('add_complaint_attachment', {
               p_complaint_id: result.id,
               p_complaint_number: result.complaint_number,
-              p_storage_path: storagePath,
+              p_storage_path: storedPath,
               p_original_filename: file.name,
               p_file_type: file.type,
               p_file_size: file.size,
@@ -496,9 +533,20 @@ export const complaintService = {
           .order('created_at', { ascending: false }),
       ]);
 
-      // Generate signed URLs for private attachments
+      // Generate signed URLs for private attachments (R2 + legacy Supabase Storage)
       const attachmentsWithUrls: ComplaintAttachment[] = await Promise.all(
         (attRes.data || []).map(async (att: ComplaintAttachment) => {
+          if (att.storage_path.startsWith('r2:')) {
+            try {
+              const { data: r2Signed } = await supabase!.functions.invoke('r2-presign', {
+                body: { action: 'download', storage_path: att.storage_path },
+              });
+              return { ...att, signedUrl: r2Signed?.signedUrl || null };
+            } catch {
+              return { ...att, signedUrl: null };
+            }
+          }
+
           const { data: signed } = await supabase!.storage
             .from('complaint-attachments')
             .createSignedUrl(att.storage_path, 3600);
