@@ -49,7 +49,8 @@ serve(async (req) => {
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL') || '';
     const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY') || '';
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
+    const supabaseServiceKey =
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || Deno.env.get('SERVICE_ROLE_KEY') || '';
 
     if (action === 'upload') {
       const complaintNumber = String(body?.complaint_number || '').replace(/[^a-zA-Z0-9_-]/g, '');
@@ -57,8 +58,8 @@ serve(async (req) => {
       const contentType = String(body?.content_type || '');
       const fileSize = Number(body?.file_size || 0);
 
-      if (!complaintNumber) {
-        return jsonResponse({ error: 'complaint_number is required' }, 400);
+      if (!complaintNumber || !/^WTL-\d{4}-\d{4,}$/i.test(complaintNumber)) {
+        return jsonResponse({ error: 'Valid complaint_number is required' }, 400);
       }
       if (!ALLOWED_IMAGE_TYPES.has(contentType)) {
         return jsonResponse({ error: 'Unsupported image type' }, 400);
@@ -66,39 +67,48 @@ serve(async (req) => {
       if (fileSize <= 0 || fileSize > MAX_PHOTO_SIZE_BYTES) {
         return jsonResponse({ error: 'Photo exceeds 700 KB limit' }, 400);
       }
+      if (!supabaseUrl || !supabaseServiceKey) {
+        console.error('Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY in Edge Function env');
+        return jsonResponse({ error: 'Server database configuration error' }, 500);
+      }
 
-      // Enforce max 5 photos per complaint on the server side
-      if (supabaseUrl && supabaseServiceKey) {
-        const adminClient = createClient(supabaseUrl, supabaseServiceKey);
-        const { data: complaintRow, error: lookupErr } = await adminClient
-          .from('wtl_complaints')
-          .select('id')
-          .eq('complaint_number', complaintNumber)
-          .maybeSingle();
+      // Enforce max 5 photos per complaint on the server side using Service Role client
+      const adminClient = createClient(supabaseUrl, supabaseServiceKey, {
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      const { data: complaintRow, error: lookupErr } = await adminClient
+        .from('wtl_complaints')
+        .select('id')
+        .eq('complaint_number', complaintNumber)
+        .maybeSingle();
 
-        if (lookupErr) {
-          console.error('wtl_complaints lookup error:', lookupErr.message);
-          return jsonResponse({ error: 'Database lookup failed', details: lookupErr.message }, 500);
-        }
+      if (lookupErr) {
+        console.error('wtl_complaints lookup error:', lookupErr.message);
+        return jsonResponse({ error: 'Database lookup failed', details: lookupErr.message }, 500);
+      }
 
-        if (!complaintRow) {
-          return jsonResponse(
-            { error: 'Complaint record not found', complaint_number: complaintNumber },
-            404
-          );
-        }
+      if (!complaintRow) {
+        return jsonResponse(
+          { error: 'Complaint record not found', complaint_number: complaintNumber },
+          404
+        );
+      }
 
-        const { count } = await adminClient
-          .from('wtl_complaint_attachments')
-          .select('id', { count: 'exact', head: true })
-          .eq('complaint_id', complaintRow.id);
+      const { count, error: countErr } = await adminClient
+        .from('wtl_complaint_attachments')
+        .select('id', { count: 'exact', head: true })
+        .eq('complaint_id', complaintRow.id);
 
-        if ((count ?? 0) >= MAX_PHOTOS_PER_COMPLAINT) {
-          return jsonResponse(
-            { error: `Maximum ${MAX_PHOTOS_PER_COMPLAINT} photos allowed per complaint` },
-            400
-          );
-        }
+      if (countErr) {
+        console.error('wtl_complaint_attachments count error:', countErr.message);
+        return jsonResponse({ error: 'Attachment count check failed' }, 500);
+      }
+
+      if ((count ?? 0) >= MAX_PHOTOS_PER_COMPLAINT) {
+        return jsonResponse(
+          { error: `Maximum ${MAX_PHOTOS_PER_COMPLAINT} photos allowed per complaint` },
+          400
+        );
       }
 
       const objectKey = `complaints/${complaintNumber}/${Date.now()}_${filename}`;
