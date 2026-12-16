@@ -29,15 +29,27 @@ function getR2Client() {
   });
 }
 
-function getJwtRole(token: string): string {
-  try {
-    const parts = token.split('.');
-    if (parts.length !== 3) return 'invalid-jwt';
-    const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
-    return String(payload?.role || 'unknown');
-  } catch {
-    return 'unparseable';
+function isValidServiceKey(token: string): { valid: boolean; reason?: string } {
+  if (!token) return { valid: false, reason: 'missing' };
+  if (token.startsWith('sb_publishable_')) {
+    return { valid: false, reason: 'publishable-key-not-allowed' };
   }
+  if (token.startsWith('sb_secret_')) {
+    return { valid: true };
+  }
+  const parts = token.split('.');
+  if (parts.length === 3) {
+    try {
+      const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+      const role = String(payload?.role || 'unknown');
+      return role === 'service_role'
+        ? { valid: true }
+        : { valid: false, reason: `jwt-role-${role}` };
+    } catch {
+      return { valid: false, reason: 'unparseable-jwt' };
+    }
+  }
+  return { valid: false, reason: 'unrecognized-key-format' };
 }
 
 function jsonResponse(payload: Record<string, unknown>, status = 200) {
@@ -83,11 +95,11 @@ serve(async (req) => {
         return jsonResponse({ error: 'Server database configuration error' }, 500);
       }
 
-      const keyRole = getJwtRole(supabaseServiceKey);
-      if (keyRole !== 'service_role') {
-        console.error(`Invalid service key role in Edge Function env: ${keyRole}`);
+      const keyCheck = isValidServiceKey(supabaseServiceKey);
+      if (!keyCheck.valid) {
+        console.error(`Invalid service key in Edge Function env: ${keyCheck.reason}`);
         return jsonResponse(
-          { error: 'Server database configuration error', details: `Service key role is '${keyRole}', expected 'service_role'` },
+          { error: 'Server database configuration error', details: `Invalid service key (${keyCheck.reason})` },
           500
         );
       }
