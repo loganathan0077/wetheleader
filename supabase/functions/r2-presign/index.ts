@@ -98,7 +98,6 @@ serve(async (req) => {
         Bucket: bucket,
         Key: objectKey,
         ContentType: contentType,
-        ContentLength: fileSize,
       });
 
       const uploadUrl = await getSignedUrl(r2, command, { expiresIn: 300 });
