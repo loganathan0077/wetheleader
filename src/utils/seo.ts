@@ -16,7 +16,7 @@ export interface PageSeoConfig {
   schemas?: object[];
 }
 
-export const BASE_SITE_URL = 'https://wetheleader.online';
+export const BASE_SITE_URL = 'https://wetheleaderskkd.in';
 export const DEFAULT_OG_IMAGE = `${BASE_SITE_URL}/we-the-leader-logo.jpg`;
 export const APA_MANIKANDAKUMAR_PHOTO = `${BASE_SITE_URL}/apa-manikandakumar.jpg`;
 

@@ -5,20 +5,20 @@
 
   <!-- 1. Home Page: We The Leaders Kinathukadavu -->
   <url>
-    <loc>https://wetheleader.online/</loc>
+    <loc>https://wetheleaderskkd.in/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="ta" href="https://wetheleader.online/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://wetheleader.online/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://wetheleader.online/" />
+    <xhtml:link rel="alternate" hreflang="ta" href="https://wetheleaderskkd.in/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://wetheleaderskkd.in/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wetheleaderskkd.in/" />
     <image:image>
-      <image:loc>https://wetheleader.online/we-the-leader-logo.jpg</image:loc>
+      <image:loc>https://wetheleaderskkd.in/we-the-leader-logo.jpg</image:loc>
       <image:title>We The Leaders Kinathukadavu Official Logo</image:title>
       <image:caption>We The Leaders - Lead The Change, Kinathukadavu, Coimbatore</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://wetheleader.online/community-group.jpg</image:loc>
+      <image:loc>https://wetheleaderskkd.in/community-group.jpg</image:loc>
       <image:title>We The Leaders Community Group Photograph</image:title>
       <image:caption>Youth Leadership and Community Development in Kinathukadavu</image:caption>
     </image:image>
@@ -26,15 +26,15 @@
 
   <!-- 2. About Page: APA Manikandakumar -->
   <url>
-    <loc>https://wetheleader.online/about</loc>
+    <loc>https://wetheleaderskkd.in/about</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ta" href="https://wetheleader.online/about" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://wetheleader.online/about" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://wetheleader.online/about" />
+    <xhtml:link rel="alternate" hreflang="ta" href="https://wetheleaderskkd.in/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://wetheleaderskkd.in/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wetheleaderskkd.in/about" />
     <image:image>
-      <image:loc>https://wetheleader.online/apa-manikandakumar.jpg</image:loc>
+      <image:loc>https://wetheleaderskkd.in/apa-manikandakumar.jpg</image:loc>
       <image:title>APA Manikandakumar - We The Leaders Kinathukadavu</image:title>
       <image:caption>APA Manikandakumar, Founder and Leader of We The Leaders</image:caption>
     </image:image>
@@ -42,35 +42,35 @@
 
   <!-- 3. Member Registration -->
   <url>
-    <loc>https://wetheleader.online/register</loc>
+    <loc>https://wetheleaderskkd.in/register</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ta" href="https://wetheleader.online/register" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://wetheleader.online/register" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://wetheleader.online/register" />
+    <xhtml:link rel="alternate" hreflang="ta" href="https://wetheleaderskkd.in/register" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://wetheleaderskkd.in/register" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wetheleaderskkd.in/register" />
   </url>
 
   <!-- 4. Download ID Card Portal -->
   <url>
-    <loc>https://wetheleader.online/download-id</loc>
+    <loc>https://wetheleaderskkd.in/download-id</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ta" href="https://wetheleader.online/download-id" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://wetheleader.online/download-id" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://wetheleader.online/download-id" />
+    <xhtml:link rel="alternate" hreflang="ta" href="https://wetheleaderskkd.in/download-id" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://wetheleaderskkd.in/download-id" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wetheleaderskkd.in/download-id" />
   </url>
 
   <!-- 5. Public Grievances / Complaints Portal -->
   <url>
-    <loc>https://wetheleader.online/complaints</loc>
+    <loc>https://wetheleaderskkd.in/complaints</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <xhtml:link rel="alternate" hreflang="ta" href="https://wetheleader.online/complaints" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://wetheleader.online/complaints" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://wetheleader.online/complaints" />
+    <xhtml:link rel="alternate" hreflang="ta" href="https://wetheleaderskkd.in/complaints" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://wetheleaderskkd.in/complaints" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wetheleaderskkd.in/complaints" />
   </url>
 
 </urlset>

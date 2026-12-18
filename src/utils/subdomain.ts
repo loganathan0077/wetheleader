@@ -1,18 +1,18 @@
 /**
  * Subdomain and Host Routing Utility
- * Handles clean separation between the public website (www.wetheleader.online)
- * and the dedicated administrative portal (admin.wetheleader.online).
+ * Handles clean separation between the public website (www.wetheleaderskkd.in)
+ * and the dedicated administrative portal (admin.wetheleaderskkd.in).
  */
 
-export const ADMIN_SUBDOMAIN = 'admin.wetheleader.online';
-export const PUBLIC_DOMAIN = 'www.wetheleader.online';
-export const APEX_DOMAIN = 'wetheleader.online';
+export const ADMIN_SUBDOMAIN = 'admin.wetheleaderskkd.in';
+export const PUBLIC_DOMAIN = 'www.wetheleaderskkd.in';
+export const APEX_DOMAIN = 'wetheleaderskkd.in';
 
 /**
  * Checks whether the current window location corresponds to the admin subdomain.
  *
  * Supported environments:
- * 1. Production: admin.wetheleader.online
+ * 1. Production: admin.wetheleaderskkd.in
  * 2. Wildcard subdomains: admin.* (e.g., admin.localhost, admin-preview.vercel.app)
  * 3. Path-based check: /admin or /admin/*
  * 4. Query param override (useful for local development/testing): ?subdomain=admin or ?admin=true
@@ -23,7 +23,7 @@ export function isAdminHost(): boolean {
 
   const hostname = window.location.hostname.toLowerCase();
 
-  // 1. Direct subdomain match (e.g., admin.wetheleader.online, admin.localhost)
+  // 1. Direct subdomain match (e.g., admin.wetheleaderskkd.in, admin.localhost)
   if (hostname.startsWith('admin.') || hostname === 'admin') {
     return true;
   }
@@ -61,7 +61,7 @@ export function getPublicSiteUrl(): string {
   if (typeof window === 'undefined') return `https://${PUBLIC_DOMAIN}`;
 
   const hostname = window.location.hostname.toLowerCase();
-  if (hostname.includes('wetheleader.online')) {
+  if (hostname.includes('wetheleaderskkd.in')) {
     return `https://${PUBLIC_DOMAIN}`;
   }
 
@@ -85,7 +85,7 @@ export function getAdminPortalUrl(): string {
   if (typeof window === 'undefined') return `https://${ADMIN_SUBDOMAIN}`;
 
   const hostname = window.location.hostname.toLowerCase();
-  if (hostname.includes('wetheleader.online')) {
+  if (hostname.includes('wetheleaderskkd.in')) {
     return `https://${ADMIN_SUBDOMAIN}`;
   }
 

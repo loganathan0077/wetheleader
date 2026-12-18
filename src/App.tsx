@@ -34,14 +34,14 @@ export const AppContent: React.FC = () => {
   const [selectedMemberForDetail, setSelectedMemberForDetail] = useState<Member | null>(null);
   const [trackPrefill, setTrackPrefill] = useState<{ number: string; mobile: string }>({ number: '', mobile: '' });
 
-  // Check if current host is the admin subdomain (admin.wetheleader.online)
+  // Check if current host is the admin subdomain (admin.wetheleaderskkd.in)
   const isAdminDomain = isAdminHost();
 
   // Redirect public production visits to /admin to the dedicated admin subdomain
   useEffect(() => {
     if (!isAdminDomain && typeof window !== 'undefined') {
       const pathname = window.location.pathname.toLowerCase();
-      const isProd = window.location.hostname.includes('wetheleader.online');
+      const isProd = window.location.hostname.includes('wetheleaderskkd.in');
       if (isProd && (pathname === '/admin' || pathname.startsWith('/admin/'))) {
         window.location.href = getAdminPortalUrl();
       }
@@ -147,7 +147,7 @@ export const AppContent: React.FC = () => {
   };
 
   // =========================================================================
-  // SCENARIO 1: ADMIN SUBDOMAIN (admin.wetheleader.online)
+  // SCENARIO 1: ADMIN SUBDOMAIN (admin.wetheleaderskkd.in)
   // Dedicated, isolated admin portal environment
   // =========================================================================
   if (isAdminDomain) {
@@ -207,7 +207,7 @@ export const AppContent: React.FC = () => {
   }
 
   // =========================================================================
-  // SCENARIO 2: PUBLIC WEBSITE (www.wetheleader.online / wetheleader.online)
+  // SCENARIO 2: PUBLIC WEBSITE (www.wetheleaderskkd.in / wetheleaderskkd.in)
   // Clean public experience without Admin Portal header button
   // =========================================================================
   return (
@@ -234,7 +234,7 @@ export const AppContent: React.FC = () => {
             'கோயம்புத்தூர் சமூக சேவை',
             'இளைஞர் தலைமைத்துவ அமைப்பு'
           ]}
-          canonicalUrl="https://wetheleader.online/"
+          canonicalUrl="https://wetheleaderskkd.in/"
           ogType="website"
           schemas={[getOrganizationSchema(), getWebSiteSchema()]}
         />
@@ -255,8 +255,8 @@ export const AppContent: React.FC = () => {
             'திரு APA மணிகண்டகுமார்',
             'வீ த லீடர்ஸ் கிணத்துக்கடவு'
           ]}
-          canonicalUrl="https://wetheleader.online/about"
-          ogImage="https://wetheleader.online/apa-manikandakumar.jpg"
+          canonicalUrl="https://wetheleaderskkd.in/about"
+          ogImage="https://wetheleaderskkd.in/apa-manikandakumar.jpg"
           ogType="profile"
           breadcrumbs={[
             { name: 'Home', url: '/' },
@@ -277,7 +277,7 @@ export const AppContent: React.FC = () => {
             'social service volunteer Pollachi',
             'உறுப்பினர் பதிவு வீ த லீடர்ஸ்'
           ]}
-          canonicalUrl="https://wetheleader.online/register"
+          canonicalUrl="https://wetheleaderskkd.in/register"
           breadcrumbs={[
             { name: 'Home', url: '/' },
             { name: 'Member Registration', url: '/register' }
@@ -289,7 +289,7 @@ export const AppContent: React.FC = () => {
         <SEOHead 
           title="Download Membership ID Card | We The Leaders Kinathukadavu"
           description="Download or print your official We The Leaders digital membership ID card. Verified digital card for active members in Kinathukadavu and Coimbatore."
-          canonicalUrl="https://wetheleader.online/download-id"
+          canonicalUrl="https://wetheleaderskkd.in/download-id"
           noindex={true}
           breadcrumbs={[
             { name: 'Home', url: '/' },
@@ -302,7 +302,7 @@ export const AppContent: React.FC = () => {
         <SEOHead 
           title="Registration Successful | We The Leaders Kinathukadavu"
           description="Welcome to We The Leaders Kinathukadavu. Your official digital membership has been created."
-          canonicalUrl="https://wetheleader.online/register"
+          canonicalUrl="https://wetheleaderskkd.in/register"
           noindex={true}
         />
       )}
@@ -318,7 +318,7 @@ export const AppContent: React.FC = () => {
             'Kinathukadavu civic issues',
             'Coimbatore community complaints',
           ]}
-          canonicalUrl="https://wetheleader.online/complaints"
+          canonicalUrl="https://wetheleaderskkd.in/complaints"
           breadcrumbs={[
             { name: 'Home', url: '/' },
             { name: 'மக்கள் குறைகள் (Public Grievances)', url: '/complaints' },
@@ -330,7 +330,7 @@ export const AppContent: React.FC = () => {
         <SEOHead
           title="புகார் நிலை கண்காணிப்பு | We The Leaders"
           description="Track your public grievance status securely with We The Leaders Kinathukadavu."
-          canonicalUrl="https://wetheleader.online/complaints/track"
+          canonicalUrl="https://wetheleaderskkd.in/complaints/track"
           noindex={true}
         />
       )}
@@ -339,7 +339,7 @@ export const AppContent: React.FC = () => {
         <SEOHead
           title="Privacy Policy & Data Retention | We The Leaders"
           description="Privacy notice and data retention policy for We The Leaders Kinathukadavu public grievance and membership portal."
-          canonicalUrl="https://wetheleader.online/privacy"
+          canonicalUrl="https://wetheleaderskkd.in/privacy"
         />
       )}
 

@@ -401,7 +401,7 @@ export const CR80MembershipCard = forwardRef<HTMLDivElement, CR80MembershipCardP
             style={{ backgroundColor: '#20223E', height: '26px' }}
           >
             <span className="text-center text-white font-extrabold tracking-wider lowercase leading-none">
-              www.wetheleader.online
+              www.wetheleaderskkd.in
             </span>
           </div>
         </div>
@@ -521,7 +521,7 @@ export const CR80MembershipCard = forwardRef<HTMLDivElement, CR80MembershipCardP
           style={{ backgroundColor: '#20223E', height: '26px' }}
         >
           <span className="text-center text-white font-extrabold tracking-wider lowercase leading-none">
-            www.wetheleader.online
+            www.wetheleaderskkd.in
           </span>
         </div>
       </div>

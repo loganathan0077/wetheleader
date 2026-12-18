@@ -1170,7 +1170,7 @@ ON CONFLICT (key) DO NOTHING;
                   </div>
                   <div className="flex flex-col">
                     <span className="text-xs text-slate-800 font-medium leading-none">We The Leaders</span>
-                    <span className="text-[10px] text-slate-500 leading-none mt-0.5">https://wetheleader.online</span>
+                    <span className="text-[10px] text-slate-500 leading-none mt-0.5">https://wetheleaderskkd.in</span>
                   </div>
                 </div>
                 <h3 className="text-base sm:text-lg font-medium text-[#1a0dab] hover:underline cursor-pointer leading-snug">
@@ -1241,7 +1241,7 @@ ON CONFLICT (key) DO NOTHING;
                     type="text"
                     value={settings.seo_og_image || ''}
                     onChange={e => handleTextChange('seo_og_image', e.target.value)}
-                    placeholder="https://wetheleader.online/we-the-leader-logo.jpg"
+                    placeholder="https://wetheleaderskkd.in/we-the-leader-logo.jpg"
                     className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#91BD32] text-[#20223E]"
                   />
                   <p className="text-[11px] text-slate-500 mt-1.5">
@@ -1261,7 +1261,7 @@ ON CONFLICT (key) DO NOTHING;
                     className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#91BD32] text-[#20223E]"
                   />
                   <p className="text-[11px] text-slate-500 mt-1.5">
-                    Paste the verification code from Google Search Console to prove ownership of wetheleader.online.
+                    Paste the verification code from Google Search Console to prove ownership of wetheleaderskkd.in.
                   </p>
                 </div>
               </div>
