@@ -116,102 +116,94 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#20223E] text-white shadow-md border-b-2 border-[#91BD32] max-w-full">
+      <header className="sticky top-0 z-40 bg-[#20213E] text-white shadow-md border-b-2 border-[#FF8500] max-w-full">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20">
             
             {/* Logo & Brand Info */}
             <button 
               onClick={() => onNavigate('home')}
-              className="flex items-center gap-2 sm:gap-3 text-left focus:outline-none group flex-shrink-0 cursor-pointer"
+              className="flex items-center gap-2.5 sm:gap-3 text-left focus:outline-none group flex-shrink-0 cursor-pointer"
             >
-              <div className="bg-white p-1 sm:p-1.5 rounded-lg shadow-sm border border-slate-200 transition-transform group-hover:scale-105">
-                <img 
-                  src="/logo.svg" 
-                  alt="WE the Leaders Logo" 
-                  className="h-8 sm:h-10 w-auto object-contain max-w-[110px] sm:max-w-[170px]"
-                  onError={(e) => {
-                    const target = e.currentTarget;
-                    if (!target.src.includes('we-the-leader-logo.jpg')) {
-                      target.src = '/we-the-leader-logo.jpg';
-                    }
-                  }}
-                />
-              </div>
-              <div className="hidden md:block">
-                <div className="font-extrabold text-base sm:text-lg tracking-tight text-white leading-tight">
-                  {t('orgName')}
+              <img 
+                src="/logo.svg" 
+                alt="WE the Leaders Logo" 
+                className="h-9 sm:h-11 w-auto object-contain transition-transform group-hover:scale-105"
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  if (!target.src.includes('we-the-leader-logo.jpg')) {
+                    target.src = '/we-the-leader-logo.jpg';
+                  }
+                }}
+              />
+              <div>
+                <div className="font-extrabold text-sm sm:text-lg tracking-tight text-white leading-tight">
+                  WE the Leaders
                 </div>
-                <div className="text-xs font-bold text-[#91BD32] tracking-wider uppercase">
-                  {t('tagline')}
+                <div className="text-[10px] sm:text-xs font-bold text-[#FF8500] tracking-wider uppercase">
+                  LEAD THE CHANGE
                 </div>
-                <div className="text-[10px] text-slate-300 font-medium tracking-wide">
-                  {t('location')}
+                <div className="text-[10px] text-white/90 font-medium tracking-wide">
+                  கிணத்துக்கடவு | கோயம்புத்தூர்
                 </div>
               </div>
             </button>
 
             {/* Right: Desktop Navigation, Language Switcher & Hamburger Menu */}
-            <div className="flex items-center gap-1.5 sm:gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               {/* Quick Navigation (Desktop Only - Hidden on Mobile) */}
-              <nav className="hidden md:flex items-center gap-2">
+              <nav className="hidden md:flex items-center gap-2.5">
                 <button
                   onClick={() => onNavigate('about')}
-                  className={`px-3 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
-                    currentView === 'about'
-                      ? 'bg-[#91BD32] text-[#20223E]'
-                      : 'text-slate-200 hover:text-white hover:bg-white/10'
+                  className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm cursor-pointer bg-[#FF8500] hover:bg-[#e67800] text-white ${
+                    currentView === 'about' ? 'ring-2 ring-white/50' : ''
                   }`}
-                  title={language === 'ta' ? 'à®Žà®™à¯à®•à®³à¯ˆà®ªà¯ à®ªà®±à¯à®±à®¿' : 'About Us'}
+                  title={language === 'ta' ? 'எங்களைப் பற்றி' : 'About Us'}
                 >
-                  <Info className="w-4 h-4" />
-                  <span>{language === 'ta' ? 'à®Žà®™à¯à®•à®³à¯ˆà®ªà¯ à®ªà®±à¯à®±à®¿' : 'About Us'}</span>
+                  <Info className="w-4 h-4 text-white flex-shrink-0" />
+                  <span>{language === 'ta' ? 'எங்களைப் பற்றி' : 'About Us'}</span>
                 </button>
 
                 <button
                   onClick={() => onNavigate('complaints')}
-                  className={`px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-sm font-extrabold transition-colors flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shadow-sm cursor-pointer ${
-                    currentView === 'complaints' || currentView === 'complaints/track'
-                      ? 'bg-[#7aa327] text-white ring-2 ring-white/40'
-                      : 'bg-[#91BD32] hover:bg-[#80a82b] text-white'
+                  className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm cursor-pointer bg-[#FF8500] hover:bg-[#e67800] text-white ${
+                    currentView === 'complaints' || currentView === 'complaints/track' ? 'ring-2 ring-white/50' : ''
                   }`}
-                  title={language === 'ta' ? 'à®®à®•à¯à®•à®³à¯ à®•à¯à®±à¯ˆà®•à®³à¯' : 'Public Grievances'}
+                  title={language === 'ta' ? 'மக்கள் குறைகள்' : 'Public Grievances'}
                 >
-                  <Megaphone className="w-3.5 h-3.5 sm:w-4 sm:h-4 flex-shrink-0" />
-                  <span>{language === 'ta' ? 'à®®à®•à¯à®•à®³à¯ à®•à¯à®±à¯ˆà®•à®³à¯' : 'Public Grievances'}</span>
+                  <Megaphone className="w-4 h-4 text-white flex-shrink-0" />
+                  <span>{language === 'ta' ? 'மக்கள் குறைகள்' : 'Public Grievances'}</span>
                 </button>
 
                 <button
                   onClick={() => onNavigate('register')}
-                  className={`px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-extrabold transition-colors flex items-center gap-1 sm:gap-1.5 cursor-pointer ${
-                    currentView === 'register'
-                      ? 'bg-[#91BD32] text-[#20223E]'
-                      : 'bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] shadow-sm'
+                  className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm cursor-pointer bg-[#FF8500] hover:bg-[#e67800] text-white ${
+                    currentView === 'register' ? 'ring-2 ring-white/50' : ''
                   }`}
                 >
-                  <UserPlus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                  <span className="truncate">{t('navRegister')}</span>
+                  <UserPlus className="w-4 h-4 text-white flex-shrink-0" />
+                  <span>{language === 'ta' ? 'பதிவு செய்க' : 'Register'}</span>
                 </button>
               </nav>
 
               {/* Language Switcher Pill (Desktop Only - Hidden on Mobile) */}
               <button
                 onClick={toggleLanguage}
-                className="hidden md:flex items-center gap-1 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-bold text-white transition-all shadow-sm flex-shrink-0 cursor-pointer"
-                title="Switch Language / à®®à¯Šà®´à®¿à®¯à¯ˆ à®®à®¾à®±à¯à®±à®µà¯à®®à¯"
+                className="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-transparent hover:bg-[#FF8500]/15 border border-[#FF8500] text-sm font-bold text-white transition-all shadow-sm flex-shrink-0 cursor-pointer"
+                title="Switch Language / மொழியை மாற்றவும்"
               >
-                <Globe className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#91BD32]" />
-                <span>{language === 'en' ? 'à®¤à®®à®¿à®´à¯' : 'English'}</span>
+                <Globe className="w-4 h-4 text-[#FF8500]" />
+                <span>{language === 'en' ? 'தமிழ்' : 'English'}</span>
               </button>
 
-              {/* Three-Line Hamburger Icon Button (â˜°) - Always visible, right-aligned on mobile */}
+              {/* Three-Line Hamburger Icon Button (☰) - Always visible, right-aligned on mobile */}
               <button
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="p-2 sm:p-2 rounded-xl bg-white/10 hover:bg-white/20 active:bg-white/30 border border-white/20 text-white transition-all shadow-sm flex items-center justify-center cursor-pointer group"
+                className="p-2 rounded-lg bg-transparent hover:bg-[#FF8500]/15 border border-[#FF8500] text-white transition-all shadow-sm flex items-center justify-center cursor-pointer group"
                 aria-label="Toggle Navigation Menu"
-                title="Menu / à®ªà®Ÿà¯à®Ÿà®¿"
+                title="Menu / பட்டியல்"
               >
-                <Menu className="w-5 h-5 sm:w-5 sm:h-5 text-[#91BD32] group-hover:scale-110 transition-transform" />
+                <Menu className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
               </button>
             </div>
 
