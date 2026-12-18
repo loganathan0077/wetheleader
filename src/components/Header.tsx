@@ -116,7 +116,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-[#20213E] text-white shadow-md border-b-2 border-[#FF8500] max-w-full">
+      <header className="sticky top-0 z-40 bg-[#20213E] text-white shadow-md border-b-2 border-[#91BD32] max-w-full">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-20">
             
@@ -126,7 +126,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               className="flex items-center gap-2.5 sm:gap-3 text-left focus:outline-none group flex-shrink-0 cursor-pointer"
             >
               <img 
-                src="/logo.svg" 
+                src="/logo1.png" 
                 alt="WE the Leaders Logo" 
                 className="h-9 sm:h-11 w-auto object-contain transition-transform group-hover:scale-105"
                 onError={(e) => {
@@ -155,7 +155,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               <nav className="hidden md:flex items-center gap-2.5">
                 <button
                   onClick={() => onNavigate('about')}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm cursor-pointer bg-[#FF8500] hover:bg-[#e67800] text-white ${
+                  className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm cursor-pointer bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] ${
                     currentView === 'about' ? 'ring-2 ring-white/50' : ''
                   }`}
                   title={language === 'ta' ? 'எங்களைப் பற்றி' : 'About Us'}
@@ -166,7 +166,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
 
                 <button
                   onClick={() => onNavigate('complaints')}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm cursor-pointer bg-[#FF8500] hover:bg-[#e67800] text-white ${
+                  className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm cursor-pointer bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] ${
                     currentView === 'complaints' || currentView === 'complaints/track' ? 'ring-2 ring-white/50' : ''
                   }`}
                   title={language === 'ta' ? 'மக்கள் குறைகள்' : 'Public Grievances'}
@@ -177,7 +177,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
 
                 <button
                   onClick={() => onNavigate('register')}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm cursor-pointer bg-[#FF8500] hover:bg-[#e67800] text-white ${
+                  className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm cursor-pointer bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] ${
                     currentView === 'register' ? 'ring-2 ring-white/50' : ''
                   }`}
                 >
@@ -189,17 +189,17 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               {/* Language Switcher Pill (Desktop Only - Hidden on Mobile) */}
               <button
                 onClick={toggleLanguage}
-                className="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-transparent hover:bg-[#FF8500]/15 border border-[#FF8500] text-sm font-bold text-white transition-all shadow-sm flex-shrink-0 cursor-pointer"
+                className="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-lg bg-transparent hover:bg-[#91BD32]/15 border border-[#91BD32] text-sm font-bold text-white transition-all shadow-sm flex-shrink-0 cursor-pointer"
                 title="Switch Language / மொழியை மாற்றவும்"
               >
-                <Globe className="w-4 h-4 text-[#FF8500]" />
+                <Globe className="w-4 h-4 text-[#91BD32]" />
                 <span>{language === 'en' ? 'தமிழ்' : 'English'}</span>
               </button>
 
               {/* Three-Line Hamburger Icon Button (☰) - Always visible, right-aligned on mobile */}
               <button
                 onClick={() => setMenuOpen(!menuOpen)}
-                className="p-2 rounded-lg bg-transparent hover:bg-[#FF8500]/15 border border-[#FF8500] text-white transition-all shadow-sm flex items-center justify-center cursor-pointer group"
+                className="p-2 rounded-lg bg-transparent hover:bg-[#91BD32]/15 border border-[#91BD32] text-white transition-all shadow-sm flex items-center justify-center cursor-pointer group"
                 aria-label="Toggle Navigation Menu"
                 title="Menu / பட்டியல்"
               >
@@ -234,7 +234,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
           <div className="flex items-center gap-3">
             <div className="bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm flex-shrink-0">
               <img
-                src="/logo.svg"
+                src="/logo1.png"
                 alt="WE the Leaders Logo"
                 className="h-10 w-auto object-contain"
                 onError={(e) => {
@@ -455,4 +455,5 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
     </>
   );
 };
+
 
