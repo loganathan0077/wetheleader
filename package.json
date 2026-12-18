@@ -10,6 +10,8 @@
     "preview": "vite preview --host 0.0.0.0 --port 3000"
   },
   "dependencies": {
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/util": "^0.12.2",
     "@supabase/supabase-js": "^2.49.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/jszip": "^3.4.0",

@@ -194,6 +194,19 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
                 </button>
 
                 <button
+                  onClick={() => onNavigate('about-kinathukadavu')}
+                  className={`p-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors flex items-center gap-1.5 cursor-pointer ${
+                    currentView === 'about-kinathukadavu'
+                      ? 'bg-[#91BD32] text-[#20223E]'
+                      : 'text-slate-200 hover:text-white hover:bg-white/10'
+                  }`}
+                  title={language === 'ta' ? 'நமது கிணத்துக்கடவு' : 'About Kinathukadavu'}
+                >
+                  <MapPin className="w-4 h-4" />
+                  <span className="hidden sm:inline">{language === 'ta' ? 'நமது கிணத்துக்கடவு' : 'About Kinathukadavu'}</span>
+                </button>
+
+                <button
                   onClick={() => onNavigate('complaints')}
                   className={`px-2 sm:px-3 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-sm font-extrabold transition-colors flex items-center gap-1 sm:gap-1.5 whitespace-nowrap shadow-sm cursor-pointer ${
                     currentView === 'complaints' || currentView === 'complaints/track'
@@ -492,6 +505,24 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
                 <Info className="w-4 h-4 text-[#2878B9] flex-shrink-0" />
                 <span className="text-sm font-bold">
                   {language === 'ta' ? 'அமைப்பைப் பற்றி (About Us)' : 'About We The Leaders'}
+                </span>
+              </button>
+
+              {/* About Kinathukadavu */}
+              <button
+                onClick={() => {
+                  onNavigate('about-kinathukadavu');
+                  setMenuOpen(false);
+                }}
+                className={`w-full px-3 py-2.5 rounded-xl transition-colors flex items-center gap-3 text-left cursor-pointer ${
+                  currentView === 'about-kinathukadavu'
+                    ? 'bg-[#91BD32]/20 text-[#20223E] font-black'
+                    : 'hover:bg-slate-100 text-slate-700'
+                }`}
+              >
+                <MapPin className="w-4 h-4 text-emerald-700 flex-shrink-0" />
+                <span className="text-sm font-bold">
+                  {language === 'ta' ? 'நமது கிணத்துக்கடவு | About Kinathukadavu' : 'About Kinathukadavu'}
                 </span>
               </button>
 

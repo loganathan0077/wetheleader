@@ -73,4 +73,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://wetheleaderskkd.in/complaints" />
   </url>
 
+  <!-- 6. About Kinathukadavu -->
+  <url>
+    <loc>https://wetheleaderskkd.in/about-kinathukadavu</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ta" href="https://wetheleaderskkd.in/about-kinathukadavu" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://wetheleaderskkd.in/about-kinathukadavu" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://wetheleaderskkd.in/about-kinathukadavu" />
+    <image:image>
+      <image:loc>https://wetheleaderskkd.in/images/kinathukadavu/hero-kinathukadavu.jpg</image:loc>
+      <image:title>நமது கிணத்துக்கடவு | About Kinathukadavu</image:title>
+      <image:caption>Kinathukadavu town and surrounding greenery in Coimbatore District</image:caption>
+    </image:image>
+  </url>
+
 </urlset>

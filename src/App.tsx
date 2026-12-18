@@ -8,6 +8,7 @@ import { RegistrationPage } from './pages/RegistrationPage';
 import { RegistrationSuccessPage } from './pages/RegistrationSuccessPage';
 import { DownloadIdCardPage } from './pages/DownloadIdCardPage';
 import { AboutUsPage } from './pages/AboutUsPage';
+import { AboutKinathukadavu } from './pages/AboutKinathukadavu';
 import { ComplaintsPage } from './pages/ComplaintsPage';
 import { ComplaintTrackPage } from './pages/ComplaintTrackPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
@@ -105,7 +106,9 @@ export const AppContent: React.FC = () => {
       const action = params.get('action');
       const view = params.get('view');
 
-      if (pathname === '/about' || view === 'about' || hash === '#about' || hash === '#about-us') {
+      if (pathname === '/about-kinathukadavu' || view === 'about-kinathukadavu' || hash === '#about-kinathukadavu') {
+        setCurrentView('about-kinathukadavu');
+      } else if (pathname === '/about' || view === 'about' || hash === '#about' || hash === '#about-us') {
         setCurrentView('about');
       } else if (pathname === '/complaints/track' || view === 'complaints/track' || hash === '#complaints/track') {
         setCurrentView('complaints/track');
@@ -266,6 +269,30 @@ export const AppContent: React.FC = () => {
         />
       )}
 
+      {currentView === 'about-kinathukadavu' && (
+        <SEOHead
+          title="நமது கிணத்துக்கடவு | About Kinathukadavu – We The Leaders"
+          description="கோயம்புத்தூர் மாவட்டத்தின் கிணத்துக்கடவு பேரூராட்சி, ஊராட்சி ஒன்றியம், வரலாறு, மக்கள் தொகை, கல்வி, விவசாயம் மற்றும் வளர்ச்சி குறித்த முழுமையான தகவல்கள்."
+          keywords={[
+            'Kinathukadavu',
+            'Kinathukadavu Coimbatore',
+            'About Kinathukadavu',
+            'கிணத்துக்கடவு',
+            'கிணத்துக்கடவு வரலாறு',
+            'கிணத்துக்கடவு பேரூராட்சி',
+            'கிணத்துக்கடவு ஊராட்சி ஒன்றியம்'
+          ]}
+          canonicalUrl="https://wetheleaderskkd.in/about-kinathukadavu"
+          ogImage="https://wetheleaderskkd.in/images/kinathukadavu/hero-kinathukadavu.jpg"
+          ogType="website"
+          breadcrumbs={[
+            { name: 'Home', url: '/' },
+            { name: 'About Kinathukadavu', url: '/about-kinathukadavu' }
+          ]}
+          schemas={[getOrganizationSchema()]}
+        />
+      )}
+
       {currentView === 'register' && (
         <SEOHead 
           title="Member Registration | We The Leaders Kinathukadavu"
@@ -413,6 +440,15 @@ export const AppContent: React.FC = () => {
           <DownloadIdCardPage 
             onBackToHome={() => {
               navigateToView('home');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
+
+        {currentView === 'about-kinathukadavu' && (
+          <AboutKinathukadavu
+            onNavigate={(view) => {
+              navigateToView(view);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           />

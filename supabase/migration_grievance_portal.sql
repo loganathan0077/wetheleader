@@ -573,7 +573,15 @@ BEGIN
     END IF;
 
     IF p_file_size <= 0 OR p_file_size > 10485760 THEN
-        RAISE EXCEPTION 'Attachment file size exceeds 10MB limit.';
+        RAISE EXCEPTION 'Attachment file size exceeds limit.';
+    END IF;
+
+    IF p_file_type LIKE 'image/%' AND p_file_size > 1048576 THEN
+        RAISE EXCEPTION 'Compressed photo size exceeds 1 MB limit.';
+    END IF;
+
+    IF p_file_type LIKE 'video/%' AND p_file_size > 3145728 THEN
+        RAISE EXCEPTION 'Compressed video size exceeds 3 MB limit.';
     END IF;
 
     IF p_file_type NOT IN ('image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/webm', 'video/quicktime') THEN
