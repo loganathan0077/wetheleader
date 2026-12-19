@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLanguage } from './context/LanguageContext';
 import { useAuth } from './context/AuthContext';
 import { Header } from './components/Header';
+import { ComplaintPopup } from './components/ComplaintPopup';
 import { Footer } from './components/Footer';
 import { HomePage } from './pages/HomePage';
 import { RegistrationPage } from './pages/RegistrationPage';
@@ -377,6 +378,15 @@ export const AppContent: React.FC = () => {
       />
 
       <main className="flex-1">
+        {currentView === 'home' && (
+          <ComplaintPopup
+            onRegisterComplaint={() => {
+              navigateToView('complaints');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
+
         {currentView === 'home' && (
           <HomePage 
             onRegisterClick={() => {
