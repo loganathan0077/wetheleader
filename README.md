@@ -39,7 +39,7 @@ Official mobile-first web application for **WE the Leaders**, Kinathukadavu, Coi
    - Sensitive identification (Aadhaar, Voter ID) strictly excluded from confirmation card.
 
 6. **Single Admin Portal:**
-   - Secure login using credentials (`kkd@wetheleader.com` / `KKD@wetheleader2026` or cloud Supabase Auth).
+   - Secure administrator login powered by Supabase Auth.
    - Exactly one admin account — no complex permissions or unnecessary roles.
 
 7. **Admin Dashboard (Dynamic Statistics):**
@@ -92,8 +92,7 @@ npm run preview
 
 ## 🔐 Admin Credentials
 
-- **Username / Email:** `kkd@wetheleader.com`
-- **Password:** `KKD@wetheleader2026`
+- Administrator accounts are managed securely via **Supabase Auth** (Dashboard > Authentication > Users).
 
 ---
 

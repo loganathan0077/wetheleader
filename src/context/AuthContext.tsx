@@ -163,31 +163,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     }
 
-    // 2. OFFLINE DEVELOPMENT MODE ONLY
-    // Strictly allowed in local development (import.meta.env.DEV) when Supabase is not configured
-    if (import.meta.env.DEV && !isSupabaseConfigured) {
-      // Local dev testing credentials
-      const validDevUser = fullEmail === 'kkd@wetheleader.com' || fullEmail === 'admin@wetheleader.org';
-      const validDevPass = pass === 'KKD@wetheleader2026' || pass === 'admin123';
-
-      if (validDevUser && validDevPass) {
-        const user: AdminUser = {
-          id: 'dev-admin-local',
-          email: fullEmail,
-          name: 'WE the Leaders Admin (Local Dev Mode)'
-        };
-        setAdminUser(user);
-        localStorage.setItem(ADMIN_STORAGE_KEY, JSON.stringify(user));
-        return { success: true };
-      }
-
-      return { 
-        success: false, 
-        error: 'Invalid dev credentials. Please check your username and password.' 
-      };
-    }
-
-    // Production environment without Supabase configuration is strictly blocked
+    // Supabase Auth is required for all environments
     return { 
       success: false, 
       error: 'Authentication service is unavailable. Please configure Supabase in your environment.' 
