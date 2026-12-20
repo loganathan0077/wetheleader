@@ -232,7 +232,7 @@ export const LeadershipManagement: React.FC = () => {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-14 h-14 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 flex-shrink-0">
-                    {p.photo_url ? (
+                    {p.photo_url && !p.photo_url.startsWith('r2:') ? (
                       <img src={p.photo_url} alt={p.full_name_en} className="w-full h-full object-cover" />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-slate-400">
@@ -310,7 +310,7 @@ export const LeadershipManagement: React.FC = () => {
                 <h3 className="font-black text-[#20223E] uppercase">1. Profile Photo (1:1 · 600×600 · Max 5MB)</h3>
                 <div className="flex items-center gap-4">
                   <div className="w-20 h-20 rounded-xl overflow-hidden border border-slate-300 bg-white flex-shrink-0 flex items-center justify-center">
-                    {photoPreview ? (
+                    {photoPreview && !photoPreview.startsWith('r2:') ? (
                       <img src={photoPreview} alt="Preview" className="w-full h-full object-cover" />
                     ) : (
                       <Users className="w-8 h-8 text-slate-400" />
