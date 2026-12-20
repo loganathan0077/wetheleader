@@ -792,4 +792,87 @@ export const complaintService = {
 
     return { success: false, error: 'Storage upload requires Supabase configuration.' };
   },
+
+  async uploadActionEvidencePhoto(
+    complaintId: string,
+    complaintNumber: string,
+    updateId: string,
+    file: File,
+    isPublished: boolean
+  ): Promise<{ success: boolean; storagePath?: string; error?: string }> {
+    const allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+    if (!allowed.includes(file.type)) {
+      return { success: false, error: 'Only JPG, JPEG, PNG, and WEBP images are supported.' };
+    }
+    if (file.size <= 0 || file.size > 5 * 1024 * 1024) {
+      return { success: false, error: 'Image size must be 5 MB or less.' };
+    }
+    if (!isSupabaseConfigured || !supabase) {
+      return { success: false, error: 'Storage upload requires Supabase configuration.' };
+    }
+
+    const { data: sessionData } = await supabase.auth.getSession();
+    const token = sessionData.session?.access_token;
+    if (!token) {
+      return { success: false, error: 'Admin authentication required.' };
+    }
+
+    const { data: presignData, error: presignErr } = await supabase.functions.invoke('r2-presign', {
+      body: {
+        action: 'upload_evidence',
+        complaint_number: complaintNumber,
+        update_id: updateId,
+        filename: file.name,
+        content_type: file.type,
+        file_size: file.size,
+      },
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    if (presignErr || !presignData?.uploadUrl || !presignData?.storagePath) {
+      return { success: false, error: presignErr?.message || presignData?.error || 'Failed to get upload URL.' };
+    }
+
+    const putRes = await fetch(presignData.uploadUrl, {
+      method: 'PUT',
+      headers: { 'Content-Type': file.type },
+      body: file,
+    });
+    if (!putRes.ok) {
+      return { success: false, error: `R2 upload failed (${putRes.status}).` };
+    }
+
+    const { data: userData } = await supabase.auth.getUser();
+    const { error: dbErr } = await supabase.from('wtl_complaint_attachments').insert({
+      complaint_id: complaintId,
+      update_id: updateId,
+      storage_path: presignData.storagePath,
+      original_filename: file.name,
+      file_type: file.type,
+      file_size: file.size,
+      is_action_evidence: true,
+      is_published: isPublished,
+      uploaded_by: userData.user?.email || 'admin',
+    });
+
+    if (dbErr) {
+      return { success: false, error: dbErr.message };
+    }
+
+    return { success: true, storagePath: presignData.storagePath };
+  },
+
+  async getPublicEvidenceSignedUrl(storagePath: string): Promise<string | null> {
+    if (!isSupabaseConfigured || !supabase || !storagePath.startsWith('r2:')) {
+      return null;
+    }
+    const { data, error } = await supabase.functions.invoke('r2-presign', {
+      body: {
+        action: 'public_evidence_download',
+        storage_path: storagePath,
+      },
+    });
+    if (error || !data?.signedUrl) return null;
+    return data.signedUrl;
+  },
 };

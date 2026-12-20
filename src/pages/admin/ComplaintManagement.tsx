@@ -74,6 +74,8 @@ export const ComplaintManagement: React.FC = () => {
   const [newStatus, setNewStatus] = useState<ComplaintStatus>('received');
   const [publicNote, setPublicNote] = useState('');
   const [internalNote, setInternalNote] = useState('');
+  const [evidenceFiles, setEvidenceFiles] = useState<{ file: File; previewUrl: string }[]>([]);
+  const [evidenceError, setEvidenceError] = useState<string | null>(null);
   const [assignTeamId, setAssignTeamId] = useState('');
   const [assignUserId, setAssignUserId] = useState('');
   const [assignNote, setAssignNote] = useState('');
@@ -227,6 +229,24 @@ export const ComplaintManagement: React.FC = () => {
         internalNote
       );
       if (res.success) {
+        if (evidenceFiles.length > 0) {
+          const updateRef = `${selectedComplaint.id}-${Date.now()}`;
+          const isPub = Boolean(publicNote.trim());
+          for (const item of evidenceFiles) {
+            const upRes = await complaintService.uploadActionEvidencePhoto(
+              selectedComplaint.id,
+              selectedComplaint.complaint_number,
+              updateRef,
+              item.file,
+              isPub
+            );
+            if (!upRes.success) {
+              showToast('err', upRes.error || 'Failed to upload action evidence photo.');
+            }
+          }
+          evidenceFiles.forEach((e) => URL.revokeObjectURL(e.previewUrl));
+          setEvidenceFiles([]);
+        }
         showToast('ok', 'Status & notes updated successfully.');
         setPublicNote('');
         setInternalNote('');
@@ -873,13 +893,81 @@ export const ComplaintManagement: React.FC = () => {
                       className="w-full pl-8 pr-3 py-2 rounded-xl border border-amber-300 bg-amber-50/40 text-xs"
                     />
                   </div>
+
+                  {/* ACTION EVIDENCE PHOTOS (Max 2 per status update) */}
+                  <div className="pt-2 border-t border-slate-100 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-bold text-[#20223E] uppercase tracking-wide">
+                        Action Evidence Photos / செயல் நடவடிக்கை புகைப்படங்கள்
+                      </span>
+                      <span className="text-[10px] font-semibold text-slate-500">
+                        Maximum 2 photos ({evidenceFiles.length}/2)
+                      </span>
+                    </div>
+                    {evidenceFiles.length < 2 && (
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-[#20223E] cursor-pointer">
+                        <span>+ Add Photo (JPG/PNG/WEBP, max 5MB)</span>
+                        <input
+                          type="file"
+                          accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                          multiple
+                          className="hidden"
+                          onChange={(e) => {
+                            setEvidenceError(null);
+                            const picked = Array.from(e.target.files || []);
+                            e.target.value = '';
+                            if (evidenceFiles.length + picked.length > 2) {
+                              setEvidenceError('Maximum 2 photos allowed per status update.');
+                              return;
+                            }
+                            const valid: { file: File; previewUrl: string }[] = [];
+                            for (const f of picked) {
+                              if (!['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(f.type)) {
+                                setEvidenceError('Only JPG, JPEG, PNG, and WEBP images are supported.');
+                                return;
+                              }
+                              if (f.size > 5 * 1024 * 1024) {
+                                setEvidenceError('Each photo must be 5 MB or less.');
+                                return;
+                              }
+                              valid.push({ file: f, previewUrl: URL.createObjectURL(f) });
+                            }
+                            setEvidenceFiles((prev) => [...prev, ...valid]);
+                          }}
+                        />
+                      </label>
+                    )}
+                    {evidenceError && (
+                      <p className="text-[11px] text-red-600 font-semibold">{evidenceError}</p>
+                    )}
+                    {evidenceFiles.length > 0 && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {evidenceFiles.map((item, idx) => (
+                          <div key={idx} className="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+                            <img src={item.previewUrl} alt={item.file.name} className="w-full h-28 object-cover" />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                URL.revokeObjectURL(item.previewUrl);
+                                setEvidenceFiles((prev) => prev.filter((_, i) => i !== idx));
+                              }}
+                              className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-red-600 text-white text-[10px] font-bold cursor-pointer"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
                   <button
                     type="button"
                     disabled={actionBusy}
                     onClick={handleStatusUpdate}
                     className="w-full py-2.5 rounded-xl bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] font-black text-xs cursor-pointer"
                   >
-                    Save Status Update
+                    {actionBusy ? 'Saving & Uploading...' : 'Save Status Update'}
                   </button>
                 </div>
 

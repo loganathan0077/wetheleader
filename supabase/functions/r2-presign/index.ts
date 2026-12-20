@@ -11,7 +11,9 @@ const corsHeaders = {
 
 const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp']);
 const MAX_PHOTO_SIZE_BYTES = 700 * 1024; // 700 KB
+const MAX_EVIDENCE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 const MAX_PHOTOS_PER_COMPLAINT = 5;
+const MAX_EVIDENCE_PER_UPDATE = 2;
 
 function getR2Client() {
   const endpoint = Deno.env.get('R2_ENDPOINT');
@@ -196,6 +198,104 @@ serve(async (req) => {
         Key: objectKey,
       });
 
+      const signedUrl = await getSignedUrl(r2, command, { expiresIn: 900 });
+      return jsonResponse({ signedUrl }, 200);
+    }
+
+    if (action === 'upload_evidence') {
+      const authHeader = req.headers.get('Authorization') || '';
+      const userClient = createClient(supabaseUrl, supabaseAnonKey, {
+        global: { headers: { Authorization: authHeader } },
+      });
+
+      const { data: userData, error: authError } = await userClient.auth.getUser();
+      if (authError || !userData?.user) {
+        return jsonResponse({ error: 'Unauthorized' }, 401);
+      }
+
+      const { data: isAdmin, error: roleError } = await userClient.rpc('is_admin');
+      if (roleError || isAdmin !== true) {
+        return jsonResponse({ error: 'Forbidden: Admin access required' }, 403);
+      }
+
+      const complaintNumber = String(body?.complaint_number || '').replace(/[^a-zA-Z0-9_-]/g, '');
+      const updateId = String(body?.update_id || '').replace(/[^a-zA-Z0-9_-]/g, '');
+      const filename = String(body?.filename || 'evidence.jpg').replace(/[^a-zA-Z0-9._-]/g, '_');
+      const contentType = String(body?.content_type || '');
+      const fileSize = Number(body?.file_size || 0);
+
+      if (!complaintNumber || !/^WTL-\d{4}-\d{4,}$/i.test(complaintNumber)) {
+        return jsonResponse({ error: 'Valid complaint_number is required' }, 400);
+      }
+      if (!ALLOWED_IMAGE_TYPES.has(contentType)) {
+        return jsonResponse({ error: 'Unsupported image type' }, 400);
+      }
+      if (fileSize <= 0 || fileSize > MAX_EVIDENCE_SIZE_BYTES) {
+        return jsonResponse({ error: 'Photo exceeds 5 MB limit' }, 400);
+      }
+
+      if (supabaseUrl && supabaseServiceKey && updateId) {
+        const adminClient = createClient(supabaseUrl, supabaseServiceKey, {
+          auth: { persistSession: false, autoRefreshToken: false },
+        });
+        const { count, error: countErr } = await adminClient
+          .from('wtl_complaint_attachments')
+          .select('id', { count: 'exact', head: true })
+          .eq('update_id', updateId)
+          .eq('is_action_evidence', true);
+
+        if (countErr) {
+          return jsonResponse({ error: 'Evidence count check failed' }, 500);
+        }
+        if ((count ?? 0) >= MAX_EVIDENCE_PER_UPDATE) {
+          return jsonResponse(
+            { error: `Maximum ${MAX_EVIDENCE_PER_UPDATE} evidence photos allowed per update` },
+            400
+          );
+        }
+      }
+
+      const folder = updateId || 'draft';
+      const objectKey = `complaints/${complaintNumber}/action-evidence/${folder}/${Date.now()}_${filename}`;
+      const command = new PutObjectCommand({
+        Bucket: bucket,
+        Key: objectKey,
+        ContentType: contentType,
+      });
+
+      const uploadUrl = await getSignedUrl(r2, command, { expiresIn: 300 });
+      return jsonResponse({ uploadUrl, storagePath: `r2:${objectKey}` }, 200);
+    }
+
+    if (action === 'public_evidence_download') {
+      const rawPath = String(body?.storage_path || '');
+      const objectKey = rawPath.startsWith('r2:') ? rawPath.slice(3) : rawPath;
+      if (!objectKey || !objectKey.startsWith('complaints/') || objectKey.includes('..')) {
+        return jsonResponse({ error: 'Invalid storage_path' }, 400);
+      }
+      if (!supabaseUrl || !supabaseServiceKey) {
+        return jsonResponse({ error: 'Server database configuration error' }, 500);
+      }
+
+      const adminClient = createClient(supabaseUrl, supabaseServiceKey, {
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      const { data: attRow } = await adminClient
+        .from('wtl_complaint_attachments')
+        .select('id, is_action_evidence, is_published')
+        .eq('storage_path', `r2:${objectKey}`)
+        .eq('is_action_evidence', true)
+        .eq('is_published', true)
+        .maybeSingle();
+
+      if (!attRow) {
+        return jsonResponse({ error: 'Published evidence not found' }, 404);
+      }
+
+      const command = new GetObjectCommand({
+        Bucket: bucket,
+        Key: objectKey,
+      });
       const signedUrl = await getSignedUrl(r2, command, { expiresIn: 900 });
       return jsonResponse({ signedUrl }, 200);
     }
