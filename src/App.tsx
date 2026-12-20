@@ -10,6 +10,7 @@ import { RegistrationSuccessPage } from './pages/RegistrationSuccessPage';
 import { DownloadIdCardPage } from './pages/DownloadIdCardPage';
 import { AboutUsPage } from './pages/AboutUsPage';
 import { AboutKinathukadavu } from './pages/AboutKinathukadavu';
+import { NirvagigalPage } from './pages/NirvagigalPage';
 import { ComplaintsPage } from './pages/ComplaintsPage';
 import { ComplaintTrackPage } from './pages/ComplaintTrackPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
@@ -107,7 +108,9 @@ export const AppContent: React.FC = () => {
       const action = params.get('action');
       const view = params.get('view');
 
-      if (pathname === '/about-kinathukadavu' || view === 'about-kinathukadavu' || hash === '#about-kinathukadavu') {
+      if (pathname === '/nirvagigal' || view === 'nirvagigal' || hash === '#nirvagigal') {
+        setCurrentView('nirvagigal');
+      } else if (pathname === '/about-kinathukadavu' || view === 'about-kinathukadavu' || hash === '#about-kinathukadavu') {
         setCurrentView('about-kinathukadavu');
       } else if (pathname === '/about' || view === 'about' || hash === '#about' || hash === '#about-us') {
         setCurrentView('about');
@@ -455,6 +458,7 @@ export const AppContent: React.FC = () => {
           />
         )}
 
+        {currentView === 'nirvagigal' && <NirvagigalPage />}
         {currentView === 'about-kinathukadavu' && (
           <AboutKinathukadavu
             onNavigate={(view) => {

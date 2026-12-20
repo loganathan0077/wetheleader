@@ -343,6 +343,34 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
             <ChevronRight className="w-5 h-5 text-sky-600 flex-shrink-0" />
           </button>
 
+          {/* Card 4b: Nirvagigal / Leadership Team */}
+          <button
+            type="button"
+            onClick={() => {
+              onNavigate('nirvagigal');
+              setMenuOpen(false);
+            }}
+            className={`relative overflow-hidden w-full p-3.5 rounded-2xl bg-emerald-50/90 hover:bg-emerald-100/90 border transition-all flex items-center justify-between gap-3 text-left cursor-pointer ${
+              currentView === 'nirvagigal'
+                ? 'border-emerald-500 ring-2 ring-emerald-500/20'
+                : 'border-emerald-200/80'
+            }`}
+          >
+            <div className="flex items-center gap-3.5 relative z-10">
+              <div className="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                <User className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-sm font-black text-[#20223E] font-tamil">
+                  {language === 'ta' ? 'நிர்வாகிகள்' : 'Leadership Team'}
+                </div>
+                <div className="text-[11px] font-medium text-slate-600">
+                  {language === 'ta' ? 'WE THE LEADERS தலைமைக் குழு' : 'WE THE LEADERS Office Bearers'}
+                </div>
+              </div>
+            </div>
+          </button>
+
           {/* Card 4: About Kinathukadavu */}
           <button
             type="button"
