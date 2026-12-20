@@ -21,6 +21,7 @@ import { MemberManagement } from './pages/admin/MemberManagement';
 import { VolunteerDirectory } from './pages/admin/VolunteerDirectory';
 import { ComplaintManagement } from './pages/admin/ComplaintManagement';
 import { LeadershipManagement } from './pages/admin/LeadershipManagement';
+import { EventManagement } from './pages/admin/EventManagement';
 import { ReportsExportPage } from './pages/admin/ReportsExportPage';
 import { AdminSettings } from './pages/admin/AdminSettings';
 import { Member } from './types';
@@ -200,6 +201,9 @@ export const AppContent: React.FC = () => {
         )}
         {adminTab === 'leadership' && (
           <LeadershipManagement />
+        )}
+        {adminTab === 'events' && (
+          <EventManagement />
         )}
         {adminTab === 'add-member' && (
           <MemberManagement />

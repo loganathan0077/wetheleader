@@ -37,6 +37,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ activeTab, onTabChange
     { id: 'all-members', label: t('menuAllMembers'), icon: Users },
     { id: 'volunteers', label: t('menuVolunteers'), icon: HeartHandshake },
     { id: 'complaints', label: language === 'ta' ? 'மக்கள் குறைகள்' : 'Public Grievances', icon: Megaphone },
+    { id: 'events', label: language === 'ta' ? 'நிகழ்வுகள்' : 'Events', icon: FileText },
     { id: 'add-member', label: t('menuAddMember'), icon: UserPlus },
     { id: 'reports', label: t('menuReports'), icon: FileText },
     { id: 'excel-export', label: t('menuExcelExport'), icon: FileSpreadsheet },
