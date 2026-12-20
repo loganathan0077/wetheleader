@@ -306,6 +306,21 @@ serve(async (req) => {
       return jsonResponse({ uploadUrl, storagePath: `r2:${objectKey}` }, 200);
     }
 
+    if (action === 'public_leadership_photo') {
+      const rawPath = String(body?.storage_path || '');
+      const objectKey = rawPath.startsWith('r2:') ? rawPath.slice(3) : rawPath;
+      if (!objectKey || !objectKey.startsWith('leadership/') || objectKey.includes('..')) {
+        return jsonResponse({ error: 'Invalid leadership storage_path' }, 400);
+      }
+
+      const command = new GetObjectCommand({
+        Bucket: bucket,
+        Key: objectKey,
+      });
+      const signedUrl = await getSignedUrl(r2, command, { expiresIn: 3600 });
+      return jsonResponse({ signedUrl }, 200);
+    }
+
     if (action === 'public_evidence_download') {
       const rawPath = String(body?.storage_path || '');
       const objectKey = rawPath.startsWith('r2:') ? rawPath.slice(3) : rawPath;

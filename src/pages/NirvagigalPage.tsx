@@ -90,7 +90,7 @@ export const NirvagigalPage: React.FC = () => {
                   <div className="space-y-4">
                     {/* A. Profile Header */}
                     <div className="flex items-start gap-4">
-                      <div className="w-24 h-24 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 flex-shrink-0">
+                      <div className="w-[100px] h-[100px] md:w-[110px] md:h-[110px] lg:w-[120px] lg:h-[120px] rounded-[12px] overflow-hidden border border-slate-200 bg-slate-100 flex-shrink-0">
                         {p.photo_url ? (
                           <img
                             src={p.photo_url}

@@ -23,6 +23,21 @@ export interface LeadershipProfile {
   is_published: boolean;
 }
 
+export async function resolveLeadershipPhotoUrl(photoUrl?: string | null): Promise<string | null> {
+  if (!photoUrl) return null;
+  if (!photoUrl.startsWith('r2:')) return photoUrl;
+  if (!isSupabaseConfigured || !supabase) return null;
+
+  const { data, error } = await supabase.functions.invoke('r2-presign', {
+    body: {
+      action: 'public_leadership_photo',
+      storage_path: photoUrl,
+    },
+  });
+  if (error || !data?.signedUrl) return null;
+  return data.signedUrl;
+}
+
 export async function getPublishedLeadershipProfiles(): Promise<LeadershipProfile[]> {
   if (!isSupabaseConfigured || !supabase) {
     return [];
@@ -38,7 +53,13 @@ export async function getPublishedLeadershipProfiles(): Promise<LeadershipProfil
     return [];
   }
 
-  return data as LeadershipProfile[];
+  const profiles = data as LeadershipProfile[];
+  return Promise.all(
+    profiles.map(async (p) => ({
+      ...p,
+      photo_url: await resolveLeadershipPhotoUrl(p.photo_url),
+    }))
+  );
 }
 
 export async function getAllLeadershipProfilesAdmin(): Promise<LeadershipProfile[]> {
@@ -48,7 +69,13 @@ export async function getAllLeadershipProfilesAdmin(): Promise<LeadershipProfile
     .select('*')
     .order('display_order', { ascending: true });
   if (error || !data) return [];
-  return data as LeadershipProfile[];
+  const profiles = data as LeadershipProfile[];
+  return Promise.all(
+    profiles.map(async (p) => ({
+      ...p,
+      photo_url: await resolveLeadershipPhotoUrl(p.photo_url),
+    }))
+  );
 }
 
 export async function createLeadershipProfile(
