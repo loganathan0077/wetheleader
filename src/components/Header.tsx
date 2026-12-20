@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { 
   Globe, 
@@ -131,8 +131,8 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
                 className="h-9 sm:h-11 w-auto object-contain transition-transform group-hover:scale-105"
                 onError={(e) => {
                   const target = e.currentTarget;
-                  if (!target.src.includes('we-the-leader-logo.jpg')) {
-                    target.src = '/we-the-leader-logo.jpg';
+                  if (!target.src.includes('logo.svg')) {
+                    target.src = '/logo.svg';
                   }
                 }}
               />
