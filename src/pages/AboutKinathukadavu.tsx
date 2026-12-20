@@ -35,7 +35,7 @@ interface GalleryItem {
 const GALLERY_ITEMS: GalleryItem[] = [
   {
     src: '/images/kinathukadavu/hero-kinathukadavu.jpg',
-    altTa: 'கிணத்துக்கடவு நகர மற்றும் கிராமப்புற பசுமைத் தோற்றம் – We The Leaders',
+    altTa: 'கிணத்துக்கடவு நகர மற்றும் கிராமப்புற பசுமைத் தோற்றம் – WE THE LEADERS',
     altEn: 'Panoramic view of Kinathukadavu town and surrounding greenery in Coimbatore District',
     captionTa: 'கிணத்துக்கடவு நகரமும் பசுமைச் சூழலும்',
     captionEn: 'Kinathukadavu Town & Green Surroundings'
@@ -77,8 +77,8 @@ const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     src: '/community-group.jpg',
-    altTa: 'கிணத்துக்கடவு We The Leaders சமூக சேவை மற்றும் மக்கள் பங்கேற்பு',
-    altEn: 'We The Leaders community group and public participation in Kinathukadavu',
+    altTa: 'கிணத்துக்கடவு WE THE LEADERS சமூக சேவை மற்றும் மக்கள் பங்கேற்பு',
+    altEn: 'WE THE LEADERS community group and public participation in Kinathukadavu',
     captionTa: 'மக்கள் பங்கேற்பும் சமூக ஒற்றுமையும்',
     captionEn: 'Community Life & Public Participation'
   },
@@ -143,7 +143,7 @@ export const AboutKinathukadavu: React.FC<AboutKinathukadavuProps> = ({ onNaviga
             src="/images/kinathukadavu/hero-kinathukadavu.jpg"
             alt={
               isTa
-                ? 'கிணத்துக்கடவு நகர மற்றும் கிராமப்புற பசுமைத் தோற்றம் – We The Leaders'
+                ? 'கிணத்துக்கடவு நகர மற்றும் கிராமப்புற பசுமைத் தோற்றம் – WE THE LEADERS'
                 : 'Panoramic view of Kinathukadavu town and surrounding greenery in Coimbatore District'
             }
             className="w-full h-full object-cover opacity-40"
@@ -490,8 +490,8 @@ export const AboutKinathukadavu: React.FC<AboutKinathukadavuProps> = ({ onNaviga
               src="/community-group.jpg"
               alt={
                 isTa
-                  ? 'கிணத்துக்கடவு We The Leaders சமூக சேவை மற்றும் மக்கள் பங்கேற்பு'
-                  : 'We The Leaders community group and public participation in Kinathukadavu'
+                  ? 'கிணத்துக்கடவு WE THE LEADERS சமூக சேவை மற்றும் மக்கள் பங்கேற்பு'
+                  : 'WE THE LEADERS community group and public participation in Kinathukadavu'
               }
               loading="lazy"
               className="w-full h-56 object-cover"
@@ -556,8 +556,8 @@ export const AboutKinathukadavu: React.FC<AboutKinathukadavuProps> = ({ onNaviga
                 </h2>
                 <p className="text-slate-700 leading-relaxed mb-4">
                   {isTa
-                    ? 'பொதுமக்கள், மாணவர்கள், விவசாயிகள், வணிகர்கள் மற்றும் தன்னார்வலர்கள் ஒன்றிணைந்து செயல்படுவதன் மூலம் வளமான சமுதாயத்தை உருவாக்க முடியும். We The Leaders அமைப்பு, கிணத்துக்கடவின் மண், மக்கள் மற்றும் வளர்ச்சியை ஆவணப்படுத்தி வருகிறது.'
-                    : 'Residents, students, farmers, business owners, and volunteers working together can build a cleaner, safer, and more prosperous Kinathukadavu. We The Leaders is committed to documenting our land, people, and progress.'}
+                    ? 'பொதுமக்கள், மாணவர்கள், விவசாயிகள், வணிகர்கள் மற்றும் தன்னார்வலர்கள் ஒன்றிணைந்து செயல்படுவதன் மூலம் வளமான சமுதாயத்தை உருவாக்க முடியும். WE THE LEADERS அமைப்பு, கிணத்துக்கடவின் மண், மக்கள் மற்றும் வளர்ச்சியை ஆவணப்படுத்தி வருகிறது.'
+                    : 'Residents, students, farmers, business owners, and volunteers working together can build a cleaner, safer, and more prosperous Kinathukadavu. WE THE LEADERS is committed to documenting our land, people, and progress.'}
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <button

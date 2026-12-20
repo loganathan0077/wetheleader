@@ -21,16 +21,16 @@ export const DEFAULT_OG_IMAGE = `${BASE_SITE_URL}/we-the-leader-logo.jpg`;
 export const APA_MANIKANDAKUMAR_PHOTO = `${BASE_SITE_URL}/apa-manikandakumar.jpg`;
 
 /**
- * Standard structured data for We The Leaders Organisation
+ * Standard structured data for WE THE LEADERS Organisation
  */
 export function getOrganizationSchema(socialLinks: string[] = []): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${BASE_SITE_URL}/#organization`,
-    name: 'We The Leaders',
+    name: 'WE THE LEADERS',
     alternateName: [
-      'We The Leaders Kinathukadavu',
+      'WE THE LEADERS Kinathukadavu',
       'வீ த லீடர்ஸ்',
       'நாம் தி லீடர்',
       'நாம் தி லீடர் கிணத்துக்கடவு'
@@ -41,11 +41,11 @@ export function getOrganizationSchema(socialLinks: string[] = []): object {
       url: `${BASE_SITE_URL}/logo.svg`,
       width: 512,
       height: 512,
-      caption: 'We The Leaders Official Logo'
+      caption: 'WE THE LEADERS Official Logo'
     },
     image: DEFAULT_OG_IMAGE,
     description:
-      'We The Leaders is a grassroots youth leadership, community development and social service organisation based in Kinathukadavu, Coimbatore District, Tamil Nadu, India.',
+      'WE THE LEADERS is a grassroots youth leadership, community development and social service organisation based in Kinathukadavu, Coimbatore District, Tamil Nadu, India.',
     founder: {
       '@type': 'Person',
       name: 'APA Manikandakumar',
@@ -97,11 +97,11 @@ export function getWebSiteSchema(): object {
     '@type': 'WebSite',
     '@id': `${BASE_SITE_URL}/#website`,
     url: BASE_SITE_URL,
-    name: 'We The Leaders Kinathukadavu',
-    alternateName: 'We The Leaders',
+    name: 'WE THE LEADERS Kinathukadavu',
+    alternateName: 'WE THE LEADERS',
     inLanguage: ['en-IN', 'ta-IN'],
     description:
-      'Official portal of We The Leaders - Youth Leadership and Social Service Organisation in Kinathukadavu, Coimbatore, Tamil Nadu.'
+      'Official portal of WE THE LEADERS - Youth Leadership and Social Service Organisation in Kinathukadavu, Coimbatore, Tamil Nadu.'
   };
 }
 
@@ -117,11 +117,11 @@ export function getPersonSchema(): object {
     alternateName: ['திரு. APA. மணிகண்டகுமார்', 'APA Manikanda Kumar'],
     jobTitle: 'Community Leader & Social Worker',
     description:
-      'APA Manikandakumar is the prominent community leader and founder of We The Leaders, driving youth empowerment, social development, and community welfare initiatives in Kinathukadavu, Pollachi, and Coimbatore.',
+      'APA Manikandakumar is the prominent community leader and founder of WE THE LEADERS, driving youth empowerment, social development, and community welfare initiatives in Kinathukadavu, Pollachi, and Coimbatore.',
     image: APA_MANIKANDAKUMAR_PHOTO,
     worksFor: {
       '@type': 'Organization',
-      name: 'We The Leaders',
+      name: 'WE THE LEADERS',
       url: BASE_SITE_URL
     },
     nationality: {
@@ -200,7 +200,7 @@ export function applyPageSeo(config: PageSeoConfig): void {
   setMeta('og:description', config.description, true);
   setMeta('og:url', config.canonicalUrl, true);
   setMeta('og:type', config.ogType || 'website', true);
-  setMeta('og:site_name', 'We The Leaders', true);
+  setMeta('og:site_name', 'WE THE LEADERS', true);
   setMeta('og:locale', 'ta_IN', true);
   setMeta('og:locale:alternate', 'en_IN', true);
   setMeta('og:image', config.ogImage || DEFAULT_OG_IMAGE, true);

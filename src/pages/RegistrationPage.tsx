@@ -95,6 +95,7 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
     full_name: '',
     mobile_number: '',
     date_of_birth: '',
+    age: '',
     gender: '',
     address: '',
     district: 'Coimbatore',
@@ -198,9 +199,13 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
       errors.mobile_number = t('valMobileInvalid');
     }
 
-    // 3. Mandatory Date of Birth (required for dual-factor ID card download & verification)
-    if (!formData.date_of_birth || !formData.date_of_birth.trim()) {
-      errors.date_of_birth = t('valDobRequired');
+    // 3. Optional Age (validate only if provided)
+    const ageStr = (formData.age || '').trim();
+    if (ageStr) {
+      const ageNum = Number(ageStr);
+      if (!Number.isInteger(ageNum) || ageNum < 1 || ageNum > 120) {
+        errors.age = t('valAgeInvalid');
+      }
     }
 
     // 4. Mandatory Gender
@@ -236,7 +241,7 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
     const fieldOrder = [
       'full_name',
       'mobile_number',
-      'date_of_birth',
+      'age',
       'gender',
       'village_name',
       'street_name',
@@ -428,7 +433,7 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
         <div className="inline-block p-2 bg-white rounded-xl shadow-sm border border-slate-200 mb-3">
           <img 
             src="/logo.svg" 
-            alt="WE the Leaders" 
+            alt="WE THE LEADERS" 
             className="h-14 sm:h-16 w-auto object-contain mx-auto"
             onError={(e) => {
               const target = e.currentTarget;
@@ -533,37 +538,39 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ onSuccess })
               </p>
             </div>
 
-            {/* 3. Date of Birth & 4. Gender Grid */}
+            {/* 3. Age & 4. Gender Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Date of Birth (Mandatory for secure ID download and verification) */}
+              {/* Age (Optional) */}
               <div>
                 <label className="block text-sm font-bold text-[#20223E] mb-1.5">
-                  {t('dobLabel')} <span className="text-red-500">*</span>
+                  {t('ageLabel')}
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                     <Calendar className="w-5 h-5" />
                   </div>
                   <input
-                    type="date"
-                    required
-                    value={formData.date_of_birth}
-                    onChange={(e) => handleInputChange('date_of_birth', e.target.value)}
+                    type="number"
+                    min={1}
+                    max={120}
+                    step={1}
+                    inputMode="numeric"
+                    placeholder={t('agePlaceholder')}
+                    value={formData.age || ''}
+                    onChange={(e) => {
+                      const val = e.target.value.replace(/[^0-9]/g, '');
+                      handleInputChange('age', val);
+                    }}
                     className={`w-full pl-11 pr-4 py-3 text-base font-medium rounded-xl border bg-[#F5F7FA] focus:bg-white focus:outline-none focus:ring-2 transition-all ${
-                      fieldErrors.date_of_birth 
+                      fieldErrors.age 
                         ? 'border-red-400 focus:ring-red-300' 
                         : 'border-slate-300 focus:ring-[#91BD32] focus:border-[#91BD32]'
                     }`}
                   />
                 </div>
-                {fieldErrors.date_of_birth && (
-                  <p className="mt-1 text-xs text-red-600 font-medium">{fieldErrors.date_of_birth}</p>
+                {fieldErrors.age && (
+                  <p className="mt-1 text-xs text-red-600 font-medium">{fieldErrors.age}</p>
                 )}
-                <p className="mt-1 text-[11px] text-slate-500">
-                  {language === 'ta' 
-                    ? 'அடையாள அட்டை பாதுகாப்பு மற்றும் பதிவிறக்க சரிபார்ப்பிற்கு தேவை.' 
-                    : 'Required for secure membership verification and ID card download.'}
-                </p>
               </div>
 
               {/* 4. Gender (MANDATORY FIELD) */}

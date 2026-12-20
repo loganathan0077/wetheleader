@@ -9,6 +9,7 @@ export interface Member {
   phone?: string;
   email?: string | null;
   date_of_birth?: string | null;
+  age?: number | null;
   gender?: string | null;
   address?: string | null;
   residential_address?: string | null;
@@ -75,7 +76,8 @@ export interface MembershipIdLog {
 export interface MemberFormData {
   full_name: string;
   mobile_number: string;
-  date_of_birth: string;
+  date_of_birth?: string;
+  age?: string;
   gender: string;
   address: string;
   district: string;

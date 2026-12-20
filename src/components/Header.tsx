@@ -127,7 +127,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
             >
               <img 
                 src="/logo1.png" 
-                alt="WE the Leaders Logo" 
+                alt="WE THE LEADERS Logo" 
                 className="h-9 sm:h-11 w-auto object-contain transition-transform group-hover:scale-105"
                 onError={(e) => {
                   const target = e.currentTarget;
@@ -138,7 +138,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               />
               <div>
                 <div className="font-extrabold text-sm sm:text-lg tracking-tight text-white leading-tight">
-                  WE the Leaders
+                  WE THE LEADERS
                 </div>
                 <div className="text-[10px] sm:text-xs font-bold text-[#FF8500] tracking-wider uppercase">
                   LEAD THE CHANGE
@@ -235,7 +235,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
             <div className="bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm flex-shrink-0">
               <img
                 src="/logo1.png"
-                alt="WE the Leaders Logo"
+                alt="WE THE LEADERS Logo"
                 className="h-10 w-auto object-contain"
                 onError={(e) => {
                   const target = e.currentTarget;
@@ -247,7 +247,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
             </div>
             <div>
               <div className="font-extrabold text-base text-[#20223E] leading-tight">
-                WE the Leaders
+                WE THE LEADERS
               </div>
               <div className="text-[11px] font-bold text-[#7aa327] uppercase tracking-wider">
                 LEAD THE CHANGE

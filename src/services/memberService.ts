@@ -224,6 +224,7 @@ export const memberService = {
           mobile_number: formData.mobile_number.trim(),
           phone: formData.mobile_number.trim(),
           date_of_birth: formData.date_of_birth || null,
+        age: formData.age ? Number(formData.age) : null,
           gender: formData.gender || null,
           address: formData.address?.trim() || null,
           residential_address: formData.address?.trim() || null,

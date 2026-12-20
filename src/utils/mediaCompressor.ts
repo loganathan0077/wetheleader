@@ -1,5 +1,5 @@
 /**
- * WE the Leaders - Complaint Portal Photo & Video Compression Utility
+ * WE THE LEADERS - Complaint Portal Photo & Video Compression Utility
  *
  * Photo requirements:
  * - Max 5 photos per complaint

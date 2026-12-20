@@ -529,11 +529,11 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
             <div className="flex flex-wrap items-center justify-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#91BD32]/20 text-[#20223E] text-xs font-black tracking-wider uppercase font-tamil">
                 <Megaphone className="w-3.5 h-3.5 text-[#91BD32]" />
-                <span>{isTamil ? 'மக்கள் குறைதீர்ப்பு மையம்' : 'Public Grievance Portal'}</span>
+                <span>{isTamil ? 'மக்கள் குறைதீர்ப்பு மையம்' : 'PUBLIC GRIEVANCE & COMMUNITY REQUEST CENTRE'}</span>
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#20223E] text-white text-xs font-bold tracking-wide font-tamil">
                 <MapPin className="w-3.5 h-3.5 text-[#E98A32]" />
-                <span>{isTamil ? 'நம் மண், நம் மக்கள், நம் பொறுப்பு!' : 'Our Land, Our People, Our Responsibility!'}</span>
+                <span>{isTamil ? 'நம் மண், நம் மக்கள், நம் பொறுப்பு!' : 'OUR LAND, OUR PEOPLE, OUR RESPONSIBILITY!'}</span>
               </span>
             </div>
 
@@ -545,17 +545,19 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
             </h1>
 
             <p className="text-base sm:text-xl font-extrabold text-[#E98A32] font-tamil">
-              {isTamil ? 'உங்கள் குரல் – எங்கள் கவனம்!' : 'Your Voice – Our Priority!'}
+              {isTamil ? 'உங்கள் குரல் – எங்கள் கவனம்!' : 'Your Voice – Our Attention!'}
             </p>
 
             <div className="text-xs sm:text-base text-slate-600 max-w-3xl mx-auto space-y-2 leading-relaxed font-tamil">
               <p>
-                உங்கள் பகுதி மற்றும் கிராமங்களில் உள்ள பொதுப் பிரச்சினைகள், அடிப்படை வசதிகள் குறைபாடுகள் மற்றும் மக்கள் நலன் சார்ந்த கோரிக்கைகளை எங்களிடம் பதிவு செய்யுங்கள்.
+                {isTamil
+                  ? 'உங்கள் பகுதி மற்றும் கிராமங்களில் உள்ள பொதுத் தேவைகள், அடிப்படை வசதிகளை மேம்படுத்துவதற்கான கோரிக்கைகள் மற்றும் மக்கள் நலன் சார்ந்த கருத்துகளை எங்களிடம் பதிவு செய்யுங்கள்.'
+                  : 'Share your community needs, requests for improving basic facilities in your villages and localities, and suggestions related to public welfare.'}
               </p>
               <p>
                 {isTamil
-                  ? 'உங்கள் புகார்கள் ஆய்வு செய்யப்பட்டு, சம்பந்தப்பட்ட துறைகளின் கவனத்திற்கு கொண்டு செல்லத் தேவையான நடவடிக்கைகள் மேற்கொள்ளப்படும்.'
-                  : 'Your complaints will be reviewed and escalated to the relevant authorities or departments for necessary action.'}
+                  ? 'நீங்கள் பதிவு செய்யும் கோரிக்கைகள் மற்றும் கருத்துகள் ஆய்வு செய்யப்பட்டு, தேவைக்கேற்ப சம்பந்தப்பட்ட துறைகளின் கவனத்திற்கு கொண்டு செல்ல உரிய நடவடிக்கைகள் மேற்கொள்ளப்படும்.'
+                  : 'Your requests and suggestions will be reviewed, and appropriate steps will be taken to bring relevant matters to the attention of the concerned departments wherever necessary.'}
               </p>
             </div>
 
@@ -565,7 +567,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 onClick={scrollToForm}
                 className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] font-black text-sm sm:text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer font-tamil"
               >
-                <span>{isTamil ? 'புகாரைப் பதிவு செய்யுங்கள்' : 'Submit a Complaint'}</span>
+                <span>{isTamil ? 'புகாரைப் பதிவு செய்யுங்கள்' : 'Register Your Grievance'}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -575,7 +577,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                 className="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#20223E] hover:bg-[#2d3056] text-white font-bold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer font-tamil"
               >
                 <SearchCheck className="w-4 h-4 text-[#91BD32]" />
-                <span>{isTamil ? 'எனது புகார் நிலையை அறியுங்கள்' : 'Track My Complaint'}</span>
+                <span>{isTamil ? 'எனது புகார் நிலையை அறியுங்கள்' : 'Track My Grievance'}</span>
               </button>
             </div>
           </div>
@@ -588,10 +590,12 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
               </div>
               <div>
                 <h2 className="text-sm font-black text-[#20223E] font-tamil">
-                  {isTamil ? '1. புகார் பதிவு' : '1. Submit Complaint'}
+                  {isTamil ? '1. மக்கள் கோரிக்கை பதிவு' : '1. Public Request Registration'}
                 </h2>
                 <p className="text-xs text-slate-600 mt-1">
-                  {isTamil ? 'உங்கள் பகுதிப் பிரச்சினைகளை எளிதாகப் பதிவு செய்யுங்கள்.' : 'Register your complaint.'}
+                  {isTamil
+                    ? 'உங்கள் கிராமம் மற்றும் பகுதியில் தேவையான மேம்பாடுகள் குறித்த கோரிக்கைகளை எளிதாகப் பதிவு செய்யுங்கள்.'
+                    : 'Easily submit requests for improvements needed in your village and locality.'}
                 </p>
               </div>
             </div>
@@ -602,10 +606,12 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
               </div>
               <div>
                 <h2 className="text-sm font-black text-[#20223E] font-tamil">
-                  {isTamil ? '2. புகார் கண்காணிப்பு' : '2. Track Status'}
+                  {isTamil ? '2. கோரிக்கை கண்காணிப்பு' : '2. Request Tracking'}
                 </h2>
                 <p className="text-xs text-slate-600 mt-1">
-                  {isTamil ? 'புகார் எண் மூலம் நிலையை உடனுக்குடன் அறியலாம்.' : 'Track your complaint.'}
+                  {isTamil
+                    ? 'உங்கள் கோரிக்கை எண்ணைப் பயன்படுத்தி அதன் தற்போதைய நிலையை அறியுங்கள்.'
+                    : 'Check the current status of your request using your request number.'}
                 </p>
               </div>
             </div>
@@ -616,10 +622,12 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
               </div>
               <div>
                 <h2 className="text-sm font-black text-[#20223E] font-tamil">
-                  {isTamil ? '3. நடவடிக்கை நிலை' : '3. Action Updates'}
+                  {isTamil ? '3. நடவடிக்கை நிலை' : '3. Action Status'}
                 </h2>
                 <p className="text-xs text-slate-600 mt-1">
-                  {isTamil ? 'ஒவ்வொரு கட்ட நடவடிக்கை தகவல்களையும் காணலாம்.' : 'View action updates.'}
+                  {isTamil
+                    ? 'உங்கள் கோரிக்கையின் மீது மேற்கொள்ளப்படும் நடவடிக்கைகள் மற்றும் அதன் முன்னேற்ற விவரங்களை அறியுங்கள்.'
+                    : 'View updates and progress regarding the steps taken on your request.'}
                 </p>
               </div>
             </div>
@@ -633,7 +641,9 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                   {isTamil ? '4. மக்கள் பங்கேற்பு' : '4. Community Participation'}
                 </h2>
                 <p className="text-xs text-slate-600 mt-1">
-                  {isTamil ? 'நமது சமூக மேம்பாட்டிற்கு ஒன்றிணைந்து உதவுங்கள்.' : 'Help improve our community.'}
+                  {isTamil
+                    ? 'நமது கிராமங்கள் மற்றும் சமூகத்தின் வளர்ச்சிக்காக ஒன்றிணைந்து செயல்படுவோம்.'
+                    : 'Let us work together for the development of our villages and community.'}
                 </p>
               </div>
             </div>
@@ -653,8 +663,8 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
               </p>
               <p>
                 {isTamil
-                  ? 'இந்த இணையதளம் We The Leaders அமைப்பின் தன்னார்வ மக்கள் குறை பதிவு மற்றும் ஒருங்கிணைப்பு தளமாகும். இது அரசு அதிகாரப்பூர்வ புகார் இணையதளம் அல்ல. இங்கு பதிவு செய்யப்படும் புகார்கள் ஆய்வு செய்யப்பட்டு, தேவைக்கேற்ப சம்பந்தப்பட்ட அதிகாரிகள் அல்லது துறைகளின் கவனத்திற்கு கொண்டு செல்லப்படும். புகார் பதிவு செய்வதால் அரசு நடவடிக்கை அல்லது தீர்வு உறுதி செய்யப்படாது. அவசரநிலைகளில் சம்பந்தப்பட்ட அதிகாரப்பூர்வ அவசர சேவைகளை நேரடியாகத் தொடர்பு கொள்ளவும்.'
-                  : 'This portal is a voluntary public grievance registration and coordination platform run by We The Leaders. It is not an official government complaint portal. Submitted complaints are reviewed and, where appropriate, brought to the attention of relevant officials or departments. Submitting a complaint does not guarantee government action or resolution. For emergencies, please contact official emergency services directly.'}
+                  ? 'இந்த இணையதளம் WE THE LEADERS அமைப்பின் தன்னார்வ மக்கள் குறை பதிவு மற்றும் ஒருங்கிணைப்பு தளமாகும். இது அரசு அதிகாரப்பூர்வ புகார் இணையதளம் அல்ல. இங்கு பதிவு செய்யப்படும் புகார்கள் ஆய்வு செய்யப்பட்டு, தேவைக்கேற்ப சம்பந்தப்பட்ட அதிகாரிகள் அல்லது துறைகளின் கவனத்திற்கு கொண்டு செல்லப்படும். புகார் பதிவு செய்வதால் அரசு நடவடிக்கை அல்லது தீர்வு உறுதி செய்யப்படாது. அவசரநிலைகளில் சம்பந்தப்பட்ட அதிகாரப்பூர்வ அவசர சேவைகளை நேரடியாகத் தொடர்பு கொள்ளவும்.'
+                  : 'This portal is a voluntary public grievance registration and coordination platform run by WE THE LEADERS. It is not an official government complaint portal. Submitted complaints are reviewed and, where appropriate, brought to the attention of relevant officials or departments. Submitting a complaint does not guarantee government action or resolution. For emergencies, please contact official emergency services directly.'}
               </p>
               <div className="pt-1 flex flex-wrap items-center gap-3 text-xs">
                 <button
@@ -938,7 +948,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                     onChange={(e) => handleFieldChange('description', e.target.value)}
                     placeholder={
                       isTamil
-                        ? 'பிரச்சினை எங்கு, எப்போது முதல் உள்ளது, எத்தனை குடும்பங்கள் பாதிக்கப்படுகின்றன போன்ற முழு விவரங்களையும் எழுதவும்...'
+                        ? 'தேவை எங்கு, எப்போது முதல் உள்ளது, எத்தனை குடும்பங்கள் பயன்பெறுவார்கள் போன்ற முழு விவரங்களையும் எழுதவும்...'
                         : 'Describe the issue in detail...'
                     }
                     className={`w-full px-3.5 py-2.5 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-[#91BD32] ${
@@ -952,7 +962,7 @@ export const ComplaintsPage: React.FC<ComplaintsPageProps> = ({
                   {/* 4. Exact Problem Location */}
                   <div className="flex flex-col">
                     <label htmlFor="cmp_location" className="block sm:min-h-[2.5rem] sm:flex sm:items-end text-xs sm:text-sm font-bold text-[#20223E] mb-2 font-tamil leading-snug">
-                      <span>பிரச்சினை உள்ள இடம் (Exact Problem Location) <span className="text-slate-400 font-normal">({isTamil ? 'விருப்பம்' : 'Optional'})</span></span>
+                      <span>கோரிக்கை உள்ள இடம் (Exact Location) <span className="text-slate-400 font-normal">({isTamil ? 'விருப்பம்' : 'Optional'})</span></span>
                     </label>
                     <input
                       id="cmp_location"

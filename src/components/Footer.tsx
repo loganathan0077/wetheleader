@@ -68,7 +68,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-2.5 text-center sm:text-left">
             <img 
               src="/logo1.png" 
-              alt="WE the Leaders" 
+              alt="WE THE LEADERS" 
               className="h-7 w-auto object-contain flex-shrink-0"
               onError={(e) => {
                 const target = e.currentTarget;

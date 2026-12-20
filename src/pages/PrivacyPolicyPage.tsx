@@ -36,7 +36,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
               : 'Privacy Policy & Data Retention Policy'}
           </h1>
           <p className="text-xs sm:text-sm text-slate-300 mt-2">
-            We The Leaders – Kinathukadavu, Coimbatore District, Tamil Nadu (https://wetheleaderskkd.in)
+            WE THE LEADERS – Kinathukadavu, Coimbatore District, Tamil Nadu (https://wetheleaderskkd.in)
           </p>
         </div>
 

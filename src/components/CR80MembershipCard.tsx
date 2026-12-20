@@ -219,7 +219,7 @@ export const CR80MembershipCard = forwardRef<HTMLDivElement, CR80MembershipCardP
               <div className="bg-white p-1 rounded-lg shadow-xs flex-shrink-0">
                 <img
                   src="/logo.svg"
-                  alt="WE the Leaders"
+                  alt="WE THE LEADERS"
                   className="h-6.5 w-auto object-contain max-w-[76px]"
                   onError={(e) => {
                     const target = e.currentTarget;
@@ -272,7 +272,7 @@ export const CR80MembershipCard = forwardRef<HTMLDivElement, CR80MembershipCardP
                 <div className="w-full h-full bg-slate-50 flex flex-col items-center justify-center p-1.5 rounded-[8px] text-center">
                   <img
                     src="/logo.svg"
-                    alt="WE the Leaders Official"
+                    alt="WE THE LEADERS Official"
                     className="w-11 h-auto object-contain max-h-[44px] mb-1"
                     onError={(e) => {
                       const target = e.currentTarget;
@@ -435,7 +435,7 @@ export const CR80MembershipCard = forwardRef<HTMLDivElement, CR80MembershipCardP
             <div className="bg-white p-1 rounded-lg shadow-xs flex-shrink-0">
               <img
                 src="/logo.svg"
-                alt="WE the Leaders"
+                alt="WE THE LEADERS"
                 className="h-6.5 w-auto object-contain max-w-[76px]"
                 onError={(e) => {
                   const target = e.currentTarget;
@@ -499,10 +499,10 @@ export const CR80MembershipCard = forwardRef<HTMLDivElement, CR80MembershipCardP
           {/* Official Terms & Notice */}
           <div className="bg-[#F5F7FA] border border-slate-200 rounded-lg p-2 text-left w-full space-y-1 flex-shrink-0">
             <p className="text-[7.5px] text-slate-600 leading-normal">
-              &bull; This card confirms active registered membership in <strong className="text-[#20223E]">WE the Leaders</strong>, Kinathukadavu. It is non-transferable.
+              &bull; This card confirms active registered membership in <strong className="text-[#20223E]">WE THE LEADERS</strong>, Kinathukadavu. It is non-transferable.
             </p>
             <p className="text-[7.5px] text-slate-600 leading-normal font-tamil">
-              &bull; இவ்வட்டை <strong className="text-[#20223E]">WE the Leaders</strong> அமைப்பின் அதிகாரப்பூர்வ உறுப்பினர் சான்றாகும். மற்றவருக்கு மாற்றத்தக்கதல்ல.
+              &bull; இவ்வட்டை <strong className="text-[#20223E]">WE THE LEADERS</strong> அமைப்பின் அதிகாரப்பூர்வ உறுப்பினர் சான்றாகும். மற்றவருக்கு மாற்றத்தக்கதல்ல.
             </p>
           </div>
 

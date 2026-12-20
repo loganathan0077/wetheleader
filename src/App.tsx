@@ -219,14 +219,14 @@ export const AppContent: React.FC = () => {
       {/* Dynamic SEO Head Management */}
       {currentView === 'home' && (
         <SEOHead 
-          title="We The Leaders Kinathukadavu | Youth Leadership & Social Service"
-          description="We The Leaders is a youth leadership and social service organisation in Kinathukadavu, Coimbatore, Tamil Nadu, focused on community development and positive social change."
+          title="WE THE LEADERS Kinathukadavu | Youth Leadership & Social Service"
+          description="WE THE LEADERS is a youth leadership and social service organisation in Kinathukadavu, Coimbatore, Tamil Nadu, focused on community development and positive social change."
           keywords={[
-            'We The Leaders',
-            'We The Leaders Kinathukadavu',
+            'WE THE LEADERS',
+            'WE THE LEADERS Kinathukadavu',
             'APA Manikandakumar',
-            'We The Leaders Coimbatore',
-            'We The Leaders Pollachi',
+            'WE THE LEADERS Coimbatore',
+            'WE THE LEADERS Pollachi',
             'Social service organisation in Kinathukadavu',
             'Youth leadership organisation in Coimbatore',
             'Community service in Kinathukadavu',
@@ -246,13 +246,13 @@ export const AppContent: React.FC = () => {
 
       {currentView === 'about' && (
         <SEOHead 
-          title="APA Manikandakumar | We The Leaders Kinathukadavu"
-          description="Learn about APA Manikandakumar and We The Leaders, a youth leadership and social service organisation working in Kinathukadavu, Coimbatore district, Tamil Nadu."
+          title="APA Manikandakumar | WE THE LEADERS Kinathukadavu"
+          description="Learn about APA Manikandakumar and WE THE LEADERS, a youth leadership and social service organisation working in Kinathukadavu, Coimbatore district, Tamil Nadu."
           keywords={[
             'APA Manikandakumar',
             'APA Manikandakumar Kinathukadavu',
-            'We The Leaders',
-            'We The Leaders Kinathukadavu',
+            'WE THE LEADERS',
+            'WE THE LEADERS Kinathukadavu',
             'Youth leadership organisation in Coimbatore',
             'Community service in Kinathukadavu',
             'Youth development in Pollachi',
@@ -272,7 +272,7 @@ export const AppContent: React.FC = () => {
 
       {currentView === 'about-kinathukadavu' && (
         <SEOHead
-          title="நமது கிணத்துக்கடவு | About Kinathukadavu – We The Leaders"
+          title="நமது கிணத்துக்கடவு | About Kinathukadavu – WE THE LEADERS"
           description="கோயம்புத்தூர் மாவட்டத்தின் கிணத்துக்கடவு பேரூராட்சி, ஊராட்சி ஒன்றியம், வரலாறு, மக்கள் தொகை, கல்வி, விவசாயம் மற்றும் வளர்ச்சி குறித்த முழுமையான தகவல்கள்."
           keywords={[
             'Kinathukadavu',
@@ -296,10 +296,10 @@ export const AppContent: React.FC = () => {
 
       {currentView === 'register' && (
         <SEOHead 
-          title="Member Registration | We The Leaders Kinathukadavu"
-          description="Join We The Leaders Kinathukadavu as an active member or volunteer. 1-minute digital registration for youth leadership and community service in Coimbatore district."
+          title="Member Registration | WE THE LEADERS Kinathukadavu"
+          description="Join WE THE LEADERS Kinathukadavu as an active member or volunteer. 1-minute digital registration for youth leadership and community service in Coimbatore district."
           keywords={[
-            'We The Leaders registration',
+            'WE THE LEADERS registration',
             'volunteer registration Kinathukadavu',
             'youth membership Coimbatore',
             'social service volunteer Pollachi',
@@ -315,8 +315,8 @@ export const AppContent: React.FC = () => {
 
       {currentView === 'download-id' && (
         <SEOHead 
-          title="Download Membership ID Card | We The Leaders Kinathukadavu"
-          description="Download or print your official We The Leaders digital membership ID card. Verified digital card for active members in Kinathukadavu and Coimbatore."
+          title="Download Membership ID Card | WE THE LEADERS Kinathukadavu"
+          description="Download or print your official WE THE LEADERS digital membership ID card. Verified digital card for active members in Kinathukadavu and Coimbatore."
           canonicalUrl="https://wetheleaderskkd.in/download-id"
           noindex={true}
           breadcrumbs={[
@@ -328,8 +328,8 @@ export const AppContent: React.FC = () => {
 
       {currentView === 'success' && (
         <SEOHead 
-          title="Registration Successful | We The Leaders Kinathukadavu"
-          description="Welcome to We The Leaders Kinathukadavu. Your official digital membership has been created."
+          title="Registration Successful | WE THE LEADERS Kinathukadavu"
+          description="Welcome to WE THE LEADERS Kinathukadavu. Your official digital membership has been created."
           canonicalUrl="https://wetheleaderskkd.in/register"
           noindex={true}
         />
@@ -337,12 +337,12 @@ export const AppContent: React.FC = () => {
 
       {currentView === 'complaints' && (
         <SEOHead
-          title="மக்கள் குறைகள் மற்றும் புகார் பதிவு | We The Leaders"
-          description="கிணத்துக்கடவு மற்றும் சுற்றுவட்டாரப் பகுதிகளில் உள்ள குடிநீர், சாலை, தெருவிளக்கு, சுகாதாரம் மற்றும் பொதுமக்கள் நலன் சார்ந்த பிரச்சினைகளை We The Leaders இணையதளத்தில் பதிவு செய்யுங்கள்."
+          title="மக்கள் குறைகள் மற்றும் புகார் பதிவு | WE THE LEADERS"
+          description="கிணத்துக்கடவு மற்றும் சுற்றுவட்டாரப் பகுதிகளில் உள்ள குடிநீர், சாலை, தெருவிளக்கு, சுகாதாரம் மற்றும் பொதுமக்கள் நலன் சார்ந்த கோரிக்கைகளை WE THE LEADERS இணையதளத்தில் பதிவு செய்யுங்கள்."
           keywords={[
             'மக்கள் குறைகள்',
             'புகார் பதிவு கிணத்துக்கடவு',
-            'We The Leaders Public Grievances',
+            'WE THE LEADERS Public Grievances',
             'Kinathukadavu civic issues',
             'Coimbatore community complaints',
           ]}
@@ -356,8 +356,8 @@ export const AppContent: React.FC = () => {
 
       {currentView === 'complaints/track' && (
         <SEOHead
-          title="புகார் நிலை கண்காணிப்பு | We The Leaders"
-          description="Track your public grievance status securely with We The Leaders Kinathukadavu."
+          title="புகார் நிலை கண்காணிப்பு | WE THE LEADERS"
+          description="Track your public grievance status securely with WE THE LEADERS Kinathukadavu."
           canonicalUrl="https://wetheleaderskkd.in/complaints/track"
           noindex={true}
         />
@@ -365,8 +365,8 @@ export const AppContent: React.FC = () => {
 
       {currentView === 'privacy' && (
         <SEOHead
-          title="Privacy Policy & Data Retention | We The Leaders"
-          description="Privacy notice and data retention policy for We The Leaders Kinathukadavu public grievance and membership portal."
+          title="Privacy Policy & Data Retention | WE THE LEADERS"
+          description="Privacy notice and data retention policy for WE THE LEADERS Kinathukadavu public grievance and membership portal."
           canonicalUrl="https://wetheleaderskkd.in/privacy"
         />
       )}
@@ -542,7 +542,7 @@ export const AppContent: React.FC = () => {
                 </div>
 
                 <p className="text-[10px] text-slate-400 mb-4">
-                  WE the Leaders &bull; Kinathukadavu, Coimbatore
+                  WE THE LEADERS &bull; Kinathukadavu, Coimbatore
                 </p>
               </>
             ) : (

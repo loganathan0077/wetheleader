@@ -102,7 +102,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
                 <div className="bg-white p-1.5 sm:p-2 rounded-xl border border-slate-200 shadow-xs inline-block">
                   <img 
                     src="/logo.svg" 
-                    alt="WE the Leaders" 
+                    alt="WE THE LEADERS" 
                     className="h-8 sm:h-11 w-auto object-contain max-w-[120px] sm:max-w-[160px]"
                     onError={(e) => {
                       const target = e.currentTarget;
@@ -129,10 +129,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
               {/* Main Headline with Primary SEO Keyword (Single H1 per page) */}
               <div>
                 <span className="text-xs sm:text-sm font-black text-[#91BD32] tracking-wider uppercase block mb-1">
-                  {isTamil ? 'வீ த லீடர்ஸ் - கிணத்துக்கடவு' : 'We The Leaders - Kinathukadavu'}
+                  {isTamil ? 'வீ த லீடர்ஸ் - கிணத்துக்கடவு' : 'WE THE LEADERS - Kinathukadavu'}
                 </span>
                 <h1 className="hero-title font-black text-[#20223E] font-tamil tracking-tight text-left">
-                  {isTamil ? 'மாற்றத்தின் தொடக்கமாக நாமே இருப்போம்!' : 'We The Leaders Kinathukadavu – Youth Leadership & Social Service'}
+                  {isTamil ? 'நம் மண், நம் மக்கள், நம் பொறுப்பு!' : 'Our Land, Our People, Our Responsibility!'}
                 </h1>
                 
                 {/* Supporting Line */}
@@ -145,8 +145,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
               {/* Welcome Description (Responsive clamp typography with natural local keywords) */}
               <p className="hero-description text-slate-600 font-medium">
                 {isTamil
-                  ? 'WE the Leaders (வீ த லீடர்ஸ்) அமைப்பிற்கு உங்களை அன்புடன் வரவேற்கிறோம். கிணத்துக்கடவு, பொள்ளாச்சி மற்றும் கோயம்புத்தூர் சுற்றுவட்டாரப் பகுதிகளில் உள்ள கிராமங்கள் மற்றும் வார்டுகளை இணைக்கும் ஒரு வலிமையான, அரசியல் சார்பற்ற இளைஞர் தலைமைத்துவ மற்றும் சமூக சேவை மக்கள் இயக்கம்.'
-                  : 'Welcome to We The Leaders Kinathukadavu. A dedicated, non-partisan youth leadership and social service organisation connecting and empowering residents across every village and ward in Kinathukadavu, Pollachi and Coimbatore district through community solidarity and positive social change.'}
+                  ? 'WE THE LEADERS (வீ த லீடர்ஸ்) அமைப்பிற்கு உங்களை அன்புடன் வரவேற்கிறோம். கிணத்துக்கடவு, பொள்ளாச்சி மற்றும் கோயம்புத்தூர் சுற்றுவட்டாரப் பகுதிகளில் உள்ள கிராமங்கள் மற்றும் வார்டுகளை இணைக்கும் ஒரு வலிமையான, இளைஞர் தலைமைத்துவ மற்றும் சமூக சேவை மக்கள் இயக்கம்.'
+                  : 'We warmly welcome you to WE THE LEADERS. We are a people-driven movement focused on youth leadership and community service, connecting villages and wards across Kinathukadavu, Pollachi and the Coimbatore region.'}
               </p>
 
               {/* Primary Call to Action Button (Prominent hero CTA) */}
@@ -183,7 +183,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
               <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border-2 sm:border-4 border-white bg-slate-100">
                 <img 
                   src="/community-group.jpg" 
-                  alt="WE the Leaders Community Members - Kinathukadavu"
+                  alt="WE THE LEADERS Community Members - Kinathukadavu"
                   className="w-full h-auto object-cover max-h-[360px] sm:max-h-[460px]"
                   loading="eager"
                 />
@@ -222,12 +222,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
             <span>{isTamil ? 'நமது முக்கிய தூண்கள்' : 'OUR KEY PILLARS'}</span>
           </span>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#20223E] tracking-tight">
-            {isTamil ? 'கிணத்துக்கடவு முன்னேற்றத்திற்கான செயல்பாடுகள்' : 'Action Areas Driving Progress in Kinathukadavu'}
+            {isTamil ? 'கிணத்துக்கடவு முன்னேற்றத்திற்கான செயல்பாடுகள்' : 'Activities for the Development of Kinathukadavu'}
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 mt-2 max-w-2xl mx-auto">
             {isTamil 
-              ? 'அரசியல் சார்பற்ற தூய மக்கள் ஒருங்கிணைப்பு மூலம் ஒவ்வொரு கிராமத்திலும் நேர்மறையான மாற்றத்தை ஏற்படுத்துவோம்.'
-              : 'Empowering local communities through non-partisan unity, practical grassroots initiatives, and direct representation.'}
+              ? 'கிராம மக்கள் ஒருங்கிணைப்பு மூலம் ஒவ்வொரு கிராமத்திலும் நேர்மறையான மாற்றத்தை ஏற்படுத்துவோம்.'
+              : 'Through village community engagement, we aim to create positive change in every village.'}
           </p>
         </div>
 
@@ -301,12 +301,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
                 <HeartHandshake className="w-6 h-6 text-[#20223E]" />
               </div>
               <h3 className="text-base font-bold text-[#20223E] mb-2 font-tamil">
-                {isTamil ? 'மக்கள் ஒற்றுமை & தலைமை' : 'Community Solidarity'}
+                {isTamil ? 'மக்கள் ஒற்றுமை & தலைமை' : 'People Unity & Leadership'}
               </h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 {isTamil
-                  ? 'அரசியல் சார்பற்ற மக்கள் ஒருங்கிணைப்பு, சமூக நல்லிணக்கம் மற்றும் கூட்டுப் பொறுப்புணர்வு.'
-                  : 'Uniting all villages and wards beyond political affiliations for collective progress.'}
+                  ? 'மக்கள் ஒருங்கிணைப்பு, சமூக நல்லிணக்கம் மற்றும் கூட்டுப் பொறுப்புணர்வை வளர்ப்போம்.'
+                  : 'Strengthening community cooperation, social harmony and shared responsibility.'}
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-slate-100 flex items-center text-xs font-bold text-[#20223E]">
@@ -346,7 +346,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
             <div className="md:col-span-7 relative rounded-2xl overflow-hidden shadow-lg border-2 border-white group">
               <img
                 src="/community-activity-1.jpg"
-                alt="WE the Leaders – Village Tree Planting & Welfare Kinathukadavu"
+                alt="WE THE LEADERS – Village Tree Planting & Welfare Kinathukadavu"
                 className="w-full h-72 sm:h-80 md:h-96 object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"
               />
@@ -367,7 +367,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
               <div className="relative rounded-2xl overflow-hidden shadow-lg border-2 border-white group flex-1">
                 <img
                   src="/community-activity-2.jpg"
-                  alt="WE the Leaders – Grassroots Leadership Meeting Kinathukadavu"
+                  alt="WE THE LEADERS – Grassroots Leadership Meeting Kinathukadavu"
                   className="w-full h-48 sm:h-56 object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                 />
@@ -451,7 +451,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
                 {isTamil ? 'விவரங்களை உள்ளிடவும்' : 'Enter Basic Details'}
               </h3>
               <p className="text-xs text-slate-600">
-                {isTamil ? 'பெயர், கைபேசி எண் மற்றும் பிறந்த தேதி மட்டுமே கட்டாயம்.' : 'Name, Mobile Number, and Date of Birth are mandatory.'}
+                {isTamil ? 'பெயர் மற்றும் கைபேசி எண் மட்டுமே கட்டாயம்.' : 'Name and Mobile Number are mandatory.'}
               </p>
             </div>
 
@@ -530,11 +530,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
               </div>
 
               <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#20223E] font-tamil leading-snug">
-                உங்கள் பகுதியில் ஏதேனும் பிரச்சினையா?
+                {isTamil ? 'உங்கள் பகுதி வளர்ச்சிக்காக உங்கள் கருத்துகளைப் பகிருங்கள்!' : 'Share Your Ideas for the Development of Your Community!'}
               </h2>
 
               <p className="text-xs sm:text-sm text-slate-600 font-tamil leading-relaxed max-w-xl mx-auto md:mx-0">
-                சாலை, குடிநீர், தெருவிளக்கு, சுகாதாரம் அல்லது பொதுமக்கள் நலன் சார்ந்த பிரச்சினைகளை எங்களிடம் பதிவு செய்யுங்கள்.
+                {isTamil
+                  ? 'உங்கள் பகுதி மற்றும் கிராமங்களில் உள்ள பொதுத் தேவைகள், அடிப்படை வசதிகளை மேம்படுத்துவதற்கான கோரிக்கைகள் மற்றும் மக்கள் நலன் சார்ந்த கருத்துகளைப் பதிவு செய்யுங்கள்.'
+                  : 'Share public needs, requests for improving basic facilities in your locality and villages, and suggestions concerning community welfare.'}
               </p>
 
               <div className="pt-1">
@@ -543,7 +545,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
                   onClick={onComplaintsClick}
                   className="w-full md:w-auto px-6 py-3.5 rounded-xl bg-[#E98A32] hover:bg-[#d87a22] text-white font-black text-sm shadow-md hover:shadow-lg transition-all inline-flex items-center justify-center gap-2 cursor-pointer font-tamil"
                 >
-                  <span>மக்கள் குறைகளைப் பதிவு செய்யுங்கள்</span>
+                  <span>{isTamil ? 'மக்கள் குறைகளைப் பதிவு செய்யுங்கள்' : 'Register Public Grievances'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -644,7 +646,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
                 {settings.show_social_in_contact !== false && settings.social_links && (
                   <div className="pt-3 border-t border-slate-100 flex flex-col items-center justify-center">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
-                      Connect with WE the Leaders
+                      Connect with WE THE LEADERS
                     </span>
                     <SocialIcons 
                       socialLinks={settings.social_links} 
@@ -674,7 +676,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
             </span>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white font-tamil tracking-tight leading-snug">
-              மாற்றத்தின் தொடக்கமாக நாமே இருப்போம்!
+              {isTamil ? 'நம் மண், நம் மக்கள், நம் பொறுப்பு!' : 'Our Land, Our People, Our Responsibility!'}
             </h2>
 
             <p className="text-xs sm:text-sm text-slate-300 font-medium max-w-xl mx-auto leading-relaxed">

@@ -73,7 +73,7 @@ export const CommunityPoster: React.FC<CommunityPosterProps> = ({ onClose, onReg
             <div className="bg-white p-2.5 rounded-2xl shadow-md border border-slate-100 inline-block">
               <img 
                 src="/logo.svg" 
-                alt="WE the Leaders" 
+                alt="WE THE LEADERS" 
                 className="h-10 sm:h-12 w-auto object-contain"
                 onError={(e) => {
                   const target = e.currentTarget;
@@ -105,7 +105,7 @@ export const CommunityPoster: React.FC<CommunityPosterProps> = ({ onClose, onReg
 
           {/* Exact Tamil Headline in Navy Blue typography */}
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#20223E] leading-[1.15] font-tamil tracking-tight">
-            மாற்றத்தின் தொடக்கமாக நாமே இருப்போம்!
+            நம் மண், நம் மக்கள், நம் பொறுப்பு!
           </h1>
 
           {/* English translation / Meaning subtitle */}
@@ -130,7 +130,7 @@ export const CommunityPoster: React.FC<CommunityPosterProps> = ({ onClose, onReg
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#E98A32]/15 text-[#20223E] border border-[#E98A32]/30">
               <span className="w-1.5 h-1.5 rounded-full bg-[#E98A32]" />
-              {language === 'ta' ? 'அரசியல் சார்பற்ற மக்கள் இயக்கம்' : 'Non-Partisan Community Initiative'}
+              {language === 'ta' ? 'மக்கள் இயக்கம்' : 'Community Initiative'}
             </span>
           </div>
 
@@ -161,7 +161,7 @@ export const CommunityPoster: React.FC<CommunityPosterProps> = ({ onClose, onReg
           <div className="flex items-center justify-between pb-3 text-white">
             <span className="text-sm font-bold flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#91BD32]" />
-              <span>We The Leaders &bull; Official Community Poster</span>
+              <span>WE THE LEADERS &bull; Official Community Poster</span>
             </span>
 
             <div className="flex items-center gap-2">

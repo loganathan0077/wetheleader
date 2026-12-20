@@ -89,14 +89,14 @@ export const ComplaintPopup: React.FC<ComplaintPopupProps> = ({ onRegisterCompla
             id="complaint-popup-title"
             className="text-xl sm:text-2xl font-extrabold text-[#20213E] leading-snug mb-2"
           >
-            {isTa ? 'குறைகளைப் பதிவு செய்யுங்கள்' : 'Register Your Complaint'}
+            {isTa ? 'உங்கள் பகுதி வளர்ச்சிக்காக உங்கள் கருத்துகளைப் பகிருங்கள்!' : 'Share Your Ideas for Community Development!'}
           </h2>
 
           {/* Description */}
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
             {isTa
-              ? 'உங்கள் பகுதி தொடர்பான பிரச்சினைகள் மற்றும் பொதுமக்கள் குறைகளை எங்களிடம் தெரிவிக்கலாம். உங்கள் குறைகள் உரிய கவனத்திற்கு எடுத்துக்கொள்ளப்படும்.'
-              : 'Share your local issues and public grievances with us. We are committed to bringing your concerns to the appropriate attention.'}
+              ? 'உங்கள் பகுதி மற்றும் கிராமங்களில் உள்ள பொதுத் தேவைகள், அடிப்படை வசதிகளை மேம்படுத்துவதற்கான கோரிக்கைகள் மற்றும் மக்கள் நலன் சார்ந்த கருத்துகளைப் பதிவு செய்யுங்கள்.'
+              : 'Share community needs, requests for improving basic facilities and suggestions related to public welfare.'}
           </p>
 
           {/* Actions */}
@@ -109,7 +109,7 @@ export const ComplaintPopup: React.FC<ComplaintPopupProps> = ({ onRegisterCompla
               }}
               className="w-full py-3 px-4 rounded-xl bg-[#91BD32] hover:bg-[#80a82b] text-[#20213E] font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 shadow-sm transition-colors cursor-pointer"
             >
-              <span>{isTa ? 'குறையைப் பதிவு செய்யுங்கள்' : 'Register a Complaint'}</span>
+              <span>{isTa ? 'கோரிக்கையைப் பதிவு செய்யுங்கள்' : 'Register Your Request'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 

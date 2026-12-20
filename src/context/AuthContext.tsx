@@ -40,7 +40,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
               setAdminUser({
                 id: session.user.id,
                 email: session.user.email || 'Admin',
-                name: profile?.full_name || 'WE the Leaders Admin',
+                name: profile?.full_name || 'WE THE LEADERS Admin',
                 role: 'admin'
               });
             } else {
@@ -70,7 +70,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setAdminUser({
             id: session.user.id,
             email: session.user.email || 'Admin',
-            name: 'WE the Leaders Admin'
+            name: 'WE THE LEADERS Admin'
           });
         } else {
           setAdminUser(null);
@@ -147,7 +147,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           const user: AdminUser = {
             id: data.user.id,
             email: data.user.email || fullEmail,
-            name: profile?.full_name || 'WE the Leaders Admin',
+            name: profile?.full_name || 'WE THE LEADERS Admin',
             role: 'admin'
           };
           setAdminUser(user);

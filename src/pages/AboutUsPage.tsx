@@ -54,7 +54,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
           <h1 className="text-2xl sm:text-4xl font-black text-[#20223E] tracking-tight leading-tight font-sans">
             {isTamil 
               ? 'திரு. APA. மணிகண்டகுமார் – வீ த லீடர்ஸ், கிணத்துக்கடவு' 
-              : 'APA Manikandakumar – We The Leaders, Kinathukadavu'}
+              : 'APA Manikandakumar – WE THE LEADERS, Kinathukadavu'}
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 font-medium flex items-center justify-center gap-1">
             <MapPin className="w-3.5 h-3.5 text-[#E98A32]" />
@@ -71,7 +71,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
               <div className="relative w-full max-w-sm sm:max-w-md rounded-2xl overflow-hidden shadow-lg border-4 border-white bg-slate-100 group">
                 <img
                   src="/apa-manikandakumar.jpg"
-                  alt="APA Manikandakumar - We The Leaders Kinathukadavu"
+                  alt="APA Manikandakumar - WE THE LEADERS Kinathukadavu"
                   className="w-full h-auto object-cover transform transition-transform duration-500 group-hover:scale-102"
                   loading="eager"
                   width="480"
@@ -90,7 +90,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
                   {isTamil ? 'திரு. APA. மணிகண்டகுமார்' : 'Mr. APA. Manikandakumar'}
                 </h2>
                 <p className="text-xs font-bold text-[#91BD32] uppercase tracking-wider mt-0.5">
-                  We The Leaders – Kinathukadavu
+                  WE THE LEADERS – Kinathukadavu
                 </p>
               </div>
             </div>
@@ -104,7 +104,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
                   {isTamil ? 'திரு. APA. மணிகண்டகுமார்' : 'Mr. APA. Manikandakumar'}
                 </h2>
                 <p className="text-sm sm:text-base font-bold text-[#2878B9] mt-0.5">
-                  We The Leaders – Kinathukadavu
+                  WE THE LEADERS – Kinathukadavu
                 </p>
               </div>
 
@@ -124,7 +124,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({ onBackToHome, onRegist
                 // ENGLISH CONTENT
                 <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
                   <p className="font-semibold text-slate-800">
-                    Mr. APA. Manikandakumar is the prominent leader and public face of We The Leaders – Kinathukadavu.
+                    Mr. APA. Manikandakumar is the prominent leader and public face of WE THE LEADERS – Kinathukadavu.
                   </p>
 
                   <p>
