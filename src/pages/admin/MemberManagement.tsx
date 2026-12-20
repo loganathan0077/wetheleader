@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { Member, MemberFormData } from '../../types';
 import { memberService } from '../../services/memberService';
+import { BulkMemberImportModal } from '../../components/BulkMemberImportModal';
 import { CR80MembershipCard } from '../../components/CR80MembershipCard';
 import { MobileCardImageViewerModal } from '../../components/MobileCardImageViewerModal';
 import { 
@@ -75,6 +76,7 @@ export const MemberManagement: React.FC<MemberManagementProps> = ({ selectedMemb
   const [editingMember, setEditingMember] = useState<Member | null>(null);
   const [deletingMember, setDeletingMember] = useState<Member | null>(null);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [showImportModal, setShowImportModal] = useState(false);
 
   // Print ID Card Modal State
   const [printingMember, setPrintingMember] = useState<Member | null>(null);
@@ -575,13 +577,22 @@ export const MemberManagement: React.FC<MemberManagementProps> = ({ selectedMemb
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">{t('manageMembersSubtitle')}</p>
         </div>
 
-        <button
-          onClick={handleOpenAdd}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] font-bold text-xs shadow-sm transition-all cursor-pointer"
-        >
-          <UserPlus className="w-4 h-4" />
-          <span>{t('menuAddMember')}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setShowImportModal(true)}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#20223E] hover:bg-[#2d3056] text-white font-bold text-xs shadow-sm transition-all cursor-pointer"
+          >
+            <span>{language === 'ta' ? 'Excel மூலம் உறுப்பினர்களை இறக்குமதி செய்க' : 'Import Members from Excel'}</span>
+          </button>
+          <button
+            onClick={handleOpenAdd}
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] font-bold text-xs shadow-sm transition-all cursor-pointer"
+          >
+            <UserPlus className="w-4 h-4" />
+            <span>{t('menuAddMember')}</span>
+          </button>
+        </div>
       </div>
 
       {/* SEARCH & FILTERS BAR */}
@@ -1566,11 +1577,10 @@ export const MemberManagement: React.FC<MemberManagementProps> = ({ selectedMemb
                 </div>
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    {t('dobLabel')} <span className="text-red-500">*</span>
+                    {t('dobLabel')}
                   </label>
                   <input
                     type="date"
-                    required
                     value={formData.date_of_birth}
                     onChange={(e) => setFormData({ ...formData, date_of_birth: e.target.value })}
                     className="w-full p-2.5 text-xs rounded-xl border border-slate-300"
@@ -1717,6 +1727,13 @@ export const MemberManagement: React.FC<MemberManagementProps> = ({ selectedMemb
         </div>
       )}
 
+      {showImportModal && (
+        <BulkMemberImportModal
+          existingMembers={members}
+          onClose={() => setShowImportModal(false)}
+          onImportComplete={fetchMembers}
+        />
+      )}
     </div>
   );
 };

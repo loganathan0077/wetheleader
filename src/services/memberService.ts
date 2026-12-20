@@ -259,19 +259,27 @@ export const memberService = {
           .insert([newRecord]);
 
         if (error) {
-          console.warn('Supabase insert failed, storing locally:', error);
-        } else {
-          const registeredMember: Member = {
-            id: newRecord.membership_id,
-            ...newRecord,
-            created_at: newRecord.registration_date,
-            updated_at: newRecord.registration_date
-          } as Member;
-          // Also sync to local storage for quick offline access
-          const local = getLocalMembers();
-          saveLocalMembers([registeredMember, ...local]);
-          return registeredMember;
+          // If 'age' column is not yet migrated, retry without 'age' so registration still succeeds in Supabase
+          if (error.code === 'PGRST204' && String(error.message).includes('age')) {
+            const { age: _omitAge, ...recordWithoutAge } = newRecord as any;
+            const { error: retryErr } = await supabase.from('members').insert([recordWithoutAge]);
+            if (retryErr) {
+              throw new Error(retryErr.message || 'Failed to save registration to database.');
+            }
+          } else {
+            throw new Error(error.message || 'Failed to save registration to database.');
+          }
         }
+        const registeredMember: Member = {
+          id: newRecord.membership_id,
+          ...newRecord,
+          created_at: newRecord.registration_date,
+          updated_at: newRecord.registration_date
+        } as Member;
+        // Also sync to local storage for quick offline access
+        const local = getLocalMembers();
+        saveLocalMembers([registeredMember, ...local]);
+        return registeredMember;
       } catch (err) {
         console.warn('Supabase exception, falling back to local storage:', err);
       }
