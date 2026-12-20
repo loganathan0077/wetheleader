@@ -12,7 +12,8 @@ import {
   ChevronRight,
   Phone,
   FileText,
-  MessageCircle
+  MessageCircle,
+  CreditCard
 } from 'lucide-react';
 import { settingsService, WebsiteSettings, buildWhatsAppUrl, SETTINGS_UPDATED_EVENT } from '../services/settingsService';
 import { SocialIcons } from './SocialIcons';
@@ -341,6 +342,35 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               </div>
             </div>
             <ChevronRight className="w-5 h-5 text-sky-600 flex-shrink-0" />
+          </button>
+
+          {/* Member Services: Download Member ID Card */}
+          <button
+            type="button"
+            onClick={() => {
+              onNavigate('download-id');
+              setMenuOpen(false);
+            }}
+            className={`relative overflow-hidden w-full p-3.5 rounded-2xl bg-sky-50/90 hover:bg-sky-100/90 border transition-all flex items-center justify-between gap-3 text-left cursor-pointer ${
+              currentView === 'download-id'
+                ? 'border-sky-500 ring-2 ring-sky-500/20'
+                : 'border-sky-200/80'
+            }`}
+          >
+            <div className="flex items-center gap-3.5 relative z-10">
+              <div className="w-11 h-11 rounded-xl bg-[#2878B9] text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                <CreditCard className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="text-[10px] font-bold text-[#2878B9] uppercase tracking-wider">
+                  {language === 'ta' ? 'உறுப்பினர் சேவை' : 'Member Services'}
+                </div>
+                <div className="text-sm font-black text-[#20223E] font-tamil">
+                  {language === 'ta' ? 'அடையாள அட்டை பதிவிறக்கம்' : 'Download Member ID Card'}
+                </div>
+              </div>
+            </div>
+            <ChevronRight className="w-4 h-4 text-slate-400 flex-shrink-0" />
           </button>
 
           {/* Card 4b: Nirvagigal / Leadership Team */}
