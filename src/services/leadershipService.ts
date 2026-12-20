@@ -118,7 +118,16 @@ export async function uploadLeadershipPhoto(
   });
 
   if (presignErr || !presignData?.uploadUrl || !presignData?.storagePath) {
-    return { success: false, error: presignErr?.message || presignData?.error || 'Failed to get upload URL.' };
+    let detailedError = presignData?.error || presignErr?.message || 'Failed to get upload URL.';
+    if (presignErr && typeof (presignErr as any).context?.json === 'function') {
+      try {
+        const errBody = await (presignErr as any).context.json();
+        if (errBody?.error) detailedError = errBody.error;
+      } catch {
+        // ignore JSON parse failure
+      }
+    }
+    return { success: false, error: detailedError };
   }
 
   const putRes = await fetch(presignData.uploadUrl, {

@@ -448,7 +448,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
             {/* WhatsApp & Phone Buttons */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <a
-                href="https://wa.me/91975085562?text=Hello%20We%20The%20Leader%2C%20I%20would%20like%20to%20know%20more%20about%20membership%20and%20joining%20the%20Kinathukadavu%20team."
+                href={buildWhatsAppUrl(settings.country_code, settings.whatsapp_number, settings.whatsapp_message)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="py-2.5 px-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
@@ -457,13 +457,11 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
                 <span>வாட்ஸ்அப் உதவி – Chat</span>
               </a>
               <a
-                href="https://wa.me/91975085562?text=Hello%20We%20The%20Leader%2C%20I%20would%20like%20to%20know%20more%20about%20membership%20and%20joining%20the%20Kinathukadavu%20team."
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`tel:+${(settings.country_code || '91').replace(/\D/g, '')}${(settings.whatsapp_number || '').replace(/\D/g, '')}`}
                 className="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors"
               >
                 <Phone className="w-4 h-4 text-emerald-700 flex-shrink-0" />
-                <span>+91 975085562</span>
+                <span>+{settings.country_code || '91'} {settings.whatsapp_number}</span>
               </a>
             </div>
           </div>
