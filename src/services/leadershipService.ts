@@ -39,3 +39,47 @@ export async function getPublishedLeadershipProfiles(): Promise<LeadershipProfil
 
   return data as LeadershipProfile[];
 }
+
+export async function getAllLeadershipProfilesAdmin(): Promise<LeadershipProfile[]> {
+  if (!isSupabaseConfigured || !supabase) return [];
+  const { data, error } = await supabase
+    .from('wtl_leadership_profiles')
+    .select('*')
+    .order('display_order', { ascending: true });
+  if (error || !data) return [];
+  return data as LeadershipProfile[];
+}
+
+export async function createLeadershipProfile(
+  profile: Omit<LeadershipProfile, 'id'>
+): Promise<{ success: boolean; error?: string }> {
+  if (!isSupabaseConfigured || !supabase) {
+    return { success: false, error: 'Supabase not configured' };
+  }
+  const { error } = await supabase.from('wtl_leadership_profiles').insert([profile]);
+  if (error) return { success: false, error: error.message };
+  return { success: true };
+}
+
+export async function updateLeadershipProfile(
+  id: string,
+  updates: Partial<LeadershipProfile>
+): Promise<{ success: boolean; error?: string }> {
+  if (!isSupabaseConfigured || !supabase) {
+    return { success: false, error: 'Supabase not configured' };
+  }
+  const { error } = await supabase.from('wtl_leadership_profiles').update(updates).eq('id', id);
+  if (error) return { success: false, error: error.message };
+  return { success: true };
+}
+
+export async function deleteLeadershipProfile(
+  id: string
+): Promise<{ success: boolean; error?: string }> {
+  if (!isSupabaseConfigured || !supabase) {
+    return { success: false, error: 'Supabase not configured' };
+  }
+  const { error } = await supabase.from('wtl_leadership_profiles').delete().eq('id', id);
+  if (error) return { success: false, error: error.message };
+  return { success: true };
+}

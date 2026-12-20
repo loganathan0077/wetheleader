@@ -20,6 +20,7 @@ import { AdminDashboard } from './pages/admin/AdminDashboard';
 import { MemberManagement } from './pages/admin/MemberManagement';
 import { VolunteerDirectory } from './pages/admin/VolunteerDirectory';
 import { ComplaintManagement } from './pages/admin/ComplaintManagement';
+import { LeadershipManagement } from './pages/admin/LeadershipManagement';
 import { ReportsExportPage } from './pages/admin/ReportsExportPage';
 import { AdminSettings } from './pages/admin/AdminSettings';
 import { Member } from './types';
@@ -196,6 +197,9 @@ export const AppContent: React.FC = () => {
         )}
         {adminTab === 'complaints' && (
           <ComplaintManagement />
+        )}
+        {adminTab === 'leadership' && (
+          <LeadershipManagement />
         )}
         {adminTab === 'add-member' && (
           <MemberManagement />
