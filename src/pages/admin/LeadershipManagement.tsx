@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Plus, Edit2, Trash2, Eye, EyeOff, Users, X } from 'lucide-react';
+import { Plus, Edit2, Trash2, Eye, EyeOff, Users, X, Upload } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import {
   LeadershipProfile,
@@ -7,6 +7,7 @@ import {
   createLeadershipProfile,
   updateLeadershipProfile,
   deleteLeadershipProfile,
+  uploadLeadershipPhoto,
 } from '../../services/leadershipService';
 
 const EMPTY_FORM: Omit<LeadershipProfile, 'id'> = {
@@ -26,9 +27,20 @@ const EMPTY_FORM: Omit<LeadershipProfile, 'id'> = {
   instagram_url: '',
   x_url: '',
   linkedin_url: '',
+  youtube_url: '',
   display_order: 1,
   is_published: true,
 };
+
+type SocialKey = 'facebook_url' | 'instagram_url' | 'x_url' | 'linkedin_url' | 'youtube_url';
+
+const SOCIAL_PLATFORMS: { key: SocialKey; label: string; placeholder: string }[] = [
+  { key: 'facebook_url', label: 'Facebook', placeholder: 'https://facebook.com/...' },
+  { key: 'instagram_url', label: 'Instagram', placeholder: 'https://instagram.com/...' },
+  { key: 'x_url', label: 'X (Twitter)', placeholder: 'https://x.com/...' },
+  { key: 'linkedin_url', label: 'LinkedIn', placeholder: 'https://linkedin.com/in/...' },
+  { key: 'youtube_url', label: 'YouTube', placeholder: 'https://youtube.com/@...' },
+];
 
 export const LeadershipManagement: React.FC = () => {
   const { language } = useLanguage();
@@ -38,6 +50,15 @@ export const LeadershipManagement: React.FC = () => {
   const [showModal, setShowModal] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<Omit<LeadershipProfile, 'id'>>(EMPTY_FORM);
+  const [socialEnabled, setSocialEnabled] = useState<Record<SocialKey, boolean>>({
+    facebook_url: false,
+    instagram_url: false,
+    x_url: false,
+    linkedin_url: false,
+    youtube_url: false,
+  });
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string>('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -55,6 +76,15 @@ export const LeadershipManagement: React.FC = () => {
   const openAdd = () => {
     setEditingId(null);
     setForm({ ...EMPTY_FORM, display_order: profiles.length + 1 });
+    setSocialEnabled({
+      facebook_url: false,
+      instagram_url: false,
+      x_url: false,
+      linkedin_url: false,
+      youtube_url: false,
+    });
+    setPhotoFile(null);
+    setPhotoPreview('');
     setError(null);
     setShowModal(true);
   };
@@ -78,11 +108,38 @@ export const LeadershipManagement: React.FC = () => {
       instagram_url: p.instagram_url || '',
       x_url: p.x_url || '',
       linkedin_url: p.linkedin_url || '',
+      youtube_url: p.youtube_url || '',
       display_order: p.display_order || 1,
       is_published: p.is_published,
     });
+    setSocialEnabled({
+      facebook_url: Boolean(p.facebook_url),
+      instagram_url: Boolean(p.instagram_url),
+      x_url: Boolean(p.x_url),
+      linkedin_url: Boolean(p.linkedin_url),
+      youtube_url: Boolean(p.youtube_url),
+    });
+    setPhotoFile(null);
+    setPhotoPreview(p.photo_url || '');
     setError(null);
     setShowModal(true);
+  };
+
+  const handlePhotoSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(file.type)) {
+      setError('Only JPG, JPEG, PNG, and WEBP images are supported.');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError('Photo must be 5 MB or less.');
+      return;
+    }
+    setError(null);
+    setPhotoFile(file);
+    setPhotoPreview(URL.createObjectURL(file));
   };
 
   const handleSave = async (e: React.FormEvent) => {
@@ -93,9 +150,31 @@ export const LeadershipManagement: React.FC = () => {
     }
     setSaving(true);
     setError(null);
+
+    let finalPhotoUrl = form.photo_url || '';
+    if (photoFile) {
+      const up = await uploadLeadershipPhoto(editingId || 'new', photoFile);
+      if (!up.success || !up.storagePath) {
+        setSaving(false);
+        setError(up.error || 'Photo upload failed.');
+        return;
+      }
+      finalPhotoUrl = up.storagePath;
+    }
+
+    const payload: Omit<LeadershipProfile, 'id'> = {
+      ...form,
+      photo_url: finalPhotoUrl || null,
+      facebook_url: socialEnabled.facebook_url ? (form.facebook_url || '').trim() || null : null,
+      instagram_url: socialEnabled.instagram_url ? (form.instagram_url || '').trim() || null : null,
+      x_url: socialEnabled.x_url ? (form.x_url || '').trim() || null : null,
+      linkedin_url: socialEnabled.linkedin_url ? (form.linkedin_url || '').trim() || null : null,
+      youtube_url: socialEnabled.youtube_url ? (form.youtube_url || '').trim() || null : null,
+    };
+
     const res = editingId
-      ? await updateLeadershipProfile(editingId, form)
-      : await createLeadershipProfile(form);
+      ? await updateLeadershipProfile(editingId, payload)
+      : await createLeadershipProfile(payload);
     setSaving(false);
     if (!res.success) {
       setError(res.error || 'Failed to save profile.');
@@ -214,7 +293,7 @@ export const LeadershipManagement: React.FC = () => {
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#20223E]/70">
           <div className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between px-6 py-4 bg-[#20223E] text-white rounded-t-2xl">
+            <div className="flex items-center justify-between px-6 py-4 bg-[#20223E] text-white rounded-t-2xl sticky top-0 z-10">
               <h2 className="text-base font-black">
                 {editingId ? 'Edit Leadership Profile' : 'Add Leadership Profile'}
               </h2>
@@ -222,130 +301,220 @@ export const LeadershipManagement: React.FC = () => {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <form onSubmit={handleSave} className="p-6 space-y-4 text-xs">
+
+            <form onSubmit={handleSave} className="p-6 space-y-5 text-xs">
               {error && <p className="p-2.5 rounded-xl bg-red-50 text-red-700 font-bold">{error}</p>}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  placeholder="Full Name (Tamil)"
-                  value={form.full_name_ta}
-                  onChange={(e) => setForm({ ...form, full_name_ta: e.target.value })}
-                  className="p-2.5 rounded-xl border border-slate-300"
+
+              {/* 1. Profile Photo */}
+              <div className="p-4 rounded-xl bg-[#F5F7FA] border border-slate-200 space-y-3">
+                <h3 className="font-black text-[#20223E] uppercase">1. Profile Photo (1:1 · 600×600 · Max 5MB)</h3>
+                <div className="flex items-center gap-4">
+                  <div className="w-20 h-20 rounded-xl overflow-hidden border border-slate-300 bg-white flex-shrink-0 flex items-center justify-center">
+                    {photoPreview ? (
+                      <img src={photoPreview} alt="Preview" className="w-full h-full object-cover" />
+                    ) : (
+                      <Users className="w-8 h-8 text-slate-400" />
+                    )}
+                  </div>
+                  <div className="space-y-2 flex-1">
+                    <div className="flex flex-wrap gap-2">
+                      <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#91BD32] text-[#20223E] font-bold cursor-pointer">
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>{photoPreview ? 'Change Photo' : 'Upload Photo'}</span>
+                        <input
+                          type="file"
+                          accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                          className="hidden"
+                          onChange={handlePhotoSelect}
+                        />
+                      </label>
+                      {photoPreview && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPhotoFile(null);
+                            setPhotoPreview('');
+                            setForm({ ...form, photo_url: '' });
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-red-50 text-red-600 font-bold cursor-pointer"
+                        >
+                          Remove Photo
+                        </button>
+                      )}
+                    </div>
+                    <input
+                      type="text"
+                      placeholder="Or paste Photo URL (optional)"
+                      value={form.photo_url || ''}
+                      onChange={(e) => {
+                        setForm({ ...form, photo_url: e.target.value });
+                        if (!photoFile) setPhotoPreview(e.target.value);
+                      }}
+                      className="w-full p-2 rounded-lg border border-slate-300 bg-white"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* 2. Personal Information */}
+              <div className="space-y-2">
+                <h3 className="font-black text-[#20223E] uppercase">2. Personal Information</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    placeholder="Full Name (Tamil)"
+                    value={form.full_name_ta}
+                    onChange={(e) => setForm({ ...form, full_name_ta: e.target.value })}
+                    className="p-2.5 rounded-xl border border-slate-300"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Full Name (English)"
+                    value={form.full_name_en}
+                    onChange={(e) => setForm({ ...form, full_name_en: e.target.value })}
+                    className="p-2.5 rounded-xl border border-slate-300"
+                  />
+                </div>
+              </div>
+
+              {/* 3. Designation and Location */}
+              <div className="space-y-2">
+                <h3 className="font-black text-[#20223E] uppercase">3. Designation & Location</h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    placeholder="Designation (Tamil)"
+                    value={form.designation_ta}
+                    onChange={(e) => setForm({ ...form, designation_ta: e.target.value })}
+                    className="p-2.5 rounded-xl border border-slate-300"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Designation (English)"
+                    value={form.designation_en}
+                    onChange={(e) => setForm({ ...form, designation_en: e.target.value })}
+                    className="p-2.5 rounded-xl border border-slate-300"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Village (Tamil)"
+                    value={form.village_ta || ''}
+                    onChange={(e) => setForm({ ...form, village_ta: e.target.value })}
+                    className="p-2.5 rounded-xl border border-slate-300"
+                  />
+                  <input
+                    type="text"
+                    placeholder="Village (English)"
+                    value={form.village_en || ''}
+                    onChange={(e) => setForm({ ...form, village_en: e.target.value })}
+                    className="p-2.5 rounded-xl border border-slate-300"
+                  />
+                </div>
+              </div>
+
+              {/* 4. Contact Information */}
+              <div className="space-y-2">
+                <h3 className="font-black text-[#20223E] uppercase">
+                  4. தொடர்பு விவரங்கள் / Contact Information
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    placeholder="Phone Number (Optional)"
+                    value={form.phone || ''}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    className="p-2.5 rounded-xl border border-slate-300"
+                  />
+                  <input
+                    type="text"
+                    placeholder="WhatsApp Number (Optional)"
+                    value={form.whatsapp || ''}
+                    onChange={(e) => setForm({ ...form, whatsapp: e.target.value })}
+                    className="p-2.5 rounded-xl border border-slate-300"
+                  />
+                </div>
+              </div>
+
+              {/* 5. Social Media Accounts */}
+              <div className="space-y-2.5 p-4 rounded-xl bg-[#F5F7FA] border border-slate-200">
+                <h3 className="font-black text-[#20223E] uppercase">
+                  5. சமூக வலைத்தளங்கள் / Social Media Accounts
+                </h3>
+                {SOCIAL_PLATFORMS.map((sp) => {
+                  const isOn = socialEnabled[sp.key];
+                  return (
+                    <div key={sp.key} className="space-y-1.5">
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold text-[#20223E]">{sp.label}</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const next = !isOn;
+                            setSocialEnabled((prev) => ({ ...prev, [sp.key]: next }));
+                            if (!next) setForm((prev) => ({ ...prev, [sp.key]: '' }));
+                          }}
+                          className={`px-3 py-1 rounded-full text-[11px] font-black cursor-pointer transition-colors ${
+                            isOn ? 'bg-[#91BD32] text-[#20223E]' : 'bg-slate-200 text-slate-600'
+                          }`}
+                        >
+                          {isOn ? 'ON' : 'OFF'}
+                        </button>
+                      </div>
+                      {isOn && (
+                        <input
+                          type="url"
+                          placeholder={sp.placeholder}
+                          value={(form[sp.key] as string) || ''}
+                          onChange={(e) => setForm({ ...form, [sp.key]: e.target.value })}
+                          className="w-full p-2 rounded-lg border border-slate-300 bg-white"
+                        />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* 6. Biography */}
+              <div className="space-y-2">
+                <h3 className="font-black text-[#20223E] uppercase">6. Biography</h3>
+                <textarea
+                  rows={3}
+                  placeholder="Biography (Tamil)"
+                  value={form.bio_ta || ''}
+                  onChange={(e) => setForm({ ...form, bio_ta: e.target.value })}
+                  className="w-full p-2.5 rounded-xl border border-slate-300"
                 />
-                <input
-                  type="text"
-                  placeholder="Full Name (English)"
-                  value={form.full_name_en}
-                  onChange={(e) => setForm({ ...form, full_name_en: e.target.value })}
-                  className="p-2.5 rounded-xl border border-slate-300"
-                />
-                <input
-                  type="text"
-                  placeholder="Designation (Tamil)"
-                  value={form.designation_ta}
-                  onChange={(e) => setForm({ ...form, designation_ta: e.target.value })}
-                  className="p-2.5 rounded-xl border border-slate-300"
-                />
-                <input
-                  type="text"
-                  placeholder="Designation (English)"
-                  value={form.designation_en}
-                  onChange={(e) => setForm({ ...form, designation_en: e.target.value })}
-                  className="p-2.5 rounded-xl border border-slate-300"
-                />
-                <input
-                  type="text"
-                  placeholder="Village (Tamil)"
-                  value={form.village_ta || ''}
-                  onChange={(e) => setForm({ ...form, village_ta: e.target.value })}
-                  className="p-2.5 rounded-xl border border-slate-300"
-                />
-                <input
-                  type="text"
-                  placeholder="Village (English)"
-                  value={form.village_en || ''}
-                  onChange={(e) => setForm({ ...form, village_en: e.target.value })}
-                  className="p-2.5 rounded-xl border border-slate-300"
-                />
-                <input
-                  type="text"
-                  placeholder="Photo URL"
-                  value={form.photo_url || ''}
-                  onChange={(e) => setForm({ ...form, photo_url: e.target.value })}
-                  className="p-2.5 rounded-xl border border-slate-300"
-                />
-                <input
-                  type="number"
-                  placeholder="Display Order"
-                  value={form.display_order}
-                  onChange={(e) => setForm({ ...form, display_order: Number(e.target.value) || 1 })}
-                  className="p-2.5 rounded-xl border border-slate-300"
-                />
-                <input
-                  type="text"
-                  placeholder="Phone"
-                  value={form.phone || ''}
-                  onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                  className="p-2.5 rounded-xl border border-slate-300"
-                />
-                <input
-                  type="text"
-                  placeholder="WhatsApp Number"
-                  value={form.whatsapp || ''}
-                  onChange={(e) => setForm({ ...form, whatsapp: e.target.value })}
-                  className="p-2.5 rounded-xl border border-slate-300"
-                />
-                <input
-                  type="url"
-                  placeholder="Facebook URL"
-                  value={form.facebook_url || ''}
-                  onChange={(e) => setForm({ ...form, facebook_url: e.target.value })}
-                  className="p-2.5 rounded-xl border border-slate-300"
-                />
-                <input
-                  type="url"
-                  placeholder="Instagram URL"
-                  value={form.instagram_url || ''}
-                  onChange={(e) => setForm({ ...form, instagram_url: e.target.value })}
-                  className="p-2.5 rounded-xl border border-slate-300"
-                />
-                <input
-                  type="url"
-                  placeholder="X URL"
-                  value={form.x_url || ''}
-                  onChange={(e) => setForm({ ...form, x_url: e.target.value })}
-                  className="p-2.5 rounded-xl border border-slate-300"
-                />
-                <input
-                  type="url"
-                  placeholder="LinkedIn URL"
-                  value={form.linkedin_url || ''}
-                  onChange={(e) => setForm({ ...form, linkedin_url: e.target.value })}
-                  className="p-2.5 rounded-xl border border-slate-300"
+                <textarea
+                  rows={3}
+                  placeholder="Biography (English)"
+                  value={form.bio_en || ''}
+                  onChange={(e) => setForm({ ...form, bio_en: e.target.value })}
+                  className="w-full p-2.5 rounded-xl border border-slate-300"
                 />
               </div>
-              <textarea
-                rows={3}
-                placeholder="Biography (Tamil)"
-                value={form.bio_ta || ''}
-                onChange={(e) => setForm({ ...form, bio_ta: e.target.value })}
-                className="w-full p-2.5 rounded-xl border border-slate-300"
-              />
-              <textarea
-                rows={3}
-                placeholder="Biography (English)"
-                value={form.bio_en || ''}
-                onChange={(e) => setForm({ ...form, bio_en: e.target.value })}
-                className="w-full p-2.5 rounded-xl border border-slate-300"
-              />
-              <label className="flex items-center gap-2 font-bold text-[#20223E]">
-                <input
-                  type="checkbox"
-                  checked={form.is_published}
-                  onChange={(e) => setForm({ ...form, is_published: e.target.checked })}
-                />
-                <span>Published (visible on /nirvagigal)</span>
-              </label>
+
+              {/* 7. Publication Settings */}
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200">
+                <div className="flex items-center gap-2">
+                  <span className="font-bold text-[#20223E]">Display Order:</span>
+                  <input
+                    type="number"
+                    min={1}
+                    value={form.display_order}
+                    onChange={(e) => setForm({ ...form, display_order: Number(e.target.value) || 1 })}
+                    className="w-20 p-2 rounded-xl border border-slate-300"
+                  />
+                </div>
+                <label className="flex items-center gap-2 font-bold text-[#20223E]">
+                  <input
+                    type="checkbox"
+                    checked={form.is_published}
+                    onChange={(e) => setForm({ ...form, is_published: e.target.checked })}
+                  />
+                  <span>Published (visible on /nirvagigal)</span>
+                </label>
+              </div>
+
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
@@ -369,4 +538,3 @@ export const LeadershipManagement: React.FC = () => {
     </div>
   );
 };
-

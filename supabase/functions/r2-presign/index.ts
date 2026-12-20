@@ -267,6 +267,45 @@ serve(async (req) => {
       return jsonResponse({ uploadUrl, storagePath: `r2:${objectKey}` }, 200);
     }
 
+    if (action === 'upload_leadership_photo') {
+      const authHeader = req.headers.get('Authorization') || '';
+      const userClient = createClient(supabaseUrl, supabaseAnonKey, {
+        global: { headers: { Authorization: authHeader } },
+      });
+
+      const { data: userData, error: authError } = await userClient.auth.getUser();
+      if (authError || !userData?.user) {
+        return jsonResponse({ error: 'Unauthorized' }, 401);
+      }
+
+      const { data: isAdmin, error: roleError } = await userClient.rpc('is_admin');
+      if (roleError || isAdmin !== true) {
+        return jsonResponse({ error: 'Forbidden: Admin access required' }, 403);
+      }
+
+      const profileId = String(body?.profile_id || 'new').replace(/[^a-zA-Z0-9_-]/g, '');
+      const filename = String(body?.filename || 'photo.jpg').replace(/[^a-zA-Z0-9._-]/g, '_');
+      const contentType = String(body?.content_type || '');
+      const fileSize = Number(body?.file_size || 0);
+
+      if (!ALLOWED_IMAGE_TYPES.has(contentType)) {
+        return jsonResponse({ error: 'Unsupported image type' }, 400);
+      }
+      if (fileSize <= 0 || fileSize > MAX_EVIDENCE_SIZE_BYTES) {
+        return jsonResponse({ error: 'Photo exceeds 5 MB limit' }, 400);
+      }
+
+      const objectKey = `leadership/${profileId}/${Date.now()}_${filename}`;
+      const command = new PutObjectCommand({
+        Bucket: bucket,
+        Key: objectKey,
+        ContentType: contentType,
+      });
+
+      const uploadUrl = await getSignedUrl(r2, command, { expiresIn: 300 });
+      return jsonResponse({ uploadUrl, storagePath: `r2:${objectKey}` }, 200);
+    }
+
     if (action === 'public_evidence_download') {
       const rawPath = String(body?.storage_path || '');
       const objectKey = rawPath.startsWith('r2:') ? rawPath.slice(3) : rawPath;

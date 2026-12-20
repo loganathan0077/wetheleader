@@ -215,6 +215,16 @@ export const NirvagigalPage: React.FC = () => {
                             IN
                           </a>
                         )}
+                        {p.youtube_url && (
+                          <a
+                            href={p.youtube_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-2 py-1 rounded-lg bg-red-50 text-red-600 text-[11px] font-bold hover:bg-red-100"
+                          >
+                            YT
+                          </a>
+                        )}
                       </div>
                     </div>
                   )}

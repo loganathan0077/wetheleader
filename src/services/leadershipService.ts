@@ -18,6 +18,7 @@ export interface LeadershipProfile {
   instagram_url?: string | null;
   x_url?: string | null;
   linkedin_url?: string | null;
+  youtube_url?: string | null;
   display_order: number;
   is_published: boolean;
 }
@@ -82,4 +83,52 @@ export async function deleteLeadershipProfile(
   const { error } = await supabase.from('wtl_leadership_profiles').delete().eq('id', id);
   if (error) return { success: false, error: error.message };
   return { success: true };
+}
+
+export async function uploadLeadershipPhoto(
+  profileId: string,
+  file: File
+): Promise<{ success: boolean; storagePath?: string; error?: string }> {
+  const allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+  if (!allowed.includes(file.type)) {
+    return { success: false, error: 'Only JPG, JPEG, PNG, and WEBP images are supported.' };
+  }
+  if (file.size <= 0 || file.size > 5 * 1024 * 1024) {
+    return { success: false, error: 'Photo size must be 5 MB or less.' };
+  }
+  if (!isSupabaseConfigured || !supabase) {
+    return { success: false, error: 'Supabase not configured' };
+  }
+
+  const { data: sessionData } = await supabase.auth.getSession();
+  const token = sessionData.session?.access_token;
+  if (!token) {
+    return { success: false, error: 'Admin authentication required.' };
+  }
+
+  const { data: presignData, error: presignErr } = await supabase.functions.invoke('r2-presign', {
+    body: {
+      action: 'upload_leadership_photo',
+      profile_id: profileId,
+      filename: file.name,
+      content_type: file.type,
+      file_size: file.size,
+    },
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (presignErr || !presignData?.uploadUrl || !presignData?.storagePath) {
+    return { success: false, error: presignErr?.message || presignData?.error || 'Failed to get upload URL.' };
+  }
+
+  const putRes = await fetch(presignData.uploadUrl, {
+    method: 'PUT',
+    headers: { 'Content-Type': file.type },
+    body: file,
+  });
+  if (!putRes.ok) {
+    return { success: false, error: `R2 upload failed (${putRes.status}).` };
+  }
+
+  return { success: true, storagePath: presignData.storagePath };
 }
