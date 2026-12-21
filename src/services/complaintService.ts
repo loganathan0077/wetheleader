@@ -396,11 +396,23 @@ export const complaintService = {
         return { found: false, status_history: [], public_updates: [] };
       }
 
+      const rawEvidence: ComplaintAttachment[] = data.public_evidence || [];
+      const publicEvidence: ComplaintAttachment[] = await Promise.all(
+        rawEvidence.map(async (att) => {
+          if (att.storage_path?.startsWith('r2:')) {
+            const signedUrl = await this.getPublicEvidenceSignedUrl(att.storage_path);
+            return { ...att, signedUrl };
+          }
+          return att;
+        })
+      );
+
       return {
         found: true,
         complaint: data.complaint,
         status_history: data.status_history || [],
         public_updates: data.public_updates || [],
+        public_evidence: publicEvidence,
       };
     }
 
@@ -761,42 +773,33 @@ export const complaintService = {
   async uploadActionEvidenceAdmin(
     complaintId: string,
     complaintNumber: string,
-    file: File
+    file: File,
+    isPublished = false
+  ): Promise<{ success: boolean; storagePath?: string; error?: string }> {
+    return this.uploadActionEvidencePhoto(complaintId, complaintNumber, null, file, isPublished);
+  },
+
+  async toggleEvidencePublished(
+    attachmentId: string,
+    isPublished: boolean
   ): Promise<{ success: boolean; error?: string }> {
-    const err = validateAttachmentFile(file);
-    if (err) return { success: false, error: err };
-
-    if (isSupabaseConfigured && supabase) {
-      const safeName = `evidence_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
-      const storagePath = `${complaintNumber}/evidence/${safeName}`;
-      const { error: uploadErr } = await supabase.storage
-        .from('complaint-attachments')
-        .upload(storagePath, file, { contentType: file.type, upsert: false });
-
-      if (uploadErr) return { success: false, error: uploadErr.message };
-
-      const { data: userData } = await supabase.auth.getUser();
-      const { error: dbErr } = await supabase.from('wtl_complaint_attachments').insert({
-        complaint_id: complaintId,
-        storage_path: storagePath,
-        original_filename: file.name,
-        file_type: file.type,
-        file_size: file.size,
-        is_action_evidence: true,
-        uploaded_by: userData.user?.email || 'admin',
-      });
-
-      if (dbErr) return { success: false, error: dbErr.message };
-      return { success: true };
+    if (!isSupabaseConfigured || !supabase) {
+      return { success: false, error: 'Database not configured.' };
     }
+    const { error } = await supabase
+      .from('wtl_complaint_attachments')
+      .update({ is_published: isPublished })
+      .eq('id', attachmentId)
+      .eq('is_action_evidence', true);
 
-    return { success: false, error: 'Storage upload requires Supabase configuration.' };
+    if (error) return { success: false, error: error.message };
+    return { success: true };
   },
 
   async uploadActionEvidencePhoto(
     complaintId: string,
     complaintNumber: string,
-    updateId: string,
+    updateId: string | null,
     file: File,
     isPublished: boolean
   ): Promise<{ success: boolean; storagePath?: string; error?: string }> {
@@ -817,11 +820,13 @@ export const complaintService = {
       return { success: false, error: 'Admin authentication required.' };
     }
 
+    const isUuid = Boolean(updateId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(updateId));
+
     const { data: presignData, error: presignErr } = await supabase.functions.invoke('r2-presign', {
       body: {
         action: 'upload_evidence',
         complaint_number: complaintNumber,
-        update_id: updateId,
+        ...(isUuid ? { update_id: updateId } : {}),
         filename: file.name,
         content_type: file.type,
         file_size: file.size,
@@ -845,7 +850,7 @@ export const complaintService = {
     const { data: userData } = await supabase.auth.getUser();
     const { error: dbErr } = await supabase.from('wtl_complaint_attachments').insert({
       complaint_id: complaintId,
-      update_id: updateId,
+      ...(isUuid ? { update_id: updateId } : {}),
       storage_path: presignData.storagePath,
       original_filename: file.name,
       file_type: file.type,

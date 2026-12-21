@@ -169,11 +169,13 @@ export interface ComplaintTeam {
 export interface ComplaintAttachment {
   id: string;
   complaint_id: string;
+  update_id?: string | null;
   storage_path: string;
   original_filename: string;
   file_type: string;
   file_size: number;
   is_action_evidence?: boolean;
+  is_published?: boolean;
   uploaded_by?: string;
   uploaded_at: string;
   signedUrl?: string | null;
@@ -288,6 +290,7 @@ export interface ComplaintTrackingResult {
   complaint?: PublicTrackedComplaint;
   status_history: ComplaintStatusHistory[];
   public_updates: ComplaintUpdate[];
+  public_evidence?: ComplaintAttachment[];
 }
 
 export interface ComplaintStats {

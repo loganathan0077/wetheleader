@@ -76,6 +76,8 @@ export const ComplaintManagement: React.FC = () => {
   const [internalNote, setInternalNote] = useState('');
   const [evidenceFiles, setEvidenceFiles] = useState<{ file: File; previewUrl: string }[]>([]);
   const [evidenceError, setEvidenceError] = useState<string | null>(null);
+  const [evidenceUploadProgress, setEvidenceUploadProgress] = useState<string | null>(null);
+  const [previewImageUrl, setPreviewImageUrl] = useState<string | null>(null);
   const [assignTeamId, setAssignTeamId] = useState('');
   const [assignUserId, setAssignUserId] = useState('');
   const [assignNote, setAssignNote] = useState('');
@@ -230,20 +232,23 @@ export const ComplaintManagement: React.FC = () => {
       );
       if (res.success) {
         if (evidenceFiles.length > 0) {
-          const updateRef = `${selectedComplaint.id}-${Date.now()}`;
           const isPub = Boolean(publicNote.trim());
-          for (const item of evidenceFiles) {
+          for (let i = 0; i < evidenceFiles.length; i++) {
+            const item = evidenceFiles[i];
+            setEvidenceUploadProgress(`Uploading photo ${i + 1} of ${evidenceFiles.length} to R2...`);
             const upRes = await complaintService.uploadActionEvidencePhoto(
               selectedComplaint.id,
               selectedComplaint.complaint_number,
-              updateRef,
+              null,
               item.file,
               isPub
             );
             if (!upRes.success) {
+              setEvidenceError(upRes.error || 'Failed to upload action evidence photo.');
               showToast('err', upRes.error || 'Failed to upload action evidence photo.');
             }
           }
+          setEvidenceUploadProgress(null);
           evidenceFiles.forEach((e) => URL.revokeObjectURL(e.previewUrl));
           setEvidenceFiles([]);
         }
@@ -254,6 +259,7 @@ export const ComplaintManagement: React.FC = () => {
         const updatedCmp = { ...selectedComplaint, status: newStatus };
         setSelectedComplaint(updatedCmp);
         const details = await complaintService.getComplaintDetailsAdmin(selectedComplaint.id);
+        setAttachments(details.attachments);
         setHistory(details.history);
         setAuditLogs(details.auditLogs);
       } else {
@@ -825,34 +831,81 @@ export const ComplaintManagement: React.FC = () => {
                 ) : attachments.length === 0 ? (
                   <p className="text-xs text-slate-400">No files attached.</p>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {attachments.map((att) => (
-                      <div
-                        key={att.id}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-200 text-xs"
-                      >
-                        <div className="min-w-0">
-                          <p className="font-bold text-[#20223E] truncate">
-                            {att.original_filename}
-                          </p>
-                          <p className="text-[10px] text-slate-400">
-                            {att.is_action_evidence ? 'Action Evidence' : 'Citizen Upload'} &bull;{' '}
-                            {(att.file_size / (1024 * 1024)).toFixed(2)} MB
-                          </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {attachments.map((att) => {
+                      const isImage = att.file_type?.startsWith('image/');
+                      return (
+                        <div
+                          key={att.id}
+                          className="p-2.5 rounded-xl bg-white border border-slate-200 text-xs space-y-2"
+                        >
+                          {isImage && att.signedUrl && (
+                            <button
+                              type="button"
+                              onClick={() => setPreviewImageUrl(att.signedUrl!)}
+                              className="w-full h-32 rounded-lg overflow-hidden bg-slate-100 border border-slate-200 cursor-pointer block"
+                              title="Click to preview full image"
+                            >
+                              <img
+                                src={att.signedUrl}
+                                alt={att.original_filename}
+                                className="w-full h-full object-cover hover:scale-105 transition-transform"
+                              />
+                            </button>
+                          )}
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="min-w-0">
+                              <p className="font-bold text-[#20223E] truncate">
+                                {att.original_filename}
+                              </p>
+                              <p className="text-[10px] text-slate-400">
+                                {att.is_action_evidence ? 'Action Evidence' : 'Citizen Upload'} &bull;{' '}
+                                {(att.file_size / (1024 * 1024)).toFixed(2)} MB
+                              </p>
+                            </div>
+                            <div className="flex items-center gap-1.5 flex-shrink-0">
+                              {att.is_action_evidence && (
+                                <button
+                                  type="button"
+                                  onClick={async () => {
+                                    const nextPub = !att.is_published;
+                                    const res = await complaintService.toggleEvidencePublished(att.id, nextPub);
+                                    if (res.success && selectedComplaint) {
+                                      showToast('ok', nextPub ? 'Evidence published to tracking page.' : 'Evidence set to private.');
+                                      const details = await complaintService.getComplaintDetailsAdmin(selectedComplaint.id);
+                                      setAttachments(details.attachments);
+                                    } else {
+                                      showToast('err', res.error || 'Failed to update visibility.');
+                                    }
+                                  }}
+                                  className={`px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${
+                                    att.is_published
+                                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                                      : 'bg-slate-100 text-slate-600 border border-slate-200'
+                                  }`}
+                                >
+                                  {att.is_published ? 'Published' : 'Private'}
+                                </button>
+                              )}
+                              {att.signedUrl && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    isImage
+                                      ? setPreviewImageUrl(att.signedUrl!)
+                                      : window.open(att.signedUrl!, '_blank', 'noopener,noreferrer')
+                                  }
+                                  className="px-2.5 py-1 rounded-lg bg-blue-50 text-[#2878B9] font-bold inline-flex items-center gap-1 cursor-pointer"
+                                >
+                                  <span>View</span>
+                                  <ExternalLink className="w-3 h-3" />
+                                </button>
+                              )}
+                            </div>
+                          </div>
                         </div>
-                        {att.signedUrl && (
-                          <a
-                            href={att.signedUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-2.5 py-1 rounded-lg bg-blue-50 text-[#2878B9] font-bold inline-flex items-center gap-1 flex-shrink-0"
-                          >
-                            <span>View</span>
-                            <ExternalLink className="w-3 h-3" />
-                          </a>
-                        )}
-                      </div>
-                    ))}
+                      );
+                    })}
                   </div>
                 )}
               </div>
@@ -936,6 +989,9 @@ export const ComplaintManagement: React.FC = () => {
                           }}
                         />
                       </label>
+                    )}
+                    {evidenceUploadProgress && (
+                      <p className="text-[11px] text-[#2878B9] font-semibold">{evidenceUploadProgress}</p>
                     )}
                     {evidenceError && (
                       <p className="text-[11px] text-red-600 font-semibold">{evidenceError}</p>
@@ -1176,6 +1232,31 @@ export const ComplaintManagement: React.FC = () => {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      )}
+      {/* Full Image Preview Lightbox */}
+      {previewImageUrl && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+          onClick={() => setPreviewImageUrl(null)}
+        >
+          <div
+            className="relative max-w-4xl max-h-[90vh] w-full flex flex-col items-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setPreviewImageUrl(null)}
+              className="self-end mb-2 px-3 py-1 rounded-lg bg-white text-[#20223E] text-xs font-bold cursor-pointer"
+            >
+              Close
+            </button>
+            <img
+              src={previewImageUrl}
+              alt="Action Evidence Preview"
+              className="max-h-[80vh] w-auto rounded-xl object-contain bg-white"
+            />
           </div>
         </div>
       )}

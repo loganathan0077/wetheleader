@@ -42,6 +42,7 @@ export const ComplaintTrackPage: React.FC<ComplaintTrackPageProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<ComplaintTrackingResult | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
+  const [previewPhoto, setPreviewPhoto] = useState<{ url: string; name: string } | null>(null);
 
   const performTrack = async (num: string, mob: string) => {
     setError(null);
@@ -410,27 +411,115 @@ export const ComplaintTrackPage: React.FC<ComplaintTrackPageProps> = ({
                 {isTamil ? 'அதிகாரப்பூர்வ அறிவிப்புகள் (Public Updates)' : 'Public Updates'}
               </h3>
               <div className="space-y-3">
-                {result.public_updates.map((upd) => (
-                  <div
-                    key={upd.id}
-                    className="p-4 rounded-2xl bg-[#F5F7FA] border border-slate-200"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-sm font-extrabold text-[#20223E] font-tamil">
-                        {upd.update_title}
-                      </h4>
-                      <span className="text-[11px] text-slate-400">
-                        {new Date(upd.created_at).toLocaleDateString('en-IN')}
-                      </span>
+                {result.public_updates.map((upd) => {
+                  const updatePhotos = (result.public_evidence || []).filter(
+                    (att) => att.update_id === upd.id && att.signedUrl
+                  );
+                  return (
+                    <div
+                      key={upd.id}
+                      className="p-4 rounded-2xl bg-[#F5F7FA] border border-slate-200"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h4 className="text-sm font-extrabold text-[#20223E] font-tamil">
+                          {upd.update_title}
+                        </h4>
+                        <span className="text-[11px] text-slate-400">
+                          {new Date(upd.created_at).toLocaleDateString('en-IN')}
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-700 mt-1 font-tamil">
+                        {upd.public_message}
+                      </p>
+                      {updatePhotos.length > 0 && (
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-3">
+                          {updatePhotos.map((photo) => (
+                            <button
+                              key={photo.id}
+                              type="button"
+                              onClick={() =>
+                                setPreviewPhoto({ url: photo.signedUrl!, name: photo.original_filename })
+                              }
+                              className="rounded-xl overflow-hidden border border-slate-200 bg-white h-28 cursor-pointer block"
+                            >
+                              <img
+                                src={photo.signedUrl!}
+                                alt={photo.original_filename}
+                                className="w-full h-full object-cover hover:scale-105 transition-transform"
+                              />
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-700 mt-1 font-tamil">
-                      {upd.public_message}
-                    </p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
+
+          {/* Published Action Evidence Photos (general / status-level) */}
+          {(() => {
+            const generalPhotos = (result.public_evidence || []).filter(
+              (att) =>
+                att.signedUrl &&
+                (!att.update_id || !result.public_updates.some((u) => u.id === att.update_id))
+            );
+            if (generalPhotos.length === 0) return null;
+            return (
+              <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200">
+                <h3 className="text-base sm:text-lg font-black text-[#20223E] mb-4 font-tamil">
+                  {isTamil
+                    ? 'செயல் நடவடிக்கை புகைப்படங்கள் (Action Evidence Photos)'
+                    : 'Action Evidence Photos'}
+                </h3>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {generalPhotos.map((photo) => (
+                    <button
+                      key={photo.id}
+                      type="button"
+                      onClick={() =>
+                        setPreviewPhoto({ url: photo.signedUrl!, name: photo.original_filename })
+                      }
+                      className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 h-32 sm:h-40 cursor-pointer block group"
+                    >
+                      <img
+                        src={photo.signedUrl!}
+                        alt={photo.original_filename}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
+        </div>
+      )}
+
+      {/* Lightbox Modal for Viewing Larger Action Evidence Photos */}
+      {previewPhoto && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+          onClick={() => setPreviewPhoto(null)}
+        >
+          <div
+            className="relative max-w-4xl max-h-[90vh] w-full flex flex-col items-center"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setPreviewPhoto(null)}
+              className="self-end mb-2 px-3 py-1 rounded-lg bg-white text-[#20223E] text-xs font-bold cursor-pointer"
+            >
+              {isTamil ? 'மூடு (Close)' : 'Close'}
+            </button>
+            <img
+              src={previewPhoto.url}
+              alt={previewPhoto.name}
+              className="max-h-[80vh] w-auto rounded-xl object-contain bg-white"
+            />
+          </div>
         </div>
       )}
     </div>
