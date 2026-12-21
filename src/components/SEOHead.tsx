@@ -12,7 +12,8 @@ export const SEOHead: React.FC<PageSeoConfig> = (props) => {
     props.ogType,
     props.noindex,
     JSON.stringify(props.keywords),
-    JSON.stringify(props.breadcrumbs)
+    JSON.stringify(props.breadcrumbs),
+    JSON.stringify(props.schemas)
   ]);
 
   return null;

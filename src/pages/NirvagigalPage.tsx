@@ -1,7 +1,49 @@
-import React, { useEffect, useState } from 'react';
-import { MapPin, Phone, MessageCircle, Leaf, Users, BookOpen } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { MapPin, Phone, MessageCircle, Leaf, Users, BookOpen, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getPublishedLeadershipProfiles, LeadershipProfile } from '../services/leadershipService';
+import { SEOHead } from '../components/SEOHead';
+import { DEFAULT_OG_IMAGE, getOrganizationSchema } from '../utils/seo';
+
+const isValidSocialUrl = (url?: string | null): url is string => {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url.trim());
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+};
+
+const FacebookIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M22 12.07C22 6.48 17.52 2 12 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.19 2.24.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.89h2.78l-.44 2.9h-2.34V22c4.78-.75 8.43-4.91 8.43-9.93z" />
+  </svg>
+);
+
+const InstagramIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm9.15 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z" />
+  </svg>
+);
+
+const XIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+  </svg>
+);
+
+const LinkedInIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+  </svg>
+);
+
+const YouTubeIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+  </svg>
+);
 
 export const NirvagigalPage: React.FC = () => {
   const { language } = useLanguage();
@@ -28,8 +70,114 @@ export const NirvagigalPage: React.FC = () => {
     setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const schemas = useMemo(() => {
+    const pageUrl = 'https://www.wetheleaderskkd.in/nirvagigal';
+    const orgSchema = getOrganizationSchema();
+    const webPageSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'நிர்வாகிகள் | WE THE LEADERS – கிணத்துக்கடவு',
+      description:
+        'வீ த லீடர்ஸ் கிணத்துக்கடவு அமைப்பின் நிர்வாகிகள், பொறுப்பாளர்கள் மற்றும் சமூகப் பணியில் ஈடுபடும் தலைவர்களின் விவரங்களை அறிந்துகொள்ளுங்கள்.',
+      inLanguage: ['ta', 'en'],
+      isPartOf: { '@id': 'https://wetheleaderskkd.in/#website' },
+    };
+
+    const personSchemas = profiles.map((p) => {
+      const sameAs = [
+        p.facebook_url,
+        p.instagram_url,
+        p.x_url,
+        p.linkedin_url,
+        p.youtube_url,
+      ].filter(isValidSocialUrl);
+
+      const isLoganathan =
+        /loganathan/i.test(p.full_name_en || '') ||
+        /லோகநாதன்/.test(p.full_name_ta || '');
+
+      if (isLoganathan) {
+        return {
+          '@context': 'https://schema.org',
+          '@type': 'Person',
+          '@id': `${pageUrl}#kkr-loganathan`,
+          name: 'K.K.R. Loganathan',
+          alternateName: Array.from(
+            new Set([
+              'KKR Loganathan',
+              'K. K. R. Loganathan',
+              'கி.கே.ஆர். லோகநாதன்',
+              p.full_name_ta,
+            ].filter(Boolean))
+          ),
+          jobTitle: p.designation_en || p.designation_ta,
+          worksFor: {
+            '@type': 'Organization',
+            '@id': 'https://wetheleaderskkd.in/#organization',
+            name: 'WE THE LEADERS – Kinathukadavu',
+            url: 'https://www.wetheleaderskkd.in',
+          },
+          url: pageUrl,
+          ...(p.photo_url && isValidSocialUrl(p.photo_url) ? { image: p.photo_url } : {}),
+          ...(sameAs.length > 0 ? { sameAs } : {}),
+        };
+      }
+
+      return {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: p.full_name_en || p.full_name_ta,
+        alternateName: p.full_name_ta,
+        jobTitle: p.designation_en || p.designation_ta,
+        worksFor: {
+          '@type': 'Organization',
+          '@id': 'https://wetheleaderskkd.in/#organization',
+          name: 'WE THE LEADERS – Kinathukadavu',
+        },
+        ...(p.photo_url && isValidSocialUrl(p.photo_url) ? { image: p.photo_url } : {}),
+        ...(sameAs.length > 0 ? { sameAs } : {}),
+      };
+    });
+
+    return [orgSchema, webPageSchema, ...personSchemas];
+  }, [profiles]);
+
   return (
     <div className="min-h-screen bg-[#F5F7FA] flex flex-col">
+      <SEOHead
+        title="நிர்வாகிகள் | WE THE LEADERS – கிணத்துக்கடவு"
+        description="வீ த லீடர்ஸ் கிணத்துக்கடவு அமைப்பின் நிர்வாகிகள், பொறுப்பாளர்கள் மற்றும் சமூகப் பணியில் ஈடுபடும் தலைவர்களின் விவரங்களை அறிந்துகொள்ளுங்கள்."
+        keywords={[
+          'WE THE LEADERS',
+          'We The Leaders Kinathukadavu',
+          'We The Leaders KKD',
+          'வீ த லீடர்ஸ்',
+          'கிணத்துக்கடவு நிர்வாகிகள்',
+          'கிணத்துக்கடவு சமூக அமைப்பு',
+          'Kinathukadavu community',
+          'Kinathukadavu leaders',
+          'K.K.R. Loganathan',
+          'KKR Loganathan',
+          'K. K. R. Loganathan',
+          'Loganathan Kinathukadavu',
+          'K.K.R. Loganathan WE THE LEADERS',
+          'KKR Loganathan Kinathukadavu',
+          'Loganathan Community Leader',
+          'கி.கே.ஆர். லோகநாதன்',
+          'லோகநாதன் கிணத்துக்கடவு',
+          'வீ த லீடர்ஸ் லோகநாதன்',
+        ]}
+        canonicalUrl="https://www.wetheleaderskkd.in/nirvagigal"
+        ogImage={DEFAULT_OG_IMAGE}
+        ogType="website"
+        breadcrumbs={[
+          { name: 'Home', url: 'https://www.wetheleaderskkd.in/' },
+          { name: 'நிர்வாகிகள்', url: 'https://www.wetheleaderskkd.in/nirvagigal' },
+        ]}
+        schemas={schemas}
+      />
       {/* 1. TOP HERO BANNER */}
       <section className="relative bg-[#20223E] text-white overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9 relative z-10 text-center space-y-2">
@@ -49,8 +197,25 @@ export const NirvagigalPage: React.FC = () => {
         <div className="h-2 w-full bg-gradient-to-r from-[#E98A32] via-[#91BD32] to-[#E98A32]" />
       </section>
 
+      {/* Breadcrumb Navigation */}
+      <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-5">
+        <ol className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
+          <li>
+            <a href="/" className="hover:text-[#20223E] transition-colors">
+              {isTa ? 'முகப்பு' : 'Home'}
+            </a>
+          </li>
+          <li aria-hidden="true">
+            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+          </li>
+          <li className="text-[#20223E] font-bold font-tamil" aria-current="page">
+            {isTa ? 'நிர்வாகிகள்' : 'Leadership Team'}
+          </li>
+        </ol>
+      </nav>
+
       {/* 2. LEADERSHIP PROFILE CARDS GRID */}
-      <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3].map((n) => (
@@ -82,9 +247,18 @@ export const NirvagigalPage: React.FC = () => {
               const cleanPhone = (p.phone || '').replace(/[^0-9+]/g, '');
               const cleanWa = (p.whatsapp || '').replace(/[^0-9]/g, '');
 
+              const isLoganathan =
+                /loganathan/i.test(p.full_name_en || '') ||
+                /லோகநாதன்/.test(p.full_name_ta || '');
+              const photoAlt = isLoganathan
+                ? `K.K.R. Loganathan – ${designation}, WE THE LEADERS, Kinathukadavu`
+                : `${name} – ${designation}`;
+
               return (
                 <article
                   key={p.id}
+                  itemScope
+                  itemType="https://schema.org/Person"
                   className="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow p-5 sm:p-6 flex flex-col justify-between"
                 >
                   <div className="space-y-4">
@@ -94,7 +268,11 @@ export const NirvagigalPage: React.FC = () => {
                         {p.photo_url && !p.photo_url.startsWith('r2:') ? (
                           <img
                             src={p.photo_url}
-                            alt={name}
+                            alt={photoAlt}
+                            itemProp="image"
+                            width={120}
+                            height={120}
+                            loading="lazy"
                             className="w-full h-full object-cover"
                           />
                         ) : (
@@ -104,10 +282,11 @@ export const NirvagigalPage: React.FC = () => {
                         )}
                       </div>
                       <div className="min-w-0 flex-1 space-y-1.5">
-                        <h2 className="text-base sm:text-lg font-black text-[#20223E] leading-snug font-tamil break-words">
+                        <h2 itemProp="name" className="text-base sm:text-lg font-black text-[#20223E] leading-snug font-tamil break-words">
                           {name}
                         </h2>
                         <span
+                          itemProp="jobTitle"
                           className="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold text-white"
                           style={{ backgroundColor: p.designation_color || '#2878B9' }}
                         >
@@ -152,7 +331,13 @@ export const NirvagigalPage: React.FC = () => {
                   </div>
 
                   {/* C. Contact & Social Media */}
-                  {(cleanPhone || cleanWa || p.facebook_url || p.instagram_url || p.x_url || p.linkedin_url) && (
+                  {(cleanPhone ||
+                    cleanWa ||
+                    isValidSocialUrl(p.facebook_url) ||
+                    isValidSocialUrl(p.instagram_url) ||
+                    isValidSocialUrl(p.x_url) ||
+                    isValidSocialUrl(p.linkedin_url) ||
+                    isValidSocialUrl(p.youtube_url)) && (
                     <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                       {cleanPhone && (
                         <a
@@ -169,60 +354,71 @@ export const NirvagigalPage: React.FC = () => {
                             href={`https://wa.me/${cleanWa}`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            aria-label="WhatsApp"
-                            className="p-1.5 rounded-lg bg-green-50 text-green-600 hover:bg-green-100"
+                            aria-label={`${name} WhatsApp`}
+                            title="WhatsApp"
+                            className="p-1.5 rounded-lg bg-green-50 text-green-600 hover:bg-green-100 transition-colors"
                           >
                             <MessageCircle className="w-4 h-4" />
                           </a>
                         )}
-                        {p.facebook_url && (
+                        {isValidSocialUrl(p.facebook_url) && (
                           <a
                             href={p.facebook_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 text-[11px] font-bold hover:bg-blue-100"
+                            aria-label={`${name} on Facebook`}
+                            title="Facebook"
+                            className="p-1.5 rounded-lg bg-[#1877F2]/10 text-[#1877F2] hover:bg-[#1877F2]/20 transition-colors"
                           >
-                            FB
+                            <FacebookIcon className="w-4 h-4" />
                           </a>
                         )}
-                        {p.instagram_url && (
+                        {isValidSocialUrl(p.instagram_url) && (
                           <a
                             href={p.instagram_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-2 py-1 rounded-lg bg-pink-50 text-pink-600 text-[11px] font-bold hover:bg-pink-100"
+                            aria-label={`${name} on Instagram`}
+                            title="Instagram"
+                            className="p-1.5 rounded-lg bg-[#E4405F]/10 text-[#E4405F] hover:bg-[#E4405F]/20 transition-colors"
                           >
-                            IG
+                            <InstagramIcon className="w-4 h-4" />
                           </a>
                         )}
-                        {p.x_url && (
+                        {isValidSocialUrl(p.x_url) && (
                           <a
                             href={p.x_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-2 py-1 rounded-lg bg-slate-100 text-slate-800 text-[11px] font-bold hover:bg-slate-200"
+                            aria-label={`${name} on X`}
+                            title="X (Twitter)"
+                            className="p-1.5 rounded-lg bg-slate-100 text-[#0F1419] hover:bg-slate-200 transition-colors"
                           >
-                            X
+                            <XIcon className="w-4 h-4" />
                           </a>
                         )}
-                        {p.linkedin_url && (
+                        {isValidSocialUrl(p.linkedin_url) && (
                           <a
                             href={p.linkedin_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-2 py-1 rounded-lg bg-sky-50 text-sky-700 text-[11px] font-bold hover:bg-sky-100"
+                            aria-label={`${name} on LinkedIn`}
+                            title="LinkedIn"
+                            className="p-1.5 rounded-lg bg-[#0A66C2]/10 text-[#0A66C2] hover:bg-[#0A66C2]/20 transition-colors"
                           >
-                            IN
+                            <LinkedInIcon className="w-4 h-4" />
                           </a>
                         )}
-                        {p.youtube_url && (
+                        {isValidSocialUrl(p.youtube_url) && (
                           <a
                             href={p.youtube_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-2 py-1 rounded-lg bg-red-50 text-red-600 text-[11px] font-bold hover:bg-red-100"
+                            aria-label={`${name} on YouTube`}
+                            title="YouTube"
+                            className="p-1.5 rounded-lg bg-[#FF0000]/10 text-[#FF0000] hover:bg-[#FF0000]/20 transition-colors"
                           >
-                            YT
+                            <YouTubeIcon className="w-4 h-4" />
                           </a>
                         )}
                       </div>
@@ -245,6 +441,19 @@ export const NirvagigalPage: React.FC = () => {
           <p className="text-xs sm:text-sm font-bold text-slate-300 font-tamil">
             {isTa ? 'நம் மண், நம் மக்கள், நம் பொறுப்பு!' : 'Our Land, Our People, Our Responsibility!'}
           </p>
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-slate-300">
+            <a href="/" className="hover:text-[#91BD32] transition-colors">
+              {isTa ? 'முகப்பு' : 'Home'}
+            </a>
+            <span aria-hidden="true">&bull;</span>
+            <a href="/about" className="hover:text-[#91BD32] transition-colors">
+              {isTa ? 'எங்களைப் பற்றி' : 'About Us'}
+            </a>
+            <span aria-hidden="true">&bull;</span>
+            <a href="/about-kinathukadavu" className="hover:text-[#91BD32] transition-colors">
+              {isTa ? 'நமது கிணத்துக்கடவு' : 'About Kinathukadavu'}
+            </a>
+          </div>
         </div>
       </section>
     </div>
