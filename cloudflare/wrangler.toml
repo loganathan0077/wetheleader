@@ -1,0 +1,11 @@
+name = "wetheleader-leadership-media"
+main = "leadership-media-worker.js"
+compatibility_date = "2026-01-01"
+
+[[r2_buckets]]
+binding = "WTL_UPLOADS"
+bucket_name = "wetheleader-uploads"
+
+[routes]
+pattern = "media.wetheleaderskkd.in/*"
+zone_name = "wetheleaderskkd.in"

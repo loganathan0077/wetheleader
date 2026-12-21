@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import {
-  COMPLAINT_STATUSES,
   ComplaintTrackingResult,
   getComplaintStatusMeta,
 } from '../types/complaint';
@@ -315,51 +314,6 @@ export const ComplaintTrackPage: React.FC<ComplaintTrackPageProps> = ({
             )}
           </div>
 
-          {/* Visual 8-Stage Status Progress Overview */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200">
-            <h3 className="text-base sm:text-lg font-black text-[#20223E] mb-5 font-tamil">
-              {isTamil ? 'புகார் நிலைப் படிநிலைகள்' : 'Complaint Status Flow'}
-            </h3>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {COMPLAINT_STATUSES.map((st) => {
-                const isCurrent = st.value === result.complaint?.status;
-                const isVisited = result.status_history.some(
-                  (h) => h.new_status === st.value
-                );
-                return (
-                  <div
-                    key={st.value}
-                    className={`p-3 rounded-xl border text-xs transition-all ${
-                      isCurrent
-                        ? 'bg-[#20223E] text-white border-[#91BD32] ring-2 ring-[#91BD32]/40'
-                        : isVisited
-                        ? 'bg-emerald-50/60 border-emerald-200 text-[#20223E]'
-                        : 'bg-slate-50 border-slate-200 text-slate-400'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="font-mono text-[10px] font-bold">0{st.stepOrder}</span>
-                      {isCurrent || isVisited ? (
-                        <CheckCircle2
-                          className={`w-4 h-4 ${
-                            isCurrent ? 'text-[#91BD32]' : 'text-emerald-600'
-                          }`}
-                        />
-                      ) : (
-                        <Clock className="w-3.5 h-3.5 opacity-50" />
-                      )}
-                    </div>
-                    <p className="font-bold font-tamil leading-snug">{st.labelTa}</p>
-                    <p className={`text-[10px] mt-0.5 ${isCurrent ? 'text-slate-300' : 'opacity-75'}`}>
-                      {st.labelEn}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
           {/* Chronological Status History Timeline */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200">
             <h3 className="text-base sm:text-lg font-black text-[#20223E] mb-5 font-tamil">
@@ -470,10 +424,10 @@ export const ComplaintTrackPage: React.FC<ComplaintTrackPageProps> = ({
               <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200">
                 <h3 className="text-base sm:text-lg font-black text-[#20223E] mb-4 font-tamil">
                   {isTamil
-                    ? 'செயல் நடவடிக்கை புகைப்படங்கள் (Action Evidence Photos)'
+                    ? 'நடவடிக்கை புகைப்படங்கள் (Action Evidence Photos)'
                     : 'Action Evidence Photos'}
                 </h3>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {generalPhotos.map((photo) => (
                     <button
                       key={photo.id}
@@ -481,12 +435,15 @@ export const ComplaintTrackPage: React.FC<ComplaintTrackPageProps> = ({
                       onClick={() =>
                         setPreviewPhoto({ url: photo.signedUrl!, name: photo.original_filename })
                       }
-                      className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 h-32 sm:h-40 cursor-pointer block group"
+                      className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 h-40 sm:h-48 cursor-pointer block group"
                     >
                       <img
                         src={photo.signedUrl!}
                         alt={photo.original_filename}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
                       />
                     </button>
                   ))}
