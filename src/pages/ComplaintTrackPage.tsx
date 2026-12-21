@@ -429,23 +429,41 @@ export const ComplaintTrackPage: React.FC<ComplaintTrackPageProps> = ({
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {generalPhotos.map((photo) => (
-                    <button
+                    <div
                       key={photo.id}
-                      type="button"
-                      onClick={() =>
-                        setPreviewPhoto({ url: photo.signedUrl!, name: photo.original_filename })
-                      }
-                      className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 h-40 sm:h-48 cursor-pointer block group"
+                      className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 flex flex-col"
                     >
-                      <img
-                        src={photo.signedUrl!}
-                        alt={photo.original_filename}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                        onError={(e) => {
-                          e.currentTarget.style.display = 'none';
-                        }}
-                      />
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPreviewPhoto({ url: photo.signedUrl!, name: photo.original_filename })
+                        }
+                        className="h-40 sm:h-48 w-full cursor-pointer block group overflow-hidden"
+                      >
+                        <img
+                          src={photo.signedUrl!}
+                          alt={photo.original_filename}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                          }}
+                        />
+                      </button>
+                      <div className="p-2.5 bg-white border-t border-slate-100 flex items-center justify-between gap-2">
+                        <span className="text-xs text-slate-600 truncate">
+                          {photo.original_filename}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPreviewPhoto({ url: photo.signedUrl!, name: photo.original_filename })
+                          }
+                          className="px-3 py-1 rounded-lg bg-[#20223E] text-white text-xs font-bold flex-shrink-0 cursor-pointer hover:bg-[#2c2f54]"
+                        >
+                          {isTamil ? 'படம் பார்க்க' : 'View Image'}
+                        </button>
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
