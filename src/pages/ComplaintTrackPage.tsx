@@ -416,10 +416,19 @@ export const ComplaintTrackPage: React.FC<ComplaintTrackPageProps> = ({
           {(() => {
             const generalPhotos = (result.public_evidence || []).filter(
               (att) =>
-                att.signedUrl &&
-                (!att.update_id || !result.public_updates.some((u) => u.id === att.update_id))
+                !att.update_id || !result.public_updates.some((u) => u.id === att.update_id)
             );
             if (generalPhotos.length === 0) return null;
+            const handleOpenPhoto = async (photo: (typeof generalPhotos)[number]) => {
+              if (photo.signedUrl) {
+                setPreviewPhoto({ url: photo.signedUrl, name: photo.original_filename });
+                return;
+              }
+              const freshUrl = await complaintService.getPublicEvidenceSignedUrl(photo.storage_path);
+              if (freshUrl) {
+                setPreviewPhoto({ url: freshUrl, name: photo.original_filename });
+              }
+            };
             return (
               <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-slate-200">
                 <h3 className="text-base sm:text-lg font-black text-[#20223E] mb-4 font-tamil">
@@ -433,31 +442,29 @@ export const ComplaintTrackPage: React.FC<ComplaintTrackPageProps> = ({
                       key={photo.id}
                       className="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 flex flex-col"
                     >
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setPreviewPhoto({ url: photo.signedUrl!, name: photo.original_filename })
-                        }
-                        className="h-40 sm:h-48 w-full cursor-pointer block group overflow-hidden"
-                      >
-                        <img
-                          src={photo.signedUrl!}
-                          alt={photo.original_filename}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-                          onError={(e) => {
-                            e.currentTarget.style.display = 'none';
-                          }}
-                        />
-                      </button>
+                      {photo.signedUrl && (
+                        <button
+                          type="button"
+                          onClick={() => handleOpenPhoto(photo)}
+                          className="h-40 sm:h-48 w-full cursor-pointer block group overflow-hidden"
+                        >
+                          <img
+                            src={photo.signedUrl}
+                            alt={photo.original_filename}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                            onError={(e) => {
+                              e.currentTarget.style.display = 'none';
+                            }}
+                          />
+                        </button>
+                      )}
                       <div className="p-2.5 bg-white border-t border-slate-100 flex items-center justify-between gap-2">
                         <span className="text-xs text-slate-600 truncate">
                           {photo.original_filename}
                         </span>
                         <button
                           type="button"
-                          onClick={() =>
-                            setPreviewPhoto({ url: photo.signedUrl!, name: photo.original_filename })
-                          }
+                          onClick={() => handleOpenPhoto(photo)}
                           className="px-3 py-1 rounded-lg bg-[#20223E] text-white text-xs font-bold flex-shrink-0 cursor-pointer hover:bg-[#2c2f54]"
                         >
                           {isTamil ? 'படம் பார்க்க' : 'View Image'}
