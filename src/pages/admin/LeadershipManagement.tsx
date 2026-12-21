@@ -8,6 +8,7 @@ import {
   updateLeadershipProfile,
   deleteLeadershipProfile,
   uploadLeadershipPhoto,
+  resolveLeadershipPhotoUrl,
 } from '../../services/leadershipService';
 
 const EMPTY_FORM: Omit<LeadershipProfile, 'id'> = {
@@ -120,7 +121,7 @@ export const LeadershipManagement: React.FC = () => {
       youtube_url: Boolean(p.youtube_url),
     });
     setPhotoFile(null);
-    setPhotoPreview(p.photo_url || '');
+    setPhotoPreview(p.resolved_photo_url || (p.photo_url && !p.photo_url.startsWith('r2:') ? p.photo_url : ''));
     setError(null);
     setShowModal(true);
   };
@@ -227,13 +228,28 @@ export const LeadershipManagement: React.FC = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {profiles.map((p) => (
+          {profiles.map((p) => {
+            const displayUrl = p.resolved_photo_url || (p.photo_url && !p.photo_url.startsWith('r2:') ? p.photo_url : null);
+            return (
             <div key={p.id} className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-14 h-14 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 flex-shrink-0">
-                    {p.photo_url && !p.photo_url.startsWith('r2:') ? (
-                      <img src={p.photo_url} alt={p.full_name_en} className="w-full h-full object-cover" />
+                    {displayUrl ? (
+                      <img
+                        src={displayUrl}
+                        alt={p.full_name_en}
+                        className="w-full h-full object-cover"
+                        onError={async (e) => {
+                          const img = e.currentTarget;
+                          if (img.dataset.retried || !p.photo_url?.startsWith('r2:')) return;
+                          img.dataset.retried = '1';
+                          const fresh = await resolveLeadershipPhotoUrl(p.photo_url);
+                          if (fresh) {
+                            img.src = fresh;
+                          }
+                        }}
+                      />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center text-slate-400">
                         <Users className="w-6 h-6" />
@@ -286,7 +302,8 @@ export const LeadershipManagement: React.FC = () => {
                 </button>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
 

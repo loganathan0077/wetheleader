@@ -1,7 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { MapPin, Phone, MessageCircle, Leaf, Users, BookOpen, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { getPublishedLeadershipProfiles, LeadershipProfile } from '../services/leadershipService';
+import {
+  getPublishedLeadershipProfiles,
+  LeadershipProfile,
+  resolveLeadershipPhotoUrl,
+} from '../services/leadershipService';
 import { SEOHead } from '../components/SEOHead';
 import { DEFAULT_OG_IMAGE, getOrganizationSchema } from '../utils/seo';
 
@@ -120,7 +124,11 @@ export const NirvagigalPage: React.FC = () => {
             url: 'https://www.wetheleaderskkd.in',
           },
           url: pageUrl,
-          ...(p.photo_url && isValidSocialUrl(p.photo_url) ? { image: p.photo_url } : {}),
+          ...(p.resolved_photo_url && isValidSocialUrl(p.resolved_photo_url)
+            ? { image: p.resolved_photo_url }
+            : p.photo_url && !p.photo_url.startsWith('r2:') && isValidSocialUrl(p.photo_url)
+            ? { image: p.photo_url }
+            : {}),
           ...(sameAs.length > 0 ? { sameAs } : {}),
         };
       }
@@ -136,7 +144,11 @@ export const NirvagigalPage: React.FC = () => {
           '@id': 'https://wetheleaderskkd.in/#organization',
           name: 'WE THE LEADERS – Kinathukadavu',
         },
-        ...(p.photo_url && isValidSocialUrl(p.photo_url) ? { image: p.photo_url } : {}),
+        ...(p.resolved_photo_url && isValidSocialUrl(p.resolved_photo_url)
+          ? { image: p.resolved_photo_url }
+          : p.photo_url && !p.photo_url.startsWith('r2:') && isValidSocialUrl(p.photo_url)
+          ? { image: p.photo_url }
+          : {}),
         ...(sameAs.length > 0 ? { sameAs } : {}),
       };
     });
@@ -265,15 +277,34 @@ export const NirvagigalPage: React.FC = () => {
                     {/* A. Profile Header */}
                     <div className="flex items-start gap-4">
                       <div className="w-[100px] h-[100px] md:w-[110px] md:h-[110px] lg:w-[120px] lg:h-[120px] rounded-[12px] overflow-hidden border border-slate-200 bg-slate-100 flex-shrink-0">
-                        {p.photo_url && !p.photo_url.startsWith('r2:') ? (
+                        {(p.resolved_photo_url || (p.photo_url && !p.photo_url.startsWith('r2:'))) ? (
                           <img
-                            src={p.photo_url}
+                            src={p.resolved_photo_url || p.photo_url || ''}
                             alt={photoAlt}
                             itemProp="image"
                             width={120}
                             height={120}
                             loading="lazy"
                             className="w-full h-full object-cover"
+                            onError={async (e) => {
+                              const img = e.currentTarget;
+                              if (img.dataset.retried || !p.photo_url?.startsWith('r2:')) return;
+                              img.dataset.retried = '1';
+                              const fresh = await resolveLeadershipPhotoUrl(p.photo_url);
+                              if (fresh) {
+                                setProfiles((prev) =>
+                                  prev.map((item) =>
+                                    item.id === p.id ? { ...item, resolved_photo_url: fresh } : item
+                                  )
+                                );
+                              } else {
+                                setProfiles((prev) =>
+                                  prev.map((item) =>
+                                    item.id === p.id ? { ...item, resolved_photo_url: null } : item
+                                  )
+                                );
+                              }
+                            }}
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-slate-400">

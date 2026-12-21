@@ -313,12 +313,22 @@ serve(async (req) => {
         return jsonResponse({ error: 'Invalid leadership storage_path' }, 400);
       }
 
+      const publicBase = (
+        Deno.env.get('R2_PUBLIC_URL') ||
+        Deno.env.get('R2_PUBLIC_DOMAIN') ||
+        ''
+      ).trim().replace(/\/+$/, '');
+
+      if (publicBase) {
+        return jsonResponse({ signedUrl: `${publicBase}/${objectKey}`, isPublic: true }, 200);
+      }
+
       const command = new GetObjectCommand({
         Bucket: bucket,
         Key: objectKey,
       });
       const signedUrl = await getSignedUrl(r2, command, { expiresIn: 3600 });
-      return jsonResponse({ signedUrl }, 200);
+      return jsonResponse({ signedUrl, isPublic: false }, 200);
     }
 
     if (action === 'public_evidence_download') {
