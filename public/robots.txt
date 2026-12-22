@@ -1,5 +1,5 @@
-# WE THE LEADERS – Kinathukadavu Official robots.txt
-# https://wetheleaderskkd.in
+﻿# WE THE LEADERS â€“ Kinathukadavu Official robots.txt
+# https://www.wetheleaderskkd.in
 
 User-agent: *
 Allow: /
@@ -22,5 +22,5 @@ Disallow: /*?verify=*
 Disallow: /*?action=download-id*
 
 # Host specification & XML Sitemap
-Host: https://wetheleaderskkd.in
-Sitemap: https://wetheleaderskkd.in/sitemap.xml
+Host: https://www.wetheleaderskkd.in
+Sitemap: https://www.wetheleaderskkd.in/sitemap.xml

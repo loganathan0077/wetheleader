@@ -77,6 +77,7 @@ export const ComplaintManagement: React.FC = () => {
   const [evidenceFiles, setEvidenceFiles] = useState<{ file: File; previewUrl: string }[]>([]);
   const [evidenceError, setEvidenceError] = useState<string | null>(null);
   const [evidenceUploadProgress, setEvidenceUploadProgress] = useState<string | null>(null);
+  const [togglingEvidenceId, setTogglingEvidenceId] = useState<string | null>(null);
   const [previewImageUrl, setPreviewImageUrl] = useState<string | null>(null);
   const [assignTeamId, setAssignTeamId] = useState('');
   const [assignUserId, setAssignUserId] = useState('');
@@ -867,24 +868,35 @@ export const ComplaintManagement: React.FC = () => {
                               {att.is_action_evidence && (
                                 <button
                                   type="button"
+                                  disabled={togglingEvidenceId === att.id}
                                   onClick={async () => {
+                                    if (!selectedComplaint) return;
                                     const nextPub = !att.is_published;
-                                    const res = await complaintService.toggleEvidencePublished(att.id, nextPub);
-                                    if (res.success && selectedComplaint) {
-                                      showToast('ok', nextPub ? 'Evidence published to tracking page.' : 'Evidence set to private.');
-                                      const details = await complaintService.getComplaintDetailsAdmin(selectedComplaint.id);
-                                      setAttachments(details.attachments);
-                                    } else {
-                                      showToast('err', res.error || 'Failed to update visibility.');
+                                    setTogglingEvidenceId(att.id);
+                                    try {
+                                      const res = await complaintService.toggleEvidencePublished(att.id, nextPub);
+                                      if (res.success) {
+                                        showToast('ok', nextPub ? 'Evidence published to tracking page.' : 'Evidence set to private.');
+                                        const details = await complaintService.getComplaintDetailsAdmin(selectedComplaint.id);
+                                        setAttachments(details.attachments);
+                                      } else {
+                                        showToast('err', res.error || 'Failed to update visibility.');
+                                      }
+                                    } finally {
+                                      setTogglingEvidenceId(null);
                                     }
                                   }}
-                                  className={`px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer ${
+                                  className={`px-2 py-1 rounded-lg text-[10px] font-bold cursor-pointer disabled:opacity-50 ${
                                     att.is_published
                                       ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                                       : 'bg-slate-100 text-slate-600 border border-slate-200'
                                   }`}
                                 >
-                                  {att.is_published ? 'Published' : 'Private'}
+                                  {togglingEvidenceId === att.id
+                                    ? 'Updating...'
+                                    : att.is_published
+                                      ? 'Published'
+                                      : 'Private'}
                                 </button>
                               )}
                               {att.signedUrl && (

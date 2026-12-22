@@ -782,18 +782,23 @@ export const complaintService = {
   async toggleEvidencePublished(
     attachmentId: string,
     isPublished: boolean
-  ): Promise<{ success: boolean; error?: string }> {
+  ): Promise<{ success: boolean; is_published?: boolean; error?: string }> {
     if (!isSupabaseConfigured || !supabase) {
       return { success: false, error: 'Database not configured.' };
     }
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from('wtl_complaint_attachments')
       .update({ is_published: isPublished })
       .eq('id', attachmentId)
-      .eq('is_action_evidence', true);
+      .eq('is_action_evidence', true)
+      .select('id, is_published')
+      .maybeSingle();
 
     if (error) return { success: false, error: error.message };
-    return { success: true };
+    if (!data) {
+      return { success: false, error: 'Permission denied or action evidence record not found.' };
+    }
+    return { success: true, is_published: data.is_published };
   },
 
   async uploadActionEvidencePhoto(
