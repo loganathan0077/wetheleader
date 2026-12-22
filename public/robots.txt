@@ -1,26 +1,30 @@
-﻿# WE THE LEADERS â€“ Kinathukadavu Official robots.txt
+# WE THE LEADERS - Kinathukadavu Official robots.txt
 # https://www.wetheleaderskkd.in
 
 User-agent: *
 Allow: /
+
+# Public pages
 Allow: /about
 Allow: /register
 Allow: /download-id
 Allow: /complaints
+Allow: /about-kinathukadavu
+Allow: /nirvagigal
 Allow: /privacy
+
+# Public images and assets
 Allow: /logo.svg
 Allow: /we-the-leader-logo.jpg
 Allow: /apa-manikandakumar.jpg
 Allow: /community-group.jpg
 Allow: /community-activities.jpg
 
-# Protect administrative portal and private verification/tracking queries
+# Protect administrative and private routes
 Disallow: /admin
-Disallow: /admin/
 Disallow: /complaints/track
 Disallow: /*?verify=*
 Disallow: /*?action=download-id*
 
-# Host specification & XML Sitemap
-Host: https://www.wetheleaderskkd.in
+# XML Sitemap
 Sitemap: https://www.wetheleaderskkd.in/sitemap.xml
