@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { settingsService, WebsiteSettings, buildWhatsAppUrl, SETTINGS_UPDATED_EVENT } from '../services/settingsService';
 import { SocialIcons } from '../components/SocialIcons';
+import { HeroCarousel } from '../components/HeroCarousel';
 import { 
   ArrowRight, 
   CheckCircle2, 
@@ -85,132 +86,15 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
   return (
     <div className="flex flex-col min-h-[calc(100vh-140px)] overflow-x-hidden">
       
-      {/* =========================================================================
-          1. HERO SECTION: TWO-COLUMN ON DESKTOP, STACKED ON MOBILE
-          - Left: Logo, Headlines, Supporting line, Location, Description, CTA
-          - Right: Authentic Village Community Group Photograph (Crisp & Natural)
-         ========================================================================= */}
-      <section id="about" className="relative bg-white border-b border-slate-200 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
-            {/* LEFT COLUMN: Clean & Bright Text Area (7 Cols) */}
-            <div className="lg:col-span-7 flex flex-col justify-center space-y-4 sm:space-y-5 text-left order-1">
-              
-              {/* Logo & Location Badges */}
-              <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                <div className="bg-white p-1.5 sm:p-2 rounded-xl border border-slate-200 shadow-xs inline-block">
-                  <img 
-                    src="/logo.svg" 
-                    alt="WE THE LEADERS" 
-                    className="h-8 sm:h-11 w-auto object-contain max-w-[120px] sm:max-w-[160px]"
-                    onError={(e) => {
-                      const target = e.currentTarget;
-                      if (!target.src.includes('we-the-leader-logo.jpg')) {
-                        target.src = '/we-the-leader-logo.jpg';
-                      }
-                    }}
-                  />
-                </div>
-
-                <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                  <span className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full bg-[#91BD32] text-[#20223E] text-[11px] sm:text-xs font-black tracking-wider uppercase shadow-xs">
-                    <Sparkles className="w-3 h-3 flex-shrink-0" />
-                    <span>{t('tagline')}</span>
-                  </span>
-
-                  <span className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full bg-[#20223E] text-white text-[11px] sm:text-xs font-extrabold tracking-wider uppercase shadow-xs">
-                    <MapPin className="w-3 h-3 text-[#E98A32] flex-shrink-0" />
-                    <span>KINATHUKADAVU | COIMBATORE</span>
-                  </span>
-                </div>
-              </div>
-
-              {/* Main Headline with Primary SEO Keyword (Single H1 per page) */}
-              <div>
-                <span className="text-xs sm:text-sm font-black text-[#91BD32] tracking-wider uppercase block mb-1">
-                  {isTamil ? 'வீ த லீடர்ஸ் - கிணத்துக்கடவு' : 'WE THE LEADERS - Kinathukadavu'}
-                </span>
-                <h1 className="hero-title font-black text-[#20223E] font-tamil tracking-tight text-left">
-                  {isTamil ? 'நம் மண், நம் மக்கள், நம் பொறுப்பு!' : 'Our Land, Our People, Our Responsibility!'}
-                </h1>
-                
-                {/* Supporting Line */}
-                <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-orange-50 border border-[#E98A32]/40 text-[#E98A32] font-black text-xs sm:text-sm md:text-base font-sans">
-                  <span className="w-2 h-2 rounded-full bg-[#E98A32]" />
-                  <span>"Be the Beginning of Change" &bull; Kinathukadavu, Coimbatore</span>
-                </div>
-              </div>
-
-              {/* Welcome Description (Responsive clamp typography with natural local keywords) */}
-              <p className="hero-description text-slate-600 font-medium">
-                {isTamil
-                  ? 'WE THE LEADERS (வீ த லீடர்ஸ்) அமைப்பிற்கு உங்களை அன்புடன் வரவேற்கிறோம். கிணத்துக்கடவு, பொள்ளாச்சி மற்றும் கோயம்புத்தூர் சுற்றுவட்டாரப் பகுதிகளில் உள்ள கிராமங்கள் மற்றும் வார்டுகளை இணைக்கும் ஒரு வலிமையான, இளைஞர் தலைமைத்துவ மற்றும் சமூக சேவை மக்கள் இயக்கம்.'
-                  : 'We warmly welcome you to WE THE LEADERS. We are a people-driven movement focused on youth leadership and community service, connecting villages and wards across Kinathukadavu, Pollachi and the Coimbatore region.'}
-              </p>
-
-              {/* Primary Call to Action Button (Prominent hero CTA) */}
-              <div className="pt-1">
-                <button
-                  onClick={onRegisterClick}
-                  className="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-4.5 rounded-xl bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] font-black text-base sm:text-lg tracking-wide shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5 group cursor-pointer"
-                >
-                  <span>{isTamil ? 'இன்றே இணைந்திடுங்கள்!' : 'REGISTER NOW / இன்றே இணைந்திடுங்கள்!'}</span>
-                  <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1 flex-shrink-0" />
-                </button>
-              </div>
-
-              {/* Quick Trust Badges */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-slate-100 max-w-xl">
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                  <Clock className="w-4 h-4 text-[#91BD32] flex-shrink-0" />
-                  <span>{t('fastRegistration')}</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                  <CheckCircle2 className="w-4 h-4 text-[#2878B9] flex-shrink-0" />
-                  <span>{t('instantId')}</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
-                  <Shield className="w-4 h-4 text-[#E98A32] flex-shrink-0" />
-                  <span>{t('noPaperwork')}</span>
-                </div>
-              </div>
-
-            </div>
-
-            {/* RIGHT COLUMN: Community Photograph (Crisp, Natural & Full Color - 5 Cols) */}
-            <div className="lg:col-span-5 relative mt-4 lg:mt-0 order-2">
-              <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border-2 sm:border-4 border-white bg-slate-100">
-                <img 
-                  src="/community-group.jpg" 
-                  alt="WE THE LEADERS Community Members - Kinathukadavu"
-                  className="w-full h-auto object-cover max-h-[360px] sm:max-h-[460px]"
-                  loading="eager"
-                />
-
-                {/* Bottom Overlay Label */}
-                <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#20223E]/95 via-[#20223E]/75 to-transparent p-3 sm:p-4 text-white">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-[10px] sm:text-xs font-black tracking-wider text-[#91BD32] uppercase">
-                        KINATHUKADAVU COMMUNITY
-                      </p>
-                      <p className="text-xs sm:text-sm font-bold text-white font-tamil">
-                        கிராம மக்கள் ஒற்றுமையே நமது வலிமை
-                      </p>
-                    </div>
-                    <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-slate-200 bg-white/20 px-2 py-0.5 rounded-full">
-                      <Users className="w-3 h-3 text-[#91BD32]" />
-                      <span>Solidarity</span>
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
+      <HeroCarousel
+        onRegisterClick={onRegisterClick}
+        onComplaintsClick={onComplaintsClick}
+        slideImages={[
+          settings.hero_slide_1_image,
+          settings.hero_slide_2_image,
+          settings.hero_slide_3_image,
+        ]}
+      />
 
       {/* =========================================================================
           2. OUR FOCUS AREAS / CORE MISSION (Replaces duplicate poster display)
