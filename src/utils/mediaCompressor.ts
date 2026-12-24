@@ -293,11 +293,13 @@ async function transcodeWithFFmpeg(
   durationSec: number,
   onProgress?: (pct: number) => void
 ): Promise<File> {
+  // @ts-ignore - optional runtime dependency
   const { FFmpeg } = await import('@ffmpeg/ffmpeg');
+  // @ts-ignore - optional runtime dependency
   const { fetchFile, toBlobURL } = await import('@ffmpeg/util');
 
   const ffmpeg = new FFmpeg();
-  ffmpeg.on('progress', ({ progress }) => {
+  ffmpeg.on('progress', ({ progress }: { progress: number }) => {
     const pct = Math.min(95, Math.max(10, Math.round(progress * 85) + 10));
     onProgress?.(pct);
   });
