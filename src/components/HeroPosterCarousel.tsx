@@ -266,7 +266,7 @@ export const HeroPosterCarousel: React.FC<HeroPosterCarouselProps> = ({
       tagline: 'கிணத்துக்கடவின் வளர்ச்சிக்காக ஒன்றிணைவோம்!',
       description:
         'கிணத்துக்கடவு மற்றும் சுற்றுவட்டாரப் பகுதிகளின் வளர்ச்சி, அடிப்படை வசதிகள் மேம்பாடு, இளைஞர்களின் பங்கேற்பு மற்றும் மக்கள் நலனை முன்னிறுத்தி ஒன்றிணைந்து செயல்படுவோம்.',
-      ctaText: 'நம்ம ஊர் வளர்ச்சியில் நீங்களும் இணையுங்கள்!',
+      ctaText: '',
       ctaAction: 'register',
       highlights: [
         { icon: 'clock', text: '1 நிமிடத்தில் விரைவான பதிவு' },
@@ -404,21 +404,23 @@ export const HeroPosterCarousel: React.FC<HeroPosterCarouselProps> = ({
             </p>
 
             {/* Green Gradient CTA Button */}
-            <div className="pt-1">
-              <button
-                type="button"
-                onClick={handleCtaClick}
-                className="w-full sm:w-auto px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-[#91BD32] to-[#74a11b] hover:from-[#9ecf38] hover:to-[#82b321] text-[#20223E] font-black text-base sm:text-lg tracking-wide shadow-lg shadow-[#91BD32]/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5 group cursor-pointer"
-              >
-                {currentSlide.ctaAction === 'complaints' ? (
-                  <Megaphone className="w-5 h-5 flex-shrink-0" />
-                ) : (
-                  <Users className="w-5 h-5 flex-shrink-0" />
-                )}
-                <span>{currentSlide.ctaText}</span>
-                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1 flex-shrink-0" />
-              </button>
-            </div>
+            {currentSlide.ctaText && (
+              <div className="pt-1">
+                <button
+                  type="button"
+                  onClick={handleCtaClick}
+                  className="w-full sm:w-auto px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl bg-gradient-to-r from-[#91BD32] to-[#74a11b] hover:from-[#9ecf38] hover:to-[#82b321] text-[#20223E] font-black text-base sm:text-lg tracking-wide shadow-lg shadow-[#91BD32]/25 transition-all transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2.5 group cursor-pointer"
+                >
+                  {currentSlide.ctaAction === 'complaints' ? (
+                    <Megaphone className="w-5 h-5 flex-shrink-0" />
+                  ) : (
+                    <Users className="w-5 h-5 flex-shrink-0" />
+                  )}
+                  <span>{currentSlide.ctaText}</span>
+                  <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1 flex-shrink-0" />
+                </button>
+              </div>
+            )}
 
             {/* Bottom Highlights (Slide 1) */}
             {currentSlide.highlights && (
