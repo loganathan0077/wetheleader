@@ -166,6 +166,17 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
                 </button>
 
                 <button
+                  onClick={() => onNavigate('nirvagigal')}
+                  className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm cursor-pointer bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] ${
+                    currentView === 'nirvagigal' ? 'ring-2 ring-white/50' : ''
+                  }`}
+                  title={language === 'ta' ? 'நிர்வாகிகள்' : 'Leaders'}
+                >
+                  <User className="w-4 h-4 text-white flex-shrink-0" />
+                  <span>{language === 'ta' ? 'நிர்வாகிகள்' : 'Leaders'}</span>
+                </button>
+
+                <button
                   onClick={() => onNavigate('complaints')}
                   className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm cursor-pointer bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] ${
                     currentView === 'complaints' || currentView === 'complaints/track' ? 'ring-2 ring-white/50' : ''
@@ -342,6 +353,28 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               </div>
             </div>
             <ChevronRight className="w-5 h-5 text-sky-600 flex-shrink-0" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              onNavigate('nirvagigal');
+              setMenuOpen(false);
+            }}
+            className={`w-full p-3.5 rounded-2xl bg-emerald-50/90 hover:bg-emerald-100/90 border transition-all flex items-center justify-between gap-3 text-left cursor-pointer ${
+              currentView === 'nirvagigal' ? 'border-emerald-500 ring-2 ring-emerald-500/20' : 'border-emerald-200/80'
+            }`}
+          >
+            <div className="flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                <User className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="font-bold text-slate-900 text-base leading-snug">நிர்வாகிகள்</div>
+                <div className="text-xs font-medium text-emerald-800/80">Leaders</div>
+              </div>
+            </div>
+            <ChevronRight className="w-5 h-5 text-emerald-600 flex-shrink-0" />
           </button>
 
           {/* Member Services: Download Member ID Card */}
