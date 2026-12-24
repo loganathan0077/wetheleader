@@ -147,19 +147,20 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center">
               <div className="lg:col-span-7 flex flex-col justify-start space-y-4 sm:space-y-5 text-left">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#91BD32]/20 border border-[#91BD32]/50 text-[#20223E] text-xs font-black tracking-wider uppercase w-fit font-tamil">
-                  <Sparkles className="w-3.5 h-3.5 text-[#91BD32] flex-shrink-0" />
-                  <span>வீ த லீடர்ஸ் – கிணத்துக்கடவு</span>
+                <div className="min-h-[32px] flex items-center">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#91BD32]/20 border border-[#91BD32]/50 text-[#20223E] text-xs font-black tracking-wider uppercase w-fit font-tamil">
+                    <Sparkles className="w-3.5 h-3.5 text-[#91BD32] flex-shrink-0" />
+                    <span>வீ த லீடர்ஸ் – கிணத்துக்கடவு</span>
+                  </div>
                 </div>
 
-                <div>
-                  <h1 className="hero-title font-black text-[#20223E] font-tamil tracking-tight text-left">
-                    நம் மண், நம் மக்கள், நம் பொறுப்பு!
-                  </h1>
-                  <div className="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-orange-50 border border-[#E98A32]/40 text-[#E98A32] font-black text-xs sm:text-sm font-sans">
-                    <span className="w-2 h-2 rounded-full bg-[#E98A32]" />
-                    <span>"Be the Beginning of Change" &bull; Kinathukadavu, Coimbatore</span>
-                  </div>
+                <h1 className="hero-title font-black text-[#20223E] font-tamil tracking-tight text-left">
+                  நம் மண், நம் மக்கள், நம் பொறுப்பு!
+                </h1>
+
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-orange-50 border border-[#E98A32]/40 text-[#E98A32] font-black text-xs sm:text-sm font-sans w-fit">
+                  <span className="w-2 h-2 rounded-full bg-[#E98A32]" />
+                  <span>"Be the Beginning of Change" &bull; Kinathukadavu, Coimbatore</span>
                 </div>
 
                 <p className="hero-description text-slate-600 font-medium font-tamil">
