@@ -29,7 +29,7 @@ interface SlideData {
   customImage?: string;
 }
 
-const SLIDE_INTERVAL_MS = 3000;
+const SLIDE_INTERVAL_MS = 2000;
 
 /** Default SVG Illustration 1: Kinathukadavu Landscape */
 const Slide1DefaultIllustration: React.FC = () => (
@@ -315,12 +315,12 @@ export const HeroPosterCarousel: React.FC<HeroPosterCarouselProps> = ({
     setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length);
   }, [slides.length]);
 
-  // Auto-rotate every 3 seconds when not paused and reduced motion is not preferred
+  // Auto-rotate every 2 seconds when not paused
   useEffect(() => {
-    if (isPaused || prefersReducedMotion) return;
+    if (isPaused) return;
     const timer = window.setInterval(goToNext, SLIDE_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [isPaused, prefersReducedMotion, goToNext]);
+  }, [isPaused, goToNext]);
 
   const handleTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX;
