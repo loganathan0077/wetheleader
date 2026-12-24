@@ -169,7 +169,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
             <button
               type="button"
               onClick={onComplaintsClick}
-              className="w-full lg:w-auto px-6 py-3.5 rounded-xl bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] font-black text-sm sm:text-base font-tamil flex items-center justify-center gap-2 shadow-md transition-colors cursor-pointer whitespace-nowrap"
+              className="w-full max-w-full lg:w-auto box-border px-4 sm:px-6 py-3.5 rounded-xl bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] font-black text-sm sm:text-base font-tamil flex items-center justify-center gap-2 shadow-md transition-colors cursor-pointer whitespace-normal lg:whitespace-nowrap text-center leading-snug"
             >
               <span>உங்கள் கோரிக்கையைப் பதிவு செய்யுங்கள்</span>
               <ArrowRight className="w-4 h-4 flex-shrink-0" />
