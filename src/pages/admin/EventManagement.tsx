@@ -1,91 +1,59 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import {
-  Calendar,
-  Plus,
-  Trash2,
-  MapPin,
-  X,
-  Edit3,
-  Eye,
-  Upload,
-  Youtube,
-  Link2,
-  Search,
-  CheckCircle2,
-  AlertCircle,
-  Globe,
-} from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Calendar, Plus, Trash2, Edit3, X, Upload, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
-import {
-  EventRecord,
-  EventSocialLink,
-  extractYouTubeVideoId,
-  fetchAllEvents,
-  generateEventSlug,
-  uploadEventImageToR2,
-} from '../../services/eventService';
 
-interface EventFormState {
-  title_ta: string;
-  title_en: string;
-  subtitle_ta: string;
-  subtitle_en: string;
-  event_date: string;
-  location: string;
-  description_ta: string;
-  description_en: string;
-  cover_image_url: string;
-  gallery_image_urls: string[];
-  youtube_url: string;
-  social_links: EventSocialLink[];
-  status: 'draft' | 'published';
+interface ActivityItem {
+  id: string;
+  title_tamil: string;
+  title_english: string;
+  description_tamil: string | null;
+  description_english: string | null;
+  image_path: string | null;
+  activity_date: string | null;
+  is_published: boolean;
+  created_at?: string;
+  updated_at?: string;
 }
 
-const EMPTY_FORM: EventFormState = {
-  title_ta: '',
-  title_en: '',
-  subtitle_ta: '',
-  subtitle_en: '',
-  event_date: '',
-  location: 'Kinathukadavu',
-  description_ta: '',
-  description_en: '',
-  cover_image_url: '',
-  gallery_image_urls: [],
-  youtube_url: '',
-  social_links: [],
-  status: 'published',
+const EMPTY_FORM = {
+  title_tamil: '',
+  title_english: '',
+  description_tamil: '',
+  description_english: '',
+  activity_date: '',
+  image_path: '',
+  is_published: true,
 };
 
 export const EventManagement: React.FC = () => {
   const { language } = useLanguage();
   const isTa = language === 'ta';
-
-  const [events, setEvents] = useState<EventRecord[]>([]);
+  const [events, setEvents] = useState<ActivityItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [form, setForm] = useState<EventFormState>(EMPTY_FORM);
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string>('');
   const [saving, setSaving] = useState(false);
-
-  // Upload & Notification states
-  const [uploadProgress, setUploadProgress] = useState<number | null>(null);
-  const [notice, setNotice] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-
-  // Table filters
-  const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState<'all' | 'published' | 'draft'>('all');
-  const [sortAsc, setSortAsc] = useState(false);
-
-  // Custom social link inputs
-  const [customLinkLabel, setCustomLinkLabel] = useState('');
-  const [customLinkUrl, setCustomLinkUrl] = useState('');
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
   const loadEvents = async () => {
     setLoading(true);
-    const data = await fetchAllEvents();
-    setEvents(data);
+    if (isSupabaseConfigured && supabase) {
+      const { data, error: fetchErr } = await supabase
+        .from('activities')
+        .select('*')
+        .order('activity_date', { ascending: false, nullsFirst: false });
+      if (fetchErr) {
+        setError(`Failed to load events: ${fetchErr.message}`);
+      } else if (data) {
+        setEvents(data as ActivityItem[]);
+      }
+    }
     setLoading(false);
   };
 
@@ -93,689 +61,375 @@ export const EventManagement: React.FC = () => {
     loadEvents();
   }, []);
 
-  const showToast = (type: 'success' | 'error', text: string) => {
-    setNotice({ type, text });
-    window.setTimeout(() => setNotice(null), 5000);
-  };
-
-  const openCreateModal = () => {
+  const openCreate = () => {
     setEditingId(null);
     setForm(EMPTY_FORM);
+    setPhotoFile(null);
+    setPhotoPreview('');
+    setError(null);
     setShowModal(true);
   };
 
-  const openEditModal = (ev: EventRecord) => {
+  const openEdit = (ev: ActivityItem) => {
     setEditingId(ev.id);
     setForm({
-      title_ta: ev.title_ta || '',
-      title_en: ev.title_en || '',
-      subtitle_ta: ev.subtitle_ta || '',
-      subtitle_en: ev.subtitle_en || '',
-      event_date: ev.event_date || '',
-      location: ev.location || 'Kinathukadavu',
-      description_ta: ev.description_ta || ev.description || '',
-      description_en: ev.description_en || '',
-      cover_image_url: ev.cover_image_url || '',
-      gallery_image_urls: Array.isArray(ev.gallery_image_urls) ? ev.gallery_image_urls : [],
-      youtube_url: ev.youtube_url || '',
-      social_links: Array.isArray(ev.social_links) ? ev.social_links : [],
-      status: ev.is_published ? 'published' : 'draft',
+      title_tamil: ev.title_tamil || '',
+      title_english: ev.title_english || '',
+      description_tamil: ev.description_tamil || '',
+      description_english: ev.description_english || '',
+      activity_date: ev.activity_date ? ev.activity_date.slice(0, 10) : '',
+      image_path: ev.image_path || '',
+      is_published: ev.is_published,
     });
+    setPhotoFile(null);
+    setPhotoPreview(ev.image_path && !ev.image_path.startsWith('r2:') ? ev.image_path : '');
+    setError(null);
     setShowModal(true);
   };
 
-  const handleCoverUpload = async (file: File) => {
-    try {
-      setUploadProgress(5);
-      const url = await uploadEventImageToR2(file, setUploadProgress);
-      setForm((prev) => ({ ...prev, cover_image_url: url }));
-      showToast('success', 'Cover image uploaded to Cloudflare R2.');
-    } catch (err: any) {
-      showToast('error', err.message || 'Cover upload failed.');
-    } finally {
-      setUploadProgress(null);
+  const handlePhotoSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(file.type)) {
+      setError('Invalid image: Only JPG, JPEG, PNG, and WEBP images are supported.');
+      return;
     }
+    if (file.size <= 0 || file.size > 5 * 1024 * 1024) {
+      setError('Invalid image: Photo size must be 5 MB or less.');
+      return;
+    }
+    setError(null);
+    setPhotoFile(file);
+    setPhotoPreview(URL.createObjectURL(file));
   };
 
-  const handleGalleryUpload = async (files: FileList) => {
-    const uploaded: string[] = [];
-    try {
-      for (let i = 0; i < files.length; i++) {
-        setUploadProgress(Math.round(((i + 0.2) / files.length) * 100));
-        const url = await uploadEventImageToR2(files[i]);
-        uploaded.push(url);
-      }
-      setForm((prev) => ({
-        ...prev,
-        gallery_image_urls: [...prev.gallery_image_urls, ...uploaded],
-      }));
-      showToast('success', `${uploaded.length} gallery image(s) uploaded to Cloudflare R2.`);
-    } catch (err: any) {
-      showToast('error', err.message || 'Gallery upload failed.');
-    } finally {
-      setUploadProgress(null);
+  const uploadActivityImageToR2 = async (activityId: string, file: File): Promise<string> => {
+    if (!isSupabaseConfigured || !supabase) {
+      throw new Error('Supabase is not configured.');
     }
-  };
+    const { data: sessionData } = await supabase.auth.getSession();
+    const token = sessionData.session?.access_token;
+    if (!token) {
+      throw new Error('401: Login/session expired. Please sign in again.');
+    }
 
-  const handleAddSocialLink = () => {
-    if (!customLinkLabel.trim() || !customLinkUrl.trim()) return;
+    const { data: presignData, error: presignErr } = await supabase.functions.invoke('r2-presign', {
+      body: {
+        action: 'upload_activity_photo',
+        activity_id: activityId,
+        filename: file.name,
+        content_type: file.type,
+        file_size: file.size,
+      },
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    if (presignErr || !presignData?.uploadUrl || !presignData?.storagePath) {
+      const status = (presignErr as any)?.context?.status;
+      if (status === 401) throw new Error('401: Login/session expired. Please sign in again.');
+      if (status === 403) throw new Error('403: Admin permission denied.');
+      if (status === 400) throw new Error(presignData?.error || '400: Invalid image.');
+      throw new Error(presignData?.error || presignErr?.message || '500: R2 presign server error.');
+    }
+
+    let putRes: Response;
     try {
-      const parsed = new URL(customLinkUrl.trim());
-      if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
-        throw new Error('Invalid protocol');
-      }
-      setForm((prev) => ({
-        ...prev,
-        social_links: [...prev.social_links, { label: customLinkLabel.trim(), url: parsed.toString() }],
-      }));
-      setCustomLinkLabel('');
-      setCustomLinkUrl('');
+      putRes = await fetch(presignData.uploadUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': file.type },
+        body: file,
+      });
     } catch {
-      showToast('error', 'Please enter a valid http/https URL.');
+      throw new Error('Network or CORS failure while uploading image to Cloudflare R2.');
     }
+
+    if (!putRes.ok) {
+      throw new Error(`R2 upload failed (${putRes.status}).`);
+    }
+
+    return presignData.storagePath as string;
   };
 
-  const handleSave = async (targetStatus: 'draft' | 'published') => {
-    if (!form.title_ta.trim()) {
-      showToast('error', 'Event Title (Tamil) is required.');
-      return;
-    }
-    if (!form.event_date) {
-      showToast('error', 'Event Date is required.');
-      return;
-    }
-    if (!form.description_ta.trim()) {
-      showToast('error', 'Event Description (Tamil) is required.');
-      return;
-    }
-    if (form.youtube_url.trim() && !extractYouTubeVideoId(form.youtube_url)) {
-      showToast('error', 'Invalid YouTube URL. Please paste a valid YouTube, Shorts, or Share link.');
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (saving || uploading) return;
+
+    if (!form.title_tamil.trim() && !form.title_english.trim()) {
+      setError('Please enter at least a Tamil or English event title.');
       return;
     }
     if (!isSupabaseConfigured || !supabase) {
-      showToast('error', 'Supabase is not configured.');
+      setError('Supabase is not configured.');
       return;
     }
 
     setSaving(true);
-    try {
-      const payload = {
-        title_ta: form.title_ta.trim(),
-        title_en: form.title_en.trim() || null,
-        subtitle_ta: form.subtitle_ta.trim() || null,
-        subtitle_en: form.subtitle_en.trim() || null,
-        slug: generateEventSlug(form.title_en, form.title_ta, form.event_date),
-        event_date: form.event_date,
-        location: form.location.trim() || 'Kinathukadavu',
-        description: form.description_ta.trim(),
-        description_ta: form.description_ta.trim(),
-        description_en: form.description_en.trim() || null,
-        cover_image_url: form.cover_image_url || null,
-        gallery_image_urls: form.gallery_image_urls,
-        youtube_url: form.youtube_url.trim() || null,
-        social_links: form.social_links,
-        status: targetStatus,
-        is_published: targetStatus === 'published',
-        updated_at: new Date().toISOString(),
-      };
+    setError(null);
+    setSuccessMsg(null);
 
-      if (editingId) {
-        const { error } = await supabase.from('wtl_events').update(payload).eq('id', editingId);
-        if (error) throw error;
-        showToast('success', 'Event updated successfully.');
-      } else {
-        const { error } = await supabase.from('wtl_events').insert([payload]);
-        if (error) throw error;
-        showToast('success', targetStatus === 'published' ? 'Event published!' : 'Event saved as draft.');
+    try {
+      let finalImagePath = form.image_path.trim() || null;
+
+      if (photoFile) {
+        setUploading(true);
+        try {
+          finalImagePath = await uploadActivityImageToR2(editingId || 'new', photoFile);
+          setForm((prev) => ({ ...prev, image_path: finalImagePath || '' }));
+        } finally {
+          setUploading(false);
+        }
       }
 
+      const payload = {
+        title_tamil: form.title_tamil.trim() || form.title_english.trim(),
+        title_english: form.title_english.trim() || form.title_tamil.trim(),
+        description_tamil: form.description_tamil.trim() || null,
+        description_english: form.description_english.trim() || null,
+        activity_date: form.activity_date || null,
+        image_path: finalImagePath,
+        is_published: form.is_published,
+      };
+
+      const { error: dbErr } = editingId
+        ? await supabase.from('activities').update(payload).eq('id', editingId)
+        : await supabase.from('activities').insert([payload]);
+
+      if (dbErr) {
+        setError(`Database save failed: ${dbErr.message}`);
+        return;
+      }
+
+      setSuccessMsg(editingId ? 'Event updated successfully.' : 'Event created successfully.');
       setShowModal(false);
+      setForm(EMPTY_FORM);
+      setPhotoFile(null);
+      setPhotoPreview('');
       await loadEvents();
-    } catch (err: any) {
-      showToast('error', err.message || 'Failed to save event.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to save event.');
     } finally {
       setSaving(false);
-    }
-  };
-
-  const handleTogglePublish = async (ev: EventRecord) => {
-    if (!isSupabaseConfigured || !supabase) return;
-    const nextPublished = !ev.is_published;
-    const { error } = await supabase
-      .from('wtl_events')
-      .update({
-        is_published: nextPublished,
-        status: nextPublished ? 'published' : 'draft',
-        updated_at: new Date().toISOString(),
-      })
-      .eq('id', ev.id);
-
-    if (error) {
-      showToast('error', 'Failed to update event status.');
-    } else {
-      showToast('success', nextPublished ? 'Event published.' : 'Event unpublished.');
-      loadEvents();
+      setUploading(false);
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!window.confirm(isTa ? 'இந்த நிகழ்வை நீக்கவா?' : 'Delete this event?')) return;
+    if (!window.confirm('Delete this event?')) return;
     if (isSupabaseConfigured && supabase) {
-      const { error } = await supabase.from('wtl_events').delete().eq('id', id);
-      if (error) {
-        showToast('error', 'Failed to delete event.');
-      } else {
-        showToast('success', 'Event deleted.');
-        loadEvents();
+      const { error: delErr } = await supabase.from('activities').delete().eq('id', id);
+      if (delErr) {
+        setError(`Delete failed: ${delErr.message}`);
+        return;
       }
     }
+    await loadEvents();
   };
-
-  const filteredEvents = useMemo(() => {
-    return events
-      .filter((ev) => {
-        if (statusFilter === 'published' && !ev.is_published) return false;
-        if (statusFilter === 'draft' && ev.is_published) return false;
-        if (searchQuery.trim()) {
-          const q = searchQuery.toLowerCase();
-          return (
-            (ev.title_ta || '').toLowerCase().includes(q) ||
-            (ev.title_en || '').toLowerCase().includes(q)
-          );
-        }
-        return true;
-      })
-      .sort((a, b) => {
-        const da = a.event_date || '';
-        const db = b.event_date || '';
-        return sortAsc ? da.localeCompare(db) : db.localeCompare(da);
-      });
-  }, [events, statusFilter, searchQuery, sortAsc]);
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-black text-[#20223E]">
-            {isTa ? 'நிகழ்வுகள் மேலாண்மை' : 'Events Management'}
-          </h2>
+          <h1 className="text-2xl font-black text-[#20223E] font-tamil">
+            {isTa ? 'நிகழ்வுகள்' : 'Events'}
+          </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
-            {isTa
-              ? 'Cloudflare R2 படங்கள் & Supabase தரவுடன் நிகழ்வுகளை நிர்வகிக்கவும்.'
-              : 'Manage events with Cloudflare R2 media uploads and Supabase storage.'}
+            {isTa ? 'அமைப்பின் நிகழ்வுகளை நிர்வகிக்கவும்' : 'Manage WE THE LEADERS community events'}
           </p>
         </div>
         <button
-          onClick={openCreateModal}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#91BD32] hover:bg-[#82ab2b] text-[#20223E] font-black text-sm shadow-sm cursor-pointer"
+          type="button"
+          onClick={openCreate}
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] font-bold text-xs shadow-sm cursor-pointer"
         >
           <Plus className="w-4 h-4" />
-          <span>{isTa ? '+ புதிய நிகழ்வு சேர்க்க' : '+ Add New Event'}</span>
+          <span>{isTa ? 'புதிய நிகழ்வு சேர்க்க' : 'Add Event'}</span>
         </button>
       </div>
 
-      {/* Toast Notification */}
-      {notice && (
-        <div
-          className={`p-3.5 rounded-xl border flex items-center gap-2.5 text-sm font-bold ${
-            notice.type === 'success'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-              : 'bg-red-50 border-red-200 text-red-700'
-          }`}
-        >
-          {notice.type === 'success' ? (
-            <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-          ) : (
-            <AlertCircle className="w-4 h-4 flex-shrink-0" />
-          )}
-          <span>{notice.text}</span>
+      {successMsg && (
+        <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+          <span>{successMsg}</span>
         </div>
       )}
 
-      {/* Search, Filter & Sort Controls */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
-        <div className="relative flex-1">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={isTa ? 'நிகழ்வு தலைப்பைத் தேடு...' : 'Search by event title...'}
-            className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#91BD32]"
-          />
+      {error && !showModal && (
+        <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 flex-shrink-0" />
+          <span>{error}</span>
         </div>
-        <div className="flex items-center gap-2">
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value as any)}
-            className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-[#20223E] bg-white"
-          >
-            <option value="all">{isTa ? 'அனைத்தும்' : 'All Status'}</option>
-            <option value="published">{isTa ? 'வெளியிடப்பட்டது' : 'Published'}</option>
-            <option value="draft">{isTa ? 'வரைவு' : 'Draft'}</option>
-          </select>
-          <button
-            type="button"
-            onClick={() => setSortAsc((prev) => !prev)}
-            className="px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold text-[#20223E] hover:bg-slate-50 cursor-pointer"
-          >
-            {isTa ? 'தேதி' : 'Date'} {sortAsc ? '↑' : '↓'}
-          </button>
-        </div>
-      </div>
+      )}
 
-      {/* Events Table */}
       {loading ? (
-        <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">
-          {isTa ? 'ஏற்றுகிறது...' : 'Loading events...'}
-        </div>
-      ) : filteredEvents.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-2">
-          <Calendar className="w-10 h-10 text-slate-300 mx-auto" />
-          <p className="text-sm font-bold text-slate-600">
-            {isTa ? 'நிகழ்வுகள் எதுவும் இல்லை.' : 'No events found.'}
+        <div className="bg-white rounded-2xl p-8 text-center text-sm text-slate-500">Loading...</div>
+      ) : events.length === 0 ? (
+        <div className="bg-white rounded-2xl p-10 text-center border border-slate-200 space-y-2">
+          <Calendar className="w-10 h-10 text-slate-400 mx-auto" />
+          <p className="text-sm font-bold text-[#20223E]">
+            {isTa ? 'நிகழ்வுகள் எதுவும் இல்லை.' : 'No events added yet.'}
           </p>
         </div>
       ) : (
-        <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-xs">
-          <table className="w-full text-left border-collapse min-w-[720px]">
-            <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-black uppercase tracking-wider text-slate-500">
-                <th className="py-3 px-4">Cover</th>
-                <th className="py-3 px-4">Tamil Title</th>
-                <th className="py-3 px-4">Date</th>
-                <th className="py-3 px-4">Location</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4 text-right">Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-sm">
-              {filteredEvents.map((ev) => (
-                <tr key={ev.id} className="hover:bg-slate-50/60">
-                  <td className="py-3 px-4">
-                    {ev.cover_image_url ? (
-                      <img
-                        src={ev.cover_image_url}
-                        alt={ev.title_ta}
-                        className="w-14 h-10 rounded-lg object-cover border border-slate-200"
-                      />
-                    ) : (
-                      <div className="w-14 h-10 rounded-lg bg-[#20223E]/10 flex items-center justify-center text-[#20223E]">
-                        <Calendar className="w-4 h-4" />
-                      </div>
-                    )}
-                  </td>
-                  <td className="py-3 px-4 font-bold text-[#20223E] font-tamil max-w-xs truncate">
-                    {ev.title_ta || ev.title_en}
-                  </td>
-                  <td className="py-3 px-4 text-xs font-semibold text-slate-600">{ev.event_date}</td>
-                  <td className="py-3 px-4 text-xs text-slate-600">{ev.location || 'Kinathukadavu'}</td>
-                  <td className="py-3 px-4">
-                    <span
-                      className={`inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-black ${
-                        ev.is_published
-                          ? 'bg-[#91BD32]/20 text-[#20223E]'
-                          : 'bg-amber-100 text-amber-800'
-                      }`}
-                    >
-                      {ev.is_published ? 'Published' : 'Draft'}
-                    </span>
-                  </td>
-                  <td className="py-3 px-4">
-                    <div className="flex items-center justify-end gap-1.5">
-                      <a
-                        href={`/events/${ev.slug || ev.id}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-[#20223E]"
-                        title="View"
-                      >
-                        <Eye className="w-4 h-4" />
-                      </a>
-                      <button
-                        type="button"
-                        onClick={() => openEditModal(ev)}
-                        className="p-1.5 rounded-lg text-blue-600 hover:bg-blue-50 cursor-pointer"
-                        title="Edit"
-                      >
-                        <Edit3 className="w-4 h-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleTogglePublish(ev)}
-                        className="px-2 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-[#20223E] cursor-pointer"
-                      >
-                        {ev.is_published ? 'Unpublish' : 'Publish'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDelete(ev.id)}
-                        className="p-1.5 rounded-lg text-red-500 hover:bg-red-50 cursor-pointer"
-                        title="Delete"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {events.map((ev) => (
+            <div key={ev.id} className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+              <div className="flex items-start justify-between gap-2">
+                <h3 className="text-sm font-black text-[#20223E]">
+                  {isTa ? ev.title_tamil || ev.title_english : ev.title_english || ev.title_tamil}
+                </h3>
+                <div className="flex items-center gap-1.5 flex-shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => openEdit(ev)}
+                    className="p-1.5 rounded-lg bg-slate-100 text-[#20223E] hover:bg-slate-200 cursor-pointer"
+                    title="Edit Event"
+                  >
+                    <Edit3 className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleDelete(ev.id)}
+                    className="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 cursor-pointer"
+                    title="Delete Event"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+              {ev.activity_date && (
+                <p className="text-xs text-slate-500 flex items-center gap-1">
+                  <Calendar className="w-3.5 h-3.5 text-[#E98A32]" />
+                  <span>{ev.activity_date.slice(0, 10)}</span>
+                </p>
+              )}
+              {(ev.description_tamil || ev.description_english) && (
+                <p className="text-xs text-slate-600 line-clamp-3">
+                  {isTa ? ev.description_tamil || ev.description_english : ev.description_english || ev.description_tamil}
+                </p>
+              )}
+              <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px]">
+                <span className={ev.is_published ? 'text-emerald-700 font-bold' : 'text-slate-400 font-bold'}>
+                  {ev.is_published ? 'Published' : 'Draft'}
+                </span>
+                {ev.image_path && (
+                  <span className="text-slate-400 font-mono truncate max-w-[140px]">
+                    {ev.image_path}
+                  </span>
+                )}
+              </div>
+            </div>
+          ))}
         </div>
       )}
 
-      {/* Event Creation / Edit Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-6 shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-              <h3 className="text-lg font-black text-[#20223E]">
-                {editingId ? 'Edit Event' : isTa ? 'புதிய நிகழ்வு சேர்க்க' : 'Create New Event'}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setShowModal(false)}
-                className="p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer"
-              >
-                <X className="w-5 h-5" />
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <form
+            onSubmit={handleSave}
+            className="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-xl max-h-[90vh] overflow-y-auto"
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-black text-[#20223E]">
+                {editingId ? 'Edit Event' : 'Add Event'}
+              </h2>
+              <button type="button" onClick={() => setShowModal(false)} className="cursor-pointer">
+                <X className="w-5 h-5 text-slate-500" />
               </button>
             </div>
 
-            {/* Section A: Event Information */}
-            <div className="space-y-4">
-              <h4 className="text-xs font-black uppercase tracking-wider text-[#91BD32]">
-                A. Event Information
-              </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Event Title (Tamil) *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={form.title_ta}
-                    onChange={(e) => setForm({ ...form, title_ta: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-tamil"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Event Title (English)
-                  </label>
-                  <input
-                    type="text"
-                    value={form.title_en}
-                    onChange={(e) => setForm({ ...form, title_en: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Subtitle (Tamil)
-                  </label>
-                  <input
-                    type="text"
-                    value={form.subtitle_ta}
-                    onChange={(e) => setForm({ ...form, subtitle_ta: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-tamil"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Subtitle (English)
-                  </label>
-                  <input
-                    type="text"
-                    value={form.subtitle_en}
-                    onChange={(e) => setForm({ ...form, subtitle_en: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Event Date *
-                  </label>
-                  <input
-                    type="date"
-                    required
-                    value={form.event_date}
-                    onChange={(e) => setForm({ ...form, event_date: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Event Location
-                  </label>
-                  <input
-                    type="text"
-                    value={form.location}
-                    onChange={(e) => setForm({ ...form, location: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
-                  />
-                </div>
+            {error && (
+              <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-bold flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                <span>{error}</span>
               </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Event Description (Tamil) *
-                </label>
-                <textarea
-                  rows={4}
-                  required
-                  value={form.description_ta}
-                  onChange={(e) => setForm({ ...form, description_ta: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm font-tamil"
-                />
-              </div>
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Event Description (English)
-                </label>
-                <textarea
-                  rows={3}
-                  value={form.description_en}
-                  onChange={(e) => setForm({ ...form, description_en: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
-                />
-              </div>
-            </div>
+            )}
 
-            {/* Section B: Event Image Upload (Cloudflare R2) */}
-            <div className="space-y-4 border-t border-slate-100 pt-4">
-              <h4 className="text-xs font-black uppercase tracking-wider text-[#91BD32]">
-                B. Event Images (Cloudflare R2)
-              </h4>
-              {uploadProgress !== null && (
-                <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
-                  <div
-                    className="bg-[#91BD32] h-full transition-all"
-                    style={{ width: `${uploadProgress}%` }}
-                  />
-                </div>
+            <input
+              type="text"
+              placeholder="Title (Tamil)"
+              value={form.title_tamil}
+              onChange={(e) => setForm({ ...form, title_tamil: e.target.value })}
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+            />
+            <input
+              type="text"
+              placeholder="Title (English)"
+              value={form.title_english}
+              onChange={(e) => setForm({ ...form, title_english: e.target.value })}
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+            />
+            <input
+              type="date"
+              value={form.activity_date}
+              onChange={(e) => setForm({ ...form, activity_date: e.target.value })}
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+            />
+            <textarea
+              placeholder="Description (Tamil)"
+              rows={2}
+              value={form.description_tamil}
+              onChange={(e) => setForm({ ...form, description_tamil: e.target.value })}
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+            />
+            <textarea
+              placeholder="Description (English)"
+              rows={2}
+              value={form.description_english}
+              onChange={(e) => setForm({ ...form, description_english: e.target.value })}
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+            />
+
+            <div className="space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <label className="block text-xs font-bold text-[#20223E]">Event Photo (Cloudflare R2)</label>
+              {photoPreview && (
+                <img
+                  src={photoPreview}
+                  alt="Preview"
+                  className="w-full h-36 object-cover rounded-xl border border-slate-200"
+                />
               )}
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Cover Image (JPG, PNG, WEBP)
-                  </label>
-                  {form.cover_image_url ? (
-                    <div className="relative rounded-xl overflow-hidden border border-slate-200 h-36">
-                      <img
-                        src={form.cover_image_url}
-                        alt="Cover"
-                        className="w-full h-full object-cover"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setForm({ ...form, cover_image_url: '' })}
-                        className="absolute top-2 right-2 p-1 rounded-lg bg-red-600 text-white cursor-pointer"
-                      >
-                        <X className="w-4 h-4" />
-                      </button>
-                    </div>
-                  ) : (
-                    <label className="flex flex-col items-center justify-center h-36 rounded-xl border-2 border-dashed border-slate-300 hover:border-[#91BD32] cursor-pointer text-xs text-slate-500 gap-1.5">
-                      <Upload className="w-5 h-5 text-[#91BD32]" />
-                      <span>Upload Cover Image</span>
-                      <input
-                        type="file"
-                        accept="image/jpeg,image/jpg,image/png,image/webp"
-                        className="hidden"
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (file) handleCoverUpload(file);
-                        }}
-                      />
-                    </label>
-                  )}
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    Gallery Images (Multiple)
-                  </label>
-                  <label className="flex flex-col items-center justify-center h-36 rounded-xl border-2 border-dashed border-slate-300 hover:border-[#91BD32] cursor-pointer text-xs text-slate-500 gap-1.5">
-                    <Upload className="w-5 h-5 text-[#2878B9]" />
-                    <span>Upload Gallery Images</span>
-                    <input
-                      type="file"
-                      multiple
-                      accept="image/jpeg,image/jpg,image/png,image/webp"
-                      className="hidden"
-                      onChange={(e) => {
-                        if (e.target.files?.length) handleGalleryUpload(e.target.files);
-                      }}
-                    />
-                  </label>
-                </div>
+              <div className="flex items-center gap-3">
+                <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#20223E] text-white text-xs font-bold cursor-pointer hover:bg-[#2c2f54]">
+                  <Upload className="w-3.5 h-3.5" />
+                  <span>{photoPreview || form.image_path ? 'Replace Photo' : 'Upload Photo'}</span>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    onChange={handlePhotoSelect}
+                    className="hidden"
+                  />
+                </label>
+                {uploading && (
+                  <span className="text-xs font-bold text-[#2878B9] flex items-center gap-1">
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    Uploading to R2...
+                  </span>
+                )}
               </div>
-
-              {form.gallery_image_urls.length > 0 && (
-                <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
-                  {form.gallery_image_urls.map((url, idx) => (
-                    <div key={idx} className="relative h-20 rounded-lg overflow-hidden border border-slate-200">
-                      <img src={url} alt={`Gallery ${idx + 1}`} className="w-full h-full object-cover" />
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setForm((prev) => ({
-                            ...prev,
-                            gallery_image_urls: prev.gallery_image_urls.filter((_, i) => i !== idx),
-                          }))
-                        }
-                        className="absolute top-1 right-1 p-0.5 rounded bg-red-600 text-white cursor-pointer"
-                      >
-                        <X className="w-3 h-3" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
+              {form.image_path && (
+                <p className="text-[11px] font-mono text-slate-500 truncate">{form.image_path}</p>
               )}
             </div>
 
-            {/* Section C: Event Video */}
-            <div className="space-y-3 border-t border-slate-100 pt-4">
-              <h4 className="text-xs font-black uppercase tracking-wider text-[#91BD32] flex items-center gap-1.5">
-                <Youtube className="w-4 h-4 text-red-600" />
-                <span>C. Event Video (YouTube / Shorts / Share URL)</span>
-              </h4>
+            <label className="flex items-center gap-2 text-xs font-bold text-[#20223E] cursor-pointer">
               <input
-                type="url"
-                value={form.youtube_url}
-                onChange={(e) => setForm({ ...form, youtube_url: e.target.value })}
-                placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/..."
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+                type="checkbox"
+                checked={form.is_published}
+                onChange={(e) => setForm({ ...form, is_published: e.target.checked })}
               />
-            </div>
+              <span>Publish Event</span>
+            </label>
 
-            {/* Section D: Social Media & External Links */}
-            <div className="space-y-3 border-t border-slate-100 pt-4">
-              <h4 className="text-xs font-black uppercase tracking-wider text-[#91BD32] flex items-center gap-1.5">
-                <Link2 className="w-4 h-4 text-[#2878B9]" />
-                <span>D. Social Media & External Links</span>
-              </h4>
-              <div className="flex flex-col sm:flex-row gap-2">
-                <input
-                  type="text"
-                  value={customLinkLabel}
-                  onChange={(e) => setCustomLinkLabel(e.target.value)}
-                  placeholder="Label (e.g. Facebook, Instagram)"
-                  className="sm:w-1/3 px-3 py-2 rounded-xl border border-slate-200 text-sm"
-                />
-                <input
-                  type="url"
-                  value={customLinkUrl}
-                  onChange={(e) => setCustomLinkUrl(e.target.value)}
-                  placeholder="https://..."
-                  className="flex-1 px-3 py-2 rounded-xl border border-slate-200 text-sm"
-                />
-                <button
-                  type="button"
-                  onClick={handleAddSocialLink}
-                  className="px-4 py-2 rounded-xl bg-[#20223E] text-white text-xs font-bold cursor-pointer"
-                >
-                  Add Link
-                </button>
-              </div>
-              {form.social_links.length > 0 && (
-                <div className="space-y-1.5">
-                  {form.social_links.map((link, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs"
-                    >
-                      <span className="font-bold text-[#20223E] flex items-center gap-1.5">
-                        <Globe className="w-3.5 h-3.5 text-[#91BD32]" />
-                        {link.label}: <span className="font-normal text-slate-600">{link.url}</span>
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setForm((prev) => ({
-                            ...prev,
-                            social_links: prev.social_links.filter((_, i) => i !== idx),
-                          }))
-                        }
-                        className="text-red-500 hover:text-red-700 cursor-pointer"
-                      >
-                        <X className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Footer Actions */}
-            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-4">
-              <button
-                type="button"
-                onClick={() => setShowModal(false)}
-                className="px-4 py-2 rounded-xl border border-slate-200 text-sm font-bold text-slate-600 cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                disabled={saving}
-                onClick={() => handleSave('draft')}
-                className="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-sm font-bold cursor-pointer"
-              >
-                Save as Draft
-              </button>
-              <button
-                type="button"
-                disabled={saving}
-                onClick={() => handleSave('published')}
-                className="px-5 py-2 rounded-xl bg-[#91BD32] hover:bg-[#82ab2b] text-[#20223E] text-sm font-black cursor-pointer"
-              >
-                {saving ? 'Saving...' : 'Publish Event'}
-              </button>
-            </div>
-          </div>
+            <button
+              type="submit"
+              disabled={saving || uploading}
+              className="w-full py-2.5 rounded-xl bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] font-bold text-sm cursor-pointer disabled:opacity-60 flex items-center justify-center gap-2"
+            >
+              {(saving || uploading) && <Loader2 className="w-4 h-4 animate-spin" />}
+              <span>{uploading ? 'Uploading...' : saving ? 'Saving...' : 'Save Event'}</span>
+            </button>
+          </form>
         </div>
       )}
     </div>
