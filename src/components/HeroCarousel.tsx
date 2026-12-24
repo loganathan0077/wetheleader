@@ -133,7 +133,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-8 sm:py-12 lg:py-14 relative z-10">
         {/* Consistent height container */}
-        <div className="relative min-h-[560px] sm:min-h-[510px] lg:min-h-[450px] flex items-center">
+        <div className="relative min-h-[560px] sm:min-h-[510px] lg:min-h-[450px] flex items-start lg:items-center">
           {/* SLIDE 1: Organization Introduction */}
           <div
             aria-hidden={activeSlide !== 0}
