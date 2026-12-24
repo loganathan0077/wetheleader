@@ -3,6 +3,7 @@ import { Calendar, Plus, Trash2, Edit3, X, Upload, AlertCircle, CheckCircle2, Lo
 import { useLanguage } from '../../context/LanguageContext';
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
 import { resolveActivityImageUrl } from '../../services/eventService';
+import { compressImageForR2, formatBytes } from '../../utils/r2ImageCompressor';
 
 interface SocialLinkItem {
   label: string;
@@ -50,6 +51,11 @@ export const EventManagement: React.FC = () => {
   const [form, setForm] = useState(EMPTY_FORM);
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState<string>('');
+  const [compressionStats, setCompressionStats] = useState<{
+    originalSize: number;
+    compressedSize: number;
+    reductionPercent: number;
+  } | null>(null);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -105,21 +111,26 @@ export const EventManagement: React.FC = () => {
     setShowModal(true);
   };
 
-  const handlePhotoSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePhotoSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    if (!['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(file.type)) {
-      setError('Invalid image: Only JPG, JPEG, PNG, and WEBP images are supported.');
-      return;
-    }
-    if (file.size <= 0 || file.size > 5 * 1024 * 1024) {
-      setError('Invalid image: Photo size must be 5 MB or less.');
-      return;
-    }
     setError(null);
-    setPhotoFile(file);
-    setPhotoPreview(URL.createObjectURL(file));
+    try {
+      const result = await compressImageForR2(file);
+      if (photoPreview.startsWith('blob:')) {
+        URL.revokeObjectURL(photoPreview);
+      }
+      setPhotoFile(result.file);
+      setPhotoPreview(result.previewUrl);
+      setCompressionStats({
+        originalSize: result.originalSize,
+        compressedSize: result.compressedSize,
+        reductionPercent: result.reductionPercent,
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Image compression failed.');
+    }
   };
 
   const uploadActivityImageToR2 = async (activityId: string, file: File): Promise<string> => {
@@ -454,6 +465,13 @@ export const EventManagement: React.FC = () => {
                   </span>
                 )}
               </div>
+              {compressionStats && (
+                <p className="text-[11px] text-emerald-700 font-semibold">
+                  Original: {formatBytes(compressionStats.originalSize)} &bull; Compressed:{' '}
+                  {formatBytes(compressionStats.compressedSize)} &bull; Reduced:{' '}
+                  {compressionStats.reductionPercent}%
+                </p>
+              )}
               {form.image_path && (
                 <p className="text-[11px] font-mono text-slate-500 truncate">{form.image_path}</p>
               )}

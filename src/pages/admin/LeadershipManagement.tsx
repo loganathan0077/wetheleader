@@ -10,6 +10,7 @@ import {
   uploadLeadershipPhoto,
   resolveLeadershipPhotoUrl,
 } from '../../services/leadershipService';
+import { compressImageForR2, formatBytes } from '../../utils/r2ImageCompressor';
 
 const EMPTY_FORM: Omit<LeadershipProfile, 'id'> = {
   full_name_ta: '',
@@ -60,6 +61,11 @@ export const LeadershipManagement: React.FC = () => {
   });
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState<string>('');
+  const [compressionStats, setCompressionStats] = useState<{
+    originalSize: number;
+    compressedSize: number;
+    reductionPercent: number;
+  } | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -126,21 +132,26 @@ export const LeadershipManagement: React.FC = () => {
     setShowModal(true);
   };
 
-  const handlePhotoSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePhotoSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     e.target.value = '';
     if (!file) return;
-    if (!['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(file.type)) {
-      setError('Only JPG, JPEG, PNG, and WEBP images are supported.');
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      setError('Photo must be 5 MB or less.');
-      return;
-    }
     setError(null);
-    setPhotoFile(file);
-    setPhotoPreview(URL.createObjectURL(file));
+    try {
+      const result = await compressImageForR2(file);
+      if (photoPreview.startsWith('blob:')) {
+        URL.revokeObjectURL(photoPreview);
+      }
+      setPhotoFile(result.file);
+      setPhotoPreview(result.previewUrl);
+      setCompressionStats({
+        originalSize: result.originalSize,
+        compressedSize: result.compressedSize,
+        reductionPercent: result.reductionPercent,
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Image compression failed.');
+    }
   };
 
   const handleSave = async (e: React.FormEvent) => {
