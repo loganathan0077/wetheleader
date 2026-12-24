@@ -170,17 +170,6 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                   சேவை மக்கள் இயக்கம்.
                 </p>
 
-                <div className="pt-1">
-                  <button
-                    type="button"
-                    onClick={onRegisterClick}
-                    className="w-full sm:w-auto px-8 sm:px-10 py-4 rounded-xl bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] font-black text-base sm:text-lg tracking-wide shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2.5 group cursor-pointer font-tamil"
-                  >
-                    <span>இன்றே இணைந்திடுங்கள்!</span>
-                    <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1 flex-shrink-0" />
-                  </button>
-                </div>
-
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-slate-100 max-w-xl">
                   <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
                     <Clock className="w-4 h-4 text-[#91BD32] flex-shrink-0" />
