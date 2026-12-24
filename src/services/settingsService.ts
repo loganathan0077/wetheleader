@@ -43,6 +43,10 @@ export interface WebsiteSettings {
   seo_keywords?: string;
   seo_og_image?: string;
   seo_google_verification?: string;
+  // Hero Poster Carousel Slide Illustrations
+  hero_slide_1_image?: string;
+  hero_slide_2_image?: string;
+  hero_slide_3_image?: string;
 }
 
 export const DEFAULT_SOCIAL_LINKS: SocialLink[] = [

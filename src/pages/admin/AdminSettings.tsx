@@ -36,14 +36,16 @@ import {
   Clock,
   AlertTriangle,
   Globe,
-  Search
+  Search,
+  Image as ImageIcon,
+  Upload
 } from 'lucide-react';
 
 export const AdminSettings: React.FC = () => {
   const { t, language } = useLanguage();
 
   // Sub-tabs in Settings
-  const [activeSection, setActiveSection] = useState<'contact-settings' | 'social-settings' | 'seo-settings' | 'database'>('contact-settings');
+  const [activeSection, setActiveSection] = useState<'contact-settings' | 'social-settings' | 'hero-carousel' | 'seo-settings' | 'database'>('contact-settings');
 
   // Authoritative & Working Settings State
   const [initialSettings, setInitialSettings] = useState<WebsiteSettings>(() => settingsService.getSettings());
@@ -351,6 +353,18 @@ ON CONFLICT (key) DO NOTHING;
           >
             <Share2 className="w-3.5 h-3.5 text-[#2878B9]" />
             <span>Social Media</span>
+          </button>
+
+          <button
+            onClick={() => setActiveSection('hero-carousel')}
+            className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+              activeSection === 'hero-carousel'
+                ? 'bg-white text-[#20223E] shadow-sm'
+                : 'text-slate-600 hover:text-[#20223E]'
+            }`}
+          >
+            <ImageIcon className="w-3.5 h-3.5 text-[#E98A32]" />
+            <span>Hero Carousel</span>
           </button>
 
           <button
@@ -1132,6 +1146,95 @@ ON CONFLICT (key) DO NOTHING;
       {/* =========================================================================
           SECTION 3: SEO & SEARCH ENGINE OPTIMIZATION
          ========================================================================= */}
+      {/* =========================================================================
+          TAB 2.5: HERO CAROUSEL SLIDE ILLUSTRATIONS
+         ========================================================================= */}
+      {activeSection === 'hero-carousel' && (
+        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <h3 className="text-base sm:text-lg font-extrabold text-[#20223E] flex items-center gap-2">
+                <ImageIcon className="w-5 h-5 text-[#E98A32]" />
+                <span>Homepage Three-Slide Poster Illustrations</span>
+              </h3>
+              <p className="text-xs text-slate-500 mt-1">
+                Upload, replace, or remove the right-side illustration for each homepage poster slide. If none is set, the built-in poster illustration is shown.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => handleSaveSettings()}
+              disabled={isSaving || !hasUnsavedChanges}
+              className="px-4 py-2 rounded-xl bg-[#91BD32] hover:bg-[#80a82b] disabled:opacity-50 text-[#20223E] font-bold text-xs flex items-center gap-1.5 cursor-pointer"
+            >
+              <Save className="w-4 h-4" />
+              <span>{isSaving ? 'Saving...' : 'Save Changes'}</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {(
+              [
+                { key: 'hero_slide_1_image', title: 'Slide 1 – Organization Intro', subtitle: 'நம் மண், நம் மக்கள், நம் பொறுப்பு!' },
+                { key: 'hero_slide_2_image', title: 'Slide 2 – Public Grievances', subtitle: 'உங்கள் குறைகள் – எங்கள் கவனம்!' },
+                { key: 'hero_slide_3_image', title: 'Slide 3 – New Membership', subtitle: 'மாற்றத்தின் பயணத்தில் இணையுங்கள்!' },
+              ] as const
+            ).map((slide) => {
+              const currentUrl = settings[slide.key];
+              return (
+                <div key={slide.key} className="rounded-xl border border-slate-200 p-4 flex flex-col justify-between space-y-3 bg-slate-50/60">
+                  <div>
+                    <h4 className="text-sm font-bold text-[#20223E]">{slide.title}</h4>
+                    <p className="text-xs text-slate-500 font-tamil mt-0.5">{slide.subtitle}</p>
+                  </div>
+
+                  <div className="h-40 rounded-lg border border-slate-200 bg-[#20223E] overflow-hidden flex items-center justify-center">
+                    {currentUrl ? (
+                      <img src={currentUrl} alt={slide.title} className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="text-xs text-slate-300 px-3 text-center">Using built-in default poster illustration</span>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <label className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-[#20223E] hover:bg-[#2c2f54] text-white text-xs font-bold cursor-pointer transition-colors">
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>{currentUrl ? 'Replace' : 'Upload'}</span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (!file) return;
+                          const reader = new FileReader();
+                          reader.onload = () => {
+                            if (typeof reader.result === 'string') {
+                              setSettings((prev) => ({ ...prev, [slide.key]: reader.result as string }));
+                            }
+                          };
+                          reader.readAsDataURL(file);
+                        }}
+                      />
+                    </label>
+                    {currentUrl && (
+                      <button
+                        type="button"
+                        onClick={() => setSettings((prev) => ({ ...prev, [slide.key]: undefined }))}
+                        className="px-3 py-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Remove</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {activeSection === 'seo-settings' && (
         <div className="space-y-6">
           <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-6">
