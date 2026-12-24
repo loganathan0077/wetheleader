@@ -152,41 +152,8 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
 
             {/* Right: Desktop Navigation, Language Switcher & Hamburger Menu */}
             <div className="flex items-center gap-2 sm:gap-3">
-              {/* Quick Navigation (Desktop Only - Hidden on Mobile) */}
+              {/* Quick Navigation (Desktop Only - Register CTA kept in main header) */}
               <nav className="hidden md:flex items-center gap-2.5">
-                <button
-                  onClick={() => onNavigate('about')}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm cursor-pointer bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] ${
-                    currentView === 'about' ? 'ring-2 ring-white/50' : ''
-                  }`}
-                  title={language === 'ta' ? 'எங்களைப் பற்றி' : 'About Us'}
-                >
-                  <Info className="w-4 h-4 text-white flex-shrink-0" />
-                  <span>{language === 'ta' ? 'எங்களைப் பற்றி' : 'About Us'}</span>
-                </button>
-
-                <button
-                  onClick={() => onNavigate('nirvagigal')}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm cursor-pointer bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] ${
-                    currentView === 'nirvagigal' ? 'ring-2 ring-white/50' : ''
-                  }`}
-                  title={language === 'ta' ? 'நிர்வாகிகள்' : 'Leaders'}
-                >
-                  <User className="w-4 h-4 text-white flex-shrink-0" />
-                  <span>{language === 'ta' ? 'நிர்வாகிகள்' : 'Leaders'}</span>
-                </button>
-
-                <button
-                  onClick={() => onNavigate('complaints')}
-                  className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm cursor-pointer bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] ${
-                    currentView === 'complaints' || currentView === 'complaints/track' ? 'ring-2 ring-white/50' : ''
-                  }`}
-                  title={language === 'ta' ? 'மக்கள் குறைகள்' : 'Public Grievances'}
-                >
-                  <Megaphone className="w-4 h-4 text-white flex-shrink-0" />
-                  <span>{language === 'ta' ? 'மக்கள் குறைகள்' : 'Public Grievances'}</span>
-                </button>
-
                 <button
                   onClick={() => onNavigate('register')}
                   className={`px-3.5 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 whitespace-nowrap shadow-sm cursor-pointer bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] ${
@@ -221,6 +188,74 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
 
           </div>
         </div>
+
+        {/* Secondary Slim Navigation Strip (Desktop) */}
+        <nav
+          aria-label="Secondary Navigation"
+          className="hidden md:block bg-[#f4f8ec] border-t border-white/10 border-b border-[#91BD32]/30 text-[#20223E]"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-center gap-1 py-1.5 text-sm font-bold">
+              <button
+                type="button"
+                onClick={() => onNavigate('about')}
+                className={`px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                  currentView === 'about'
+                    ? 'bg-[#91BD32] text-[#20223E] shadow-xs'
+                    : 'text-[#20223E] hover:bg-[#91BD32]/20'
+                }`}
+              >
+                <Info className="w-4 h-4 flex-shrink-0" />
+                <span>{language === 'ta' ? 'எங்களைப் பற்றி' : 'About Us'}</span>
+              </button>
+
+              <span className="text-slate-300 select-none">|</span>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('nirvagigal')}
+                className={`px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                  currentView === 'nirvagigal'
+                    ? 'bg-[#91BD32] text-[#20223E] shadow-xs'
+                    : 'text-[#20223E] hover:bg-[#91BD32]/20'
+                }`}
+              >
+                <User className="w-4 h-4 flex-shrink-0" />
+                <span>{language === 'ta' ? 'நிர்வாகிகள்' : 'Leaders'}</span>
+              </button>
+
+              <span className="text-slate-300 select-none">|</span>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('complaints')}
+                className={`px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                  currentView === 'complaints' || currentView === 'complaints/track'
+                    ? 'bg-[#91BD32] text-[#20223E] shadow-xs'
+                    : 'text-[#20223E] hover:bg-[#91BD32]/20'
+                }`}
+              >
+                <Megaphone className="w-4 h-4 flex-shrink-0" />
+                <span>{language === 'ta' ? 'மக்கள் குறைகள்' : 'Public Grievances'}</span>
+              </button>
+
+              <span className="text-slate-300 select-none">|</span>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('about-kinathukadavu')}
+                className={`px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                  currentView === 'about-kinathukadavu'
+                    ? 'bg-[#91BD32] text-[#20223E] shadow-xs'
+                    : 'text-[#20223E] hover:bg-[#91BD32]/20'
+                }`}
+              >
+                <MapPin className="w-4 h-4 flex-shrink-0" />
+                <span>{language === 'ta' ? 'நமது கிணத்துக்கடவு' : 'About Kinathukadavu'}</span>
+              </button>
+            </div>
+          </div>
+        </nav>
       </header>
 
       {/* Slide-out Backdrop Overlay */}
