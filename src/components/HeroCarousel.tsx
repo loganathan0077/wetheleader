@@ -145,38 +145,14 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                 : 'opacity-0 pointer-events-none absolute inset-0 z-0'
             }`}
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-7 flex flex-col justify-center space-y-4 sm:space-y-5 text-left">
-                <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-                  <div className="bg-white p-1.5 sm:p-2 rounded-xl border border-slate-200 shadow-xs inline-block">
-                    <img
-                      src="/logo.svg"
-                      alt="WE THE LEADERS"
-                      className="h-8 sm:h-11 w-auto object-contain max-w-[120px] sm:max-w-[160px]"
-                      onError={(e) => {
-                        const target = e.currentTarget;
-                        if (!target.src.includes('we-the-leader-logo.jpg')) {
-                          target.src = '/we-the-leader-logo.jpg';
-                        }
-                      }}
-                    />
-                  </div>
-                  <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                    <span className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full bg-[#91BD32] text-[#20223E] text-[11px] sm:text-xs font-black tracking-wider uppercase shadow-xs">
-                      <Sparkles className="w-3 h-3 flex-shrink-0" />
-                      <span>{t('tagline')}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full bg-[#20223E] text-white text-[11px] sm:text-xs font-extrabold tracking-wider uppercase shadow-xs">
-                      <MapPin className="w-3 h-3 text-[#E98A32] flex-shrink-0" />
-                      <span>KINATHUKADAVU | COIMBATORE</span>
-                    </span>
-                  </div>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center">
+              <div className="lg:col-span-7 flex flex-col justify-start space-y-4 sm:space-y-5 text-left">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#91BD32]/20 border border-[#91BD32]/50 text-[#20223E] text-xs font-black tracking-wider uppercase w-fit font-tamil">
+                  <Sparkles className="w-3.5 h-3.5 text-[#91BD32] flex-shrink-0" />
+                  <span>வீ த லீடர்ஸ் – கிணத்துக்கடவு</span>
                 </div>
 
                 <div>
-                  <span className="text-xs sm:text-sm font-black text-[#91BD32] tracking-wider uppercase block mb-1 font-tamil">
-                    வீ த லீடர்ஸ் – கிணத்துக்கடவு
-                  </span>
                   <h1 className="hero-title font-black text-[#20223E] font-tamil tracking-tight text-left">
                     நம் மண், நம் மக்கள், நம் பொறுப்பு!
                   </h1>
@@ -281,8 +257,8 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                 : 'opacity-0 pointer-events-none absolute inset-0 z-0'
             }`}
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-7 flex flex-col justify-center space-y-5 text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center">
+              <div className="lg:col-span-7 flex flex-col justify-start space-y-4 sm:space-y-5 text-left">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-[#E98A32]/40 text-[#E98A32] text-xs font-black tracking-wider uppercase w-fit">
                   <Megaphone className="w-3.5 h-3.5" />
                   <span>மக்கள் குறைகள் &bull; PUBLIC GRIEVANCES</span>
@@ -363,8 +339,8 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
                 : 'opacity-0 pointer-events-none absolute inset-0 z-0'
             }`}
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div className="lg:col-span-7 flex flex-col justify-center space-y-5 text-left">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center">
+              <div className="lg:col-span-7 flex flex-col justify-start space-y-4 sm:space-y-5 text-left">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-[#2878B9]/30 text-[#2878B9] text-xs font-black tracking-wider uppercase w-fit">
                   <UserPlus className="w-3.5 h-3.5" />
                   <span>புதிய உறுப்பினர் சேர்க்கை &bull; MEMBERSHIP</span>
