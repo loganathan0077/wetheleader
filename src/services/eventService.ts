@@ -115,11 +115,32 @@ export async function uploadEventImageToR2(
   return publicUrl;
 }
 
+const R2_PUBLIC_BASE_URL = 'https://wetheleader-leadership-media.shermonindustry.workers.dev';
+
+export function resolveActivityImageUrl(imagePath?: string | null): string | null {
+  if (!imagePath) return null;
+  const trimmed = imagePath.trim();
+  if (!trimmed) return null;
+
+  if (trimmed.startsWith('r2:')) {
+    const key = trimmed.slice(3).replace(/^\/+/, '');
+    if (!key) return null;
+    return `${R2_PUBLIC_BASE_URL.replace(/\/+$/, '')}/${key}`;
+  }
+
+  if (trimmed.startsWith('https://') || trimmed.startsWith('http://')) {
+    return trimmed;
+  }
+
+  if (trimmed.startsWith('/')) {
+    return trimmed;
+  }
+
+  return `${R2_PUBLIC_BASE_URL.replace(/\/+$/, '')}/${trimmed.replace(/^\/+/, '')}`;
+}
+
 function mapActivityRowToEventRecord(row: any): EventRecord {
-  const rawImage: string = row.image_path || '';
-  const coverImageUrl = rawImage.startsWith('r2:')
-    ? `https://wetheleader-leadership-media.shermonindustry.workers.dev/${rawImage.slice(3)}`
-    : rawImage || undefined;
+  const coverImageUrl = resolveActivityImageUrl(row.image_path) || undefined;
 
   return {
     id: row.id,

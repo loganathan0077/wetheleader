@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Calendar, Plus, Trash2, Edit3, X, Upload, AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
+import { resolveActivityImageUrl } from '../../services/eventService';
 
 interface SocialLinkItem {
   label: string;
@@ -96,7 +97,7 @@ export const EventManagement: React.FC = () => {
       is_published: ev.is_published,
     });
     setPhotoFile(null);
-    setPhotoPreview(ev.image_path && !ev.image_path.startsWith('r2:') ? ev.image_path : '');
+    setPhotoPreview(resolveActivityImageUrl(ev.image_path) || '');
     setError(null);
     setShowModal(true);
   };

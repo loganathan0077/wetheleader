@@ -7,8 +7,12 @@ export default {
     const url = new URL(request.url);
     const key = decodeURIComponent(url.pathname.replace(/^\/+/, ''));
 
-    // Strictly allow ONLY the leadership/ prefix; block complaints/ and everything else
-    if (!key || !key.startsWith('leadership/') || key.includes('..')) {
+    // Strictly allow ONLY public leadership/ and activities/ prefixes; block complaints/ and everything else
+    if (
+      !key ||
+      (!key.startsWith('leadership/') && !key.startsWith('activities/')) ||
+      key.includes('..')
+    ) {
       return new Response('Forbidden', { status: 403 });
     }
 
