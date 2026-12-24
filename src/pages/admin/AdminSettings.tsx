@@ -1383,6 +1383,77 @@ ON CONFLICT (key) DO NOTHING;
               </ul>
             </div>
 
+            {/* Hero Carousel Slide Images */}
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-4">
+              <div>
+                <h4 className="text-xs font-black text-[#20223E] uppercase tracking-wider">
+                  Homepage Hero Carousel Images (3 Slides)
+                </h4>
+                <p className="text-[11px] text-slate-500 mt-0.5">
+                  Upload or paste an image URL for each slide&apos;s right-side visual. Leave blank to show the default SVG illustration.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {([
+                  { key: 'hero_slide_1_image' as const, label: 'Slide 1 (Main Hero)' },
+                  { key: 'hero_slide_2_image' as const, label: 'Slide 2 (மக்கள் குறைகள்)' },
+                  { key: 'hero_slide_3_image' as const, label: 'Slide 3 (உறுப்பினர் சேர்க்கை)' },
+                ]).map((item) => {
+                  const val = settings[item.key] || '';
+                  return (
+                    <div key={item.key} className="p-3 rounded-xl bg-white border border-slate-200 space-y-2">
+                      <label className="block text-xs font-bold text-[#20223E]">{item.label}</label>
+                      {val && (
+                        <img
+                          src={val}
+                          alt={item.label}
+                          className="w-full h-28 object-cover rounded-lg border border-slate-200"
+                        />
+                      )}
+                      <input
+                        type="text"
+                        value={val}
+                        onChange={e => handleTextChange(item.key, e.target.value)}
+                        placeholder="https://... or upload below"
+                        className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs text-[#20223E]"
+                      />
+                      <div className="flex items-center justify-between gap-2">
+                        <label className="px-2.5 py-1.5 rounded-lg bg-[#20223E] text-white text-[11px] font-bold cursor-pointer hover:bg-[#2c2f54]">
+                          Upload Image
+                          <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            className="hidden"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              e.target.value = '';
+                              if (!file) return;
+                              const reader = new FileReader();
+                              reader.onload = () => {
+                                if (typeof reader.result === 'string') {
+                                  handleTextChange(item.key, reader.result);
+                                }
+                              };
+                              reader.readAsDataURL(file);
+                            }}
+                          />
+                        </label>
+                        {val && (
+                          <button
+                            type="button"
+                            onClick={() => handleTextChange(item.key, '')}
+                            className="text-[11px] font-bold text-red-600 hover:underline cursor-pointer"
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
           </div>
         </div>
       )}

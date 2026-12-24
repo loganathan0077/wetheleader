@@ -160,6 +160,32 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             Official Membership Registration System
           </span>
         </div>
+
+        <div className="mt-2.5 pt-2.5 border-t border-slate-800/70 text-center text-[11px] text-slate-400 flex flex-col sm:flex-row items-center justify-center gap-x-2 gap-y-0.5">
+          <span>
+            Website Designed &amp; Maintained by{' '}
+            <a
+              href="https://shermonindustries.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#91BD32] hover:underline"
+            >
+              SHERMON INDUSTRIES
+            </a>
+          </span>
+          <span className="hidden sm:inline text-slate-600">&bull;</span>
+          <span>Kinathukadavu, Coimbatore</span>
+          <span className="hidden sm:inline text-slate-600">&bull;</span>
+          <span>
+            Contact:{' '}
+            <a
+              href="tel:+917530009596"
+              className="text-slate-300 hover:text-[#91BD32] transition-colors"
+            >
+              +91 75300 09596
+            </a>
+          </span>
+        </div>
       </div>
     </footer>
   );
