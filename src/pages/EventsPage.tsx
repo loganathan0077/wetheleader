@@ -23,21 +23,23 @@ export const EventsPage: React.FC = () => {
 
   useEffect(() => {
     let mounted = true;
-    if (isSupabaseConfigured && supabase) {
-      supabase
-        .from('wtl_events')
-        .select('*')
-        .eq('is_published', true)
-        .order('event_date', { ascending: false })
-        .then(({ data }) => {
+    const loadEvents = async () => {
+      if (isSupabaseConfigured && supabase) {
+        try {
+          const { data } = await supabase
+            .from('wtl_events')
+            .select('*')
+            .eq('is_published', true)
+            .order('event_date', { ascending: false });
           if (mounted && data) setEvents(data as EventItem[]);
-        })
-        .finally(() => {
+        } finally {
           if (mounted) setLoading(false);
-        });
-    } else {
-      setLoading(false);
-    }
+        }
+      } else {
+        setLoading(false);
+      }
+    };
+    loadEvents();
     return () => {
       mounted = false;
     };
