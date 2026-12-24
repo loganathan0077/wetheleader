@@ -19,6 +19,7 @@ interface ActivityItem {
   description_english: string | null;
   image_path: string | null;
   activity_date: string | null;
+  location?: string | null;
   social_links?: SocialLinkItem[] | null;
   is_published: boolean;
   created_at?: string;
@@ -33,6 +34,7 @@ const EMPTY_FORM = {
   description_tamil: '',
   description_english: '',
   activity_date: '',
+  location: '',
   image_path: '',
   social_links: [] as SocialLinkItem[],
   is_published: true,
@@ -92,6 +94,7 @@ export const EventManagement: React.FC = () => {
       description_tamil: ev.description_tamil || '',
       description_english: ev.description_english || '',
       activity_date: ev.activity_date ? ev.activity_date.slice(0, 10) : '',
+      location: ev.location || '',
       image_path: ev.image_path || '',
       social_links: Array.isArray(ev.social_links) ? ev.social_links : [],
       is_published: ev.is_published,
@@ -207,6 +210,7 @@ export const EventManagement: React.FC = () => {
       };
       if (form.subtitle_tamil.trim()) payload.subtitle_tamil = form.subtitle_tamil.trim();
       if (form.subtitle_english.trim()) payload.subtitle_english = form.subtitle_english.trim();
+      if (form.location.trim()) payload.location = form.location.trim();
       const validLinks = form.social_links.filter((l) => l.label.trim() && l.url.trim());
       if (validLinks.length > 0) payload.social_links = validLinks;
 
@@ -398,6 +402,13 @@ export const EventManagement: React.FC = () => {
               onChange={(e) => setForm({ ...form, activity_date: e.target.value })}
               className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
             />
+            <input
+              type="text"
+              placeholder="Event Location (e.g. கிணத்துக்கடவு / Kinathukadavu)"
+              value={form.location}
+              onChange={(e) => setForm({ ...form, location: e.target.value })}
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+            />
             <textarea
               placeholder="Description (Tamil)"
               rows={2}
@@ -419,7 +430,10 @@ export const EventManagement: React.FC = () => {
                 <img
                   src={photoPreview}
                   alt="Preview"
-                  className="w-full h-36 object-cover rounded-xl border border-slate-200"
+                  className="w-full h-36 object-cover rounded-xl border border-slate-200 bg-white"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
                 />
               )}
               <div className="flex items-center gap-3">

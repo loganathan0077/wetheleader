@@ -150,7 +150,7 @@ function mapActivityRowToEventRecord(row: any): EventRecord {
     subtitle_en: row.subtitle_english || undefined,
     slug: row.id,
     event_date: row.activity_date || row.created_at || '',
-    location: 'Kinathukadavu',
+    location: row.location || '',
     description_ta: row.description_tamil || undefined,
     description_en: row.description_english || undefined,
     cover_image_url: coverImageUrl,
