@@ -161,7 +161,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
                   }`}
                 >
                   <UserPlus className="w-4 h-4 text-white flex-shrink-0" />
-                  <span>{language === 'ta' ? 'பதிவு செய்க' : 'Register'}</span>
+                  <span>{language === 'ta' ? 'உறுப்பினராக இணைய' : 'Join as a Member'}</span>
                 </button>
               </nav>
 
