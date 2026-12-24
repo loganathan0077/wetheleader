@@ -11,6 +11,7 @@ import { DownloadIdCardPage } from './pages/DownloadIdCardPage';
 import { AboutUsPage } from './pages/AboutUsPage';
 import { AboutKinathukadavu } from './pages/AboutKinathukadavu';
 import { NirvagigalPage } from './pages/NirvagigalPage';
+import { EventsPage } from './pages/EventsPage';
 import { ComplaintsPage } from './pages/ComplaintsPage';
 import { ComplaintTrackPage } from './pages/ComplaintTrackPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
@@ -112,6 +113,8 @@ export const AppContent: React.FC = () => {
 
       if (pathname === '/nirvagigal' || view === 'nirvagigal' || hash === '#nirvagigal') {
         setCurrentView('nirvagigal');
+      } else if (pathname === '/events' || pathname.startsWith('/events/') || view === 'events' || hash === '#events') {
+        setCurrentView('events');
       } else if (pathname === '/about-kinathukadavu' || view === 'about-kinathukadavu' || hash === '#about-kinathukadavu') {
         setCurrentView('about-kinathukadavu');
       } else if (pathname === '/about' || view === 'about' || hash === '#about' || hash === '#about-us') {
@@ -467,6 +470,7 @@ export const AppContent: React.FC = () => {
         )}
 
         {currentView === 'nirvagigal' && <NirvagigalPage />}
+        {currentView === 'events' && <EventsPage />}
         {currentView === 'about-kinathukadavu' && (
           <AboutKinathukadavu
             onNavigate={(view) => {

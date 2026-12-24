@@ -20,7 +20,8 @@ import {
   MessageCircle,
   Phone,
   User,
-  Megaphone
+  Megaphone,
+  Calendar
 } from 'lucide-react';
 
 interface HomePageProps {
@@ -94,6 +95,88 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
         onRegisterClick={onRegisterClick}
         onComplaintsClick={onComplaintsClick}
       />
+
+      {/* =========================================================================
+          1B. SIX COMMUNITY FOCUS AREAS
+         ========================================================================= */}
+      <section className="bg-white border-b border-slate-200 py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-4">
+            {[
+              { title: 'கிணத்துக்கடவு வளர்ச்சி', icon: MapPin, color: 'text-[#91BD32]', bg: 'bg-[#91BD32]/15' },
+              { title: 'அடிப்படை வசதிகள்', icon: Building2, color: 'text-[#2878B9]', bg: 'bg-blue-50' },
+              { title: 'இளைஞர் முன்னேற்றம்', icon: Users, color: 'text-[#20223E]', bg: 'bg-slate-100' },
+              { title: 'கல்வி மற்றும் மாணவர் நலன்', icon: GraduationCap, color: 'text-[#E98A32]', bg: 'bg-orange-50' },
+              { title: 'மக்கள் நலப் பணிகள்', icon: HeartHandshake, color: 'text-[#2878B9]', bg: 'bg-blue-50' },
+              { title: 'சுற்றுச்சூழல் பாதுகாப்பு', icon: Sprout, color: 'text-[#91BD32]', bg: 'bg-[#91BD32]/15' },
+            ].map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={idx}
+                  className="bg-white rounded-xl p-4 border border-slate-200 hover:border-[#91BD32] hover:shadow-sm transition-all flex flex-col items-center text-center gap-2.5"
+                >
+                  <div className={`w-10 h-10 rounded-lg ${item.bg} flex items-center justify-center`}>
+                    <Icon className={`w-5 h-5 ${item.color}`} />
+                  </div>
+                  <h3 className="text-xs sm:text-sm font-extrabold text-[#20223E] font-tamil leading-snug">
+                    {item.title}
+                  </h3>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          1C. KINATHUKADAVU DEVELOPMENT PARTICIPATION & PRIORITIES
+         ========================================================================= */}
+      <section className="bg-[#F5F7FA] border-b border-slate-200 py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto space-y-12">
+          {/* Introduction: நமது கிணத்துக்கடவு – நமது பொறுப்பு */}
+          <div className="bg-white rounded-2xl p-6 sm:p-8 lg:p-10 border border-slate-200 shadow-xs space-y-4">
+            <span className="inline-block text-xs font-black tracking-wider uppercase text-[#91BD32]">
+              WE THE LEADERS
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-[#20223E] font-tamil leading-snug">
+              நமது கிணத்துக்கடவு – நமது பொறுப்பு
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 font-tamil leading-relaxed max-w-4xl">
+              நமது ஊர் மற்றும் கிராமங்களின் வளர்ச்சி என்பது அனைவரின் பங்களிப்பிலும் உருவாகும் ஒரு கூட்டு முயற்சி. மக்களின் தேவைகளை அறிந்து, அடிப்படை வசதிகளை மேம்படுத்தி, இளைஞர்களின் ஆக்கப்பூர்வமான பங்களிப்புடன் சிறந்த கிணத்துக்கடவை உருவாக்குவதே நமது நோக்கம்.
+            </p>
+            <div>
+              <a
+                href="/about-kinathukadavu"
+                className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#20223E] hover:text-[#91BD32] transition-colors font-tamil"
+              >
+                <span>மேலும் அறிய</span>
+                <ArrowRight className="w-4 h-4 text-[#91BD32]" />
+              </a>
+            </div>
+          </div>
+
+          {/* People's Participation Section */}
+          <div className="rounded-2xl bg-[#20223E] text-white p-6 sm:p-8 lg:p-10 border-2 border-[#91BD32]/60 shadow-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <h2 className="text-xl sm:text-2xl font-black text-white font-tamil">
+                உங்கள் ஊர். உங்கள் குரல். உங்கள் பங்களிப்பு.
+              </h2>
+              <p className="text-sm sm:text-base text-white/85 font-tamil leading-relaxed">
+                உங்கள் பகுதி மற்றும் கிராமங்களில் உள்ள பொதுத் தேவைகள், அடிப்படை வசதிகள் மேம்பாடு மற்றும் மக்கள் நலன் சார்ந்த கோரிக்கைகளை எங்களிடம் பதிவு செய்யுங்கள்.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={onComplaintsClick}
+              className="w-full lg:w-auto px-6 py-3.5 rounded-xl bg-[#91BD32] hover:bg-[#80a82b] text-[#20223E] font-black text-sm sm:text-base font-tamil flex items-center justify-center gap-2 shadow-md transition-colors cursor-pointer whitespace-nowrap"
+            >
+              <span>உங்கள் கோரிக்கையைப் பதிவு செய்யுங்கள்</span>
+              <ArrowRight className="w-4 h-4 flex-shrink-0" />
+            </button>
+          </div>
+        </div>
+      </section>
 
       {/* =========================================================================
           2. OUR FOCUS AREAS / CORE MISSION (Replaces duplicate poster display)
@@ -372,71 +455,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onRegisterClick, onDownloadI
       {/* =========================================================================
           5A. PUBLIC GRIEVANCES / COMPLAINTS QUICK-ACCESS SECTION
          ========================================================================= */}
-      {onComplaintsClick && (
-        <section className="py-10 sm:py-14 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto w-full">
-          <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border-2 border-[#E98A32]/40 flex flex-col md:flex-row items-center gap-6 md:gap-10">
-            {/* Illustration: Citizen reporting civic issue on smartphone */}
-            <div className="w-40 h-40 sm:w-48 sm:h-48 flex-shrink-0 rounded-2xl bg-gradient-to-br from-orange-50 via-amber-50/60 to-blue-50 border border-[#E98A32]/20 flex items-center justify-center p-4">
-              <svg viewBox="0 0 180 180" className="w-full h-full" aria-hidden="true">
-                {/* Background civic circle */}
-                <circle cx="90" cy="90" r="76" fill="#FFF7ED" stroke="#FDBA74" strokeWidth="2" />
-                {/* Smartphone frame */}
-                <rect x="54" y="28" width="72" height="124" rx="14" fill="#20223E" />
-                <rect x="60" y="38" width="60" height="104" rx="8" fill="#FFFFFF" />
-                <rect x="78" y="32" width="24" height="3" rx="1.5" fill="#64748B" />
-                {/* Report header inside phone */}
-                <rect x="66" y="45" width="48" height="14" rx="4" fill="#E98A32" />
-                <circle cx="74" cy="52" r="3" fill="#FFFFFF" />
-                <rect x="80" y="50" width="26" height="4" rx="2" fill="#FFFFFF" />
-                {/* Issue lines inside phone */}
-                <rect x="66" y="66" width="48" height="22" rx="4" fill="#F1F5F9" stroke="#CBD5E1" strokeWidth="1" />
-                <rect x="71" y="72" width="28" height="4" rx="2" fill="#20223E" />
-                <rect x="71" y="79" width="36" height="3" rx="1.5" fill="#64748B" />
-                {/* Green check / submit bar */}
-                <rect x="66" y="95" width="48" height="16" rx="5" fill="#91BD32" />
-                <path d="M84 103l3 3 6-6" fill="none" stroke="#20223E" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                {/* Megaphone badge */}
-                <circle cx="132" cy="52" r="18" fill="#2878B9" stroke="#FFFFFF" strokeWidth="3" />
-                <path d="M125 54v-4l10-4v12l-10-4zm12-2h3" fill="none" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                {/* Community support badge */}
-                <circle cx="46" cy="126" r="16" fill="#91BD32" stroke="#FFFFFF" strokeWidth="3" />
-                <circle cx="46" cy="122" r="3.5" fill="#20223E" />
-                <path d="M39 132c0-3.5 3-5.5 7-5.5s7 2 7 5.5" fill="none" stroke="#20223E" strokeWidth="2" strokeLinecap="round" />
-              </svg>
-            </div>
-
-            {/* Content & CTA */}
-            <div className="flex-1 text-center md:text-left space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 text-[#E98A32] border border-orange-200 text-[11px] font-black tracking-wider uppercase font-tamil">
-                <Megaphone className="w-3.5 h-3.5" />
-                <span>{isTamil ? 'மக்கள் குறைதீர்ப்பு மையம்' : 'PUBLIC GRIEVANCE PORTAL'}</span>
-              </div>
-
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#20223E] font-tamil leading-snug">
-                {isTamil ? 'உங்கள் பகுதி வளர்ச்சிக்காக உங்கள் கருத்துகளைப் பகிருங்கள்!' : 'Share Your Ideas for the Development of Your Community!'}
-              </h2>
-
-              <p className="text-xs sm:text-sm text-slate-600 font-tamil leading-relaxed max-w-xl mx-auto md:mx-0">
-                {isTamil
-                  ? 'உங்கள் பகுதி மற்றும் கிராமங்களில் உள்ள பொதுத் தேவைகள், அடிப்படை வசதிகளை மேம்படுத்துவதற்கான கோரிக்கைகள் மற்றும் மக்கள் நலன் சார்ந்த கருத்துகளைப் பதிவு செய்யுங்கள்.'
-                  : 'Share public needs, requests for improving basic facilities in your locality and villages, and suggestions concerning community welfare.'}
-              </p>
-
-              <div className="pt-1">
-                <button
-                  type="button"
-                  onClick={onComplaintsClick}
-                  className="w-full md:w-auto px-6 py-3.5 rounded-xl bg-[#E98A32] hover:bg-[#d87a22] text-white font-black text-sm shadow-md hover:shadow-lg transition-all inline-flex items-center justify-center gap-2 cursor-pointer font-tamil"
-                >
-                  <span>{isTamil ? 'மக்கள் குறைகளைப் பதிவு செய்யுங்கள்' : 'Register Public Grievances'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* =========================================================================
           5B. CONTACT US & WHATSAPP SUPPORT SECTION
          ========================================================================= */}

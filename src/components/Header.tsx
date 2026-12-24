@@ -13,7 +13,8 @@ import {
   Phone,
   FileText,
   MessageCircle,
-  CreditCard
+  CreditCard,
+  Calendar
 } from 'lucide-react';
 import { settingsService, WebsiteSettings, buildWhatsAppUrl, SETTINGS_UPDATED_EVENT } from '../services/settingsService';
 import { SocialIcons } from './SocialIcons';
@@ -253,6 +254,21 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
                 <MapPin className="w-4 h-4 flex-shrink-0" />
                 <span>{language === 'ta' ? 'நமது கிணத்துக்கடவு' : 'About Kinathukadavu'}</span>
               </button>
+
+              <span className="text-slate-300 select-none">|</span>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('events')}
+                className={`px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                  currentView === 'events'
+                    ? 'bg-[#91BD32] text-[#20223E] shadow-xs'
+                    : 'text-[#20223E] hover:bg-[#91BD32]/20'
+                }`}
+              >
+                <Calendar className="w-4 h-4 flex-shrink-0" />
+                <span>{language === 'ta' ? 'நிகழ்வுகள்' : 'Events'}</span>
+              </button>
             </div>
           </div>
         </nav>
@@ -410,6 +426,28 @@ export const Header: React.FC<HeaderProps> = ({ currentView, onNavigate }) => {
               </div>
             </div>
             <ChevronRight className="w-5 h-5 text-emerald-600 flex-shrink-0" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              onNavigate('events');
+              setMenuOpen(false);
+            }}
+            className={`w-full p-3.5 rounded-2xl bg-amber-50/90 hover:bg-amber-100/90 border transition-all flex items-center justify-between gap-3 text-left cursor-pointer ${
+              currentView === 'events' ? 'border-amber-500 ring-2 ring-amber-500/20' : 'border-amber-200/80'
+            }`}
+          >
+            <div className="flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-xl bg-amber-600 text-white flex items-center justify-center flex-shrink-0 shadow-sm">
+                <Calendar className="w-5 h-5" />
+              </div>
+              <div>
+                <div className="font-bold text-slate-900 text-base leading-snug">நிகழ்வுகள்</div>
+                <div className="text-xs font-medium text-amber-800/80">Events</div>
+              </div>
+            </div>
+            <ChevronRight className="w-5 h-5 text-amber-600 flex-shrink-0" />
           </button>
 
           {/* Member Services: Download Member ID Card */}
