@@ -146,7 +146,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             }`}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center">
-              <div className="lg:col-span-7 flex flex-col justify-start space-y-4 sm:space-y-5 text-left">
+              <div className="lg:col-span-7 flex flex-col justify-start space-y-4 sm:space-y-5 text-left pt-10 sm:pt-4 lg:pt-0">
                 <div className="min-h-[32px] flex items-center">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#91BD32]/20 border border-[#91BD32]/50 text-[#20223E] text-xs font-black tracking-wider uppercase w-fit font-tamil">
                     <Sparkles className="w-3.5 h-3.5 text-[#91BD32] flex-shrink-0" />
@@ -259,7 +259,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             }`}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center">
-              <div className="lg:col-span-7 flex flex-col justify-start space-y-4 sm:space-y-5 text-left">
+              <div className="lg:col-span-7 flex flex-col justify-start space-y-4 sm:space-y-5 text-left pt-10 sm:pt-4 lg:pt-0">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-50 border border-[#E98A32]/40 text-[#E98A32] text-xs font-black tracking-wider uppercase w-fit">
                   <Megaphone className="w-3.5 h-3.5" />
                   <span>மக்கள் குறைகள் &bull; PUBLIC GRIEVANCES</span>
@@ -341,7 +341,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             }`}
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:items-center">
-              <div className="lg:col-span-7 flex flex-col justify-start space-y-4 sm:space-y-5 text-left">
+              <div className="lg:col-span-7 flex flex-col justify-start space-y-4 sm:space-y-5 text-left pt-10 sm:pt-4 lg:pt-0">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-[#2878B9]/30 text-[#2878B9] text-xs font-black tracking-wider uppercase w-fit">
                   <UserPlus className="w-3.5 h-3.5" />
                   <span>புதிய உறுப்பினர் சேர்க்கை &bull; MEMBERSHIP</span>
