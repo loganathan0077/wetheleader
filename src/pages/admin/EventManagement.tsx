@@ -3,14 +3,22 @@ import { Calendar, Plus, Trash2, Edit3, X, Upload, AlertCircle, CheckCircle2, Lo
 import { useLanguage } from '../../context/LanguageContext';
 import { supabase, isSupabaseConfigured } from '../../lib/supabase';
 
+interface SocialLinkItem {
+  label: string;
+  url: string;
+}
+
 interface ActivityItem {
   id: string;
   title_tamil: string;
   title_english: string;
+  subtitle_tamil?: string | null;
+  subtitle_english?: string | null;
   description_tamil: string | null;
   description_english: string | null;
   image_path: string | null;
   activity_date: string | null;
+  social_links?: SocialLinkItem[] | null;
   is_published: boolean;
   created_at?: string;
   updated_at?: string;
@@ -19,10 +27,13 @@ interface ActivityItem {
 const EMPTY_FORM = {
   title_tamil: '',
   title_english: '',
+  subtitle_tamil: '',
+  subtitle_english: '',
   description_tamil: '',
   description_english: '',
   activity_date: '',
   image_path: '',
+  social_links: [] as SocialLinkItem[],
   is_published: true,
 };
 
@@ -75,10 +86,13 @@ export const EventManagement: React.FC = () => {
     setForm({
       title_tamil: ev.title_tamil || '',
       title_english: ev.title_english || '',
+      subtitle_tamil: ev.subtitle_tamil || '',
+      subtitle_english: ev.subtitle_english || '',
       description_tamil: ev.description_tamil || '',
       description_english: ev.description_english || '',
       activity_date: ev.activity_date ? ev.activity_date.slice(0, 10) : '',
       image_path: ev.image_path || '',
+      social_links: Array.isArray(ev.social_links) ? ev.social_links : [],
       is_published: ev.is_published,
     });
     setPhotoFile(null);
@@ -181,7 +195,7 @@ export const EventManagement: React.FC = () => {
         }
       }
 
-      const payload = {
+      const payload: Record<string, any> = {
         title_tamil: form.title_tamil.trim() || form.title_english.trim(),
         title_english: form.title_english.trim() || form.title_tamil.trim(),
         description_tamil: form.description_tamil.trim() || null,
@@ -190,6 +204,10 @@ export const EventManagement: React.FC = () => {
         image_path: finalImagePath,
         is_published: form.is_published,
       };
+      if (form.subtitle_tamil.trim()) payload.subtitle_tamil = form.subtitle_tamil.trim();
+      if (form.subtitle_english.trim()) payload.subtitle_english = form.subtitle_english.trim();
+      const validLinks = form.social_links.filter((l) => l.label.trim() && l.url.trim());
+      if (validLinks.length > 0) payload.social_links = validLinks;
 
       const { error: dbErr } = editingId
         ? await supabase.from('activities').update(payload).eq('id', editingId)
@@ -360,6 +378,20 @@ export const EventManagement: React.FC = () => {
               className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
             />
             <input
+              type="text"
+              placeholder="Subtitle (Tamil)"
+              value={form.subtitle_tamil}
+              onChange={(e) => setForm({ ...form, subtitle_tamil: e.target.value })}
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+            />
+            <input
+              type="text"
+              placeholder="Subtitle (English)"
+              value={form.subtitle_english}
+              onChange={(e) => setForm({ ...form, subtitle_english: e.target.value })}
+              className="w-full px-3 py-2 rounded-xl border border-slate-200 text-sm"
+            />
+            <input
               type="date"
               value={form.activity_date}
               onChange={(e) => setForm({ ...form, activity_date: e.target.value })}
@@ -410,6 +442,62 @@ export const EventManagement: React.FC = () => {
               {form.image_path && (
                 <p className="text-[11px] font-mono text-slate-500 truncate">{form.image_path}</p>
               )}
+            </div>
+
+            <div className="space-y-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-bold text-[#20223E]">Social Links</label>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setForm({
+                      ...form,
+                      social_links: [...form.social_links, { label: 'Instagram', url: '' }],
+                    })
+                  }
+                  className="text-xs font-bold text-[#2878B9] hover:underline cursor-pointer"
+                >
+                  + Add Link
+                </button>
+              </div>
+              {form.social_links.map((link, idx) => (
+                <div key={idx} className="flex items-center gap-2">
+                  <input
+                    type="text"
+                    placeholder="Platform (e.g. Instagram)"
+                    value={link.label}
+                    onChange={(e) => {
+                      const next = [...form.social_links];
+                      next[idx] = { ...next[idx], label: e.target.value };
+                      setForm({ ...form, social_links: next });
+                    }}
+                    className="w-1/3 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white"
+                  />
+                  <input
+                    type="url"
+                    placeholder="https://..."
+                    value={link.url}
+                    onChange={(e) => {
+                      const next = [...form.social_links];
+                      next[idx] = { ...next[idx], url: e.target.value };
+                      setForm({ ...form, social_links: next });
+                    }}
+                    className="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setForm({
+                        ...form,
+                        social_links: form.social_links.filter((_, i) => i !== idx),
+                      })
+                    }
+                    className="text-xs font-bold text-red-600 hover:underline cursor-pointer"
+                  >
+                    Remove
+                  </button>
+                </div>
+              ))}
             </div>
 
             <label className="flex items-center gap-2 text-xs font-bold text-[#20223E] cursor-pointer">

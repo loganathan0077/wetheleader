@@ -115,40 +115,69 @@ export async function uploadEventImageToR2(
   return publicUrl;
 }
 
+function mapActivityRowToEventRecord(row: any): EventRecord {
+  const rawImage: string = row.image_path || '';
+  const coverImageUrl = rawImage.startsWith('r2:')
+    ? `https://wetheleader-leadership-media.shermonindustry.workers.dev/${rawImage.slice(3)}`
+    : rawImage || undefined;
+
+  return {
+    id: row.id,
+    title_ta: row.title_tamil || '',
+    title_en: row.title_english || '',
+    subtitle_ta: row.subtitle_tamil || undefined,
+    subtitle_en: row.subtitle_english || undefined,
+    slug: row.id,
+    event_date: row.activity_date || row.created_at || '',
+    location: 'Kinathukadavu',
+    description_ta: row.description_tamil || undefined,
+    description_en: row.description_english || undefined,
+    cover_image_url: coverImageUrl,
+    social_links: Array.isArray(row.social_links) ? row.social_links : [],
+    is_published: Boolean(row.is_published),
+    created_at: row.created_at,
+    updated_at: row.updated_at,
+  };
+}
+
 export async function fetchAllEvents(): Promise<EventRecord[]> {
   if (!isSupabaseConfigured || !supabase) return [];
-  const { data } = await supabase
-    .from('wtl_events')
+  const { data, error } = await supabase
+    .from('activities')
     .select('*')
-    .order('event_date', { ascending: false });
-  return (data as EventRecord[]) || [];
+    .order('activity_date', { ascending: false, nullsFirst: false });
+  if (error) {
+    console.error('fetchAllEvents error:', error.message);
+    return [];
+  }
+  return (data || []).map(mapActivityRowToEventRecord);
 }
 
 export async function fetchPublishedEvents(): Promise<EventRecord[]> {
   if (!isSupabaseConfigured || !supabase) return [];
-  const { data } = await supabase
-    .from('wtl_events')
+  const { data, error } = await supabase
+    .from('activities')
     .select('*')
     .eq('is_published', true)
-    .order('event_date', { ascending: false });
-  return (data as EventRecord[]) || [];
+    .order('activity_date', { ascending: false, nullsFirst: false });
+  if (error) {
+    console.error('fetchPublishedEvents error:', error.message);
+    return [];
+  }
+  return (data || []).map(mapActivityRowToEventRecord);
 }
 
 export async function fetchEventBySlugOrId(slugOrId: string): Promise<EventRecord | null> {
   if (!isSupabaseConfigured || !supabase) return null;
-  const { data: bySlug } = await supabase
-    .from('wtl_events')
-    .select('*')
-    .eq('slug', slugOrId)
-    .eq('is_published', true)
-    .maybeSingle();
-  if (bySlug) return bySlug as EventRecord;
-
-  const { data: byId } = await supabase
-    .from('wtl_events')
+  const { data, error } = await supabase
+    .from('activities')
     .select('*')
     .eq('id', slugOrId)
     .eq('is_published', true)
     .maybeSingle();
-  return (byId as EventRecord) || null;
+  if (error) {
+    console.error('fetchEventBySlugOrId error:', error.message);
+    return null;
+  }
+  return data ? mapActivityRowToEventRecord(data) : null;
 }
