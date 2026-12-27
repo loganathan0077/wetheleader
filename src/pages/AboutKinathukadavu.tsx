@@ -15,81 +15,13 @@ import {
   ChevronUp,
   ArrowRight,
   Globe,
-  ShieldCheck,
-  Camera
+  ShieldCheck
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 interface AboutKinathukadavuProps {
   onNavigate: (view: string) => void;
 }
-
-interface GalleryItem {
-  src: string;
-  altTa: string;
-  altEn: string;
-  captionTa: string;
-  captionEn: string;
-}
-
-const GALLERY_ITEMS: GalleryItem[] = [
-  {
-    src: '/images/kinathukadavu/hero-kinathukadavu.jpg',
-    altTa: 'கிணத்துக்கடவு நகர மற்றும் கிராமப்புற பசுமைத் தோற்றம் – WE THE LEADERS',
-    altEn: 'Panoramic view of Kinathukadavu town and surrounding greenery in Coimbatore District',
-    captionTa: 'கிணத்துக்கடவு நகரமும் பசுமைச் சூழலும்',
-    captionEn: 'Kinathukadavu Town & Green Surroundings'
-  },
-  {
-    src: '/images/kinathukadavu/geography-countryside.jpg',
-    altTa: 'கிணத்துக்கடவு சுற்றுவட்டார கிராமப்புற நிலப்பரப்பு மற்றும் மேற்குத் தொடர்ச்சி மலைத் தோற்றம்',
-    altEn: 'Representative rural countryside landscape of southern Coimbatore District',
-    captionTa: 'புவியியல் மற்றும் கிராமப்புற நிலப்பரப்பு',
-    captionEn: 'Geography & Rural Countryside'
-  },
-  {
-    src: '/images/kinathukadavu/agriculture-coconut.jpg',
-    altTa: 'கிணத்துக்கடவு தென்னந்தோப்புகள் மற்றும் விவசாய நிலப்பரப்பு',
-    altEn: 'Coconut groves and agricultural farmlands representative of Kinathukadavu',
-    captionTa: 'தென்னை விவசாயம் மற்றும் வேளாண்மை',
-    captionEn: 'Coconut Cultivation & Agriculture'
-  },
-  {
-    src: '/images/kinathukadavu/education-school.jpg',
-    altTa: 'கிணத்துக்கடவு பகுதி பள்ளிக்கூடம் மற்றும் கல்விச் சூழல்',
-    altEn: 'Representative school campus and educational environment in rural Tamil Nadu',
-    captionTa: 'கல்வி மற்றும் அறிவு வளர்ச்சி',
-    captionEn: 'Education & Knowledge Development'
-  },
-  {
-    src: '/images/kinathukadavu/infrastructure-roads.jpg',
-    altTa: 'கோயம்புத்தூர் - பொள்ளாச்சி சாலை மற்றும் போக்குவரத்து வசதி',
-    altEn: 'Regional highway road and transportation connectivity in Tamil Nadu countryside',
-    captionTa: 'சாலை மற்றும் போக்குவரத்து கட்டமைப்பு',
-    captionEn: 'Roads & Transportation Infrastructure'
-  },
-  {
-    src: '/images/kinathukadavu/culture-temple.jpg',
-    altTa: 'கொங்கு மண்டலப் பாரம்பரிய கோயில் மற்றும் பண்பாட்டுச் சூழல்',
-    altEn: 'Traditional South Indian temple and cultural heritage in the Kongu region',
-    captionTa: 'பண்பாடு மற்றும் பாரம்பரிய வழிபாட்டுத் தலங்கள்',
-    captionEn: 'Culture & Heritage Landmarks'
-  },
-  {
-    src: '/community-group.jpg',
-    altTa: 'கிணத்துக்கடவு WE THE LEADERS சமூக சேவை மற்றும் மக்கள் பங்கேற்பு',
-    altEn: 'WE THE LEADERS community group and public participation in Kinathukadavu',
-    captionTa: 'மக்கள் பங்கேற்பும் சமூக ஒற்றுமையும்',
-    captionEn: 'Community Life & Public Participation'
-  },
-  {
-    src: '/community-activities.jpg',
-    altTa: 'கிணத்துக்கடவு பசுமைப் பாதுகாப்பு மற்றும் எதிர்கால வளர்ச்சிப் பணிகள்',
-    altEn: 'Environmental conservation and sustainable community development activities',
-    captionTa: 'பசுமைப் பாதுகாப்பு மற்றும் எதிர்கால வளர்ச்சி',
-    captionEn: 'Green Environment & Future Development'
-  }
-];
 
 export const AboutKinathukadavu: React.FC<AboutKinathukadavuProps> = ({ onNavigate }) => {
   const { language, setLanguage } = useLanguage();
@@ -200,7 +132,7 @@ export const AboutKinathukadavu: React.FC<AboutKinathukadavuProps> = ({ onNaviga
       {/* MAIN EDITORIAL CONTENT */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-14">
         {/* 1. INTRODUCTION & 2. GEOGRAPHY */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-6">
             <section className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200/80">
               <div className="flex items-center gap-3 mb-4">
@@ -248,25 +180,15 @@ export const AboutKinathukadavu: React.FC<AboutKinathukadavuProps> = ({ onNaviga
           <div className="lg:col-span-5">
             <div className="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200/80">
               <img
-                src="/images/kinathukadavu/geography-countryside.jpg"
+                src="/images/kinathukadavu/kinathukadavu-railway-station.jpg"
                 alt={
                   isTa
-                    ? 'கிணத்துக்கடவு சுற்றுவட்டார கிராமப்புற நிலப்பரப்பு'
-                    : 'Representative rural countryside landscape of southern Coimbatore District'
+                    ? 'கிணத்துக்கடவு இரயில் நிலையம்'
+                    : 'Kinathukadavu Railway Station'
                 }
                 loading="lazy"
-                className="w-full h-72 sm:h-80 object-cover"
+                className="w-full h-auto object-contain"
               />
-              <div className="p-5">
-                <p className="text-sm font-semibold text-[#162619]">
-                  {isTa ? 'புவியியல் மற்றும் கிராமப்புறச் சூழல்' : 'Geography & Rural Landscape'}
-                </p>
-                <p className="text-xs text-slate-500 mt-1">
-                  {isTa
-                    ? 'தெற்கு கோயம்புத்தூர் மாவட்டத்தின் வளமான வேளாண் நிலப்பரப்பைப் பிரதிபலிக்கும் காட்சி.'
-                    : 'Representative view of the fertile agrarian landscape of southern Coimbatore District.'}
-                </p>
-              </div>
             </div>
           </div>
         </div>
@@ -371,14 +293,14 @@ export const AboutKinathukadavu: React.FC<AboutKinathukadavuProps> = ({ onNaviga
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           <section className="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200/80 flex flex-col">
             <img
-              src="/images/kinathukadavu/education-school.jpg"
+              src="/images/kinathukadavu/education-campus-collage.png"
               alt={
                 isTa
                   ? 'கிணத்துக்கடவு பகுதி பள்ளிக்கூடம் மற்றும் கல்விச் சூழல்'
                   : 'Representative school campus and educational environment in rural Tamil Nadu'
               }
               loading="lazy"
-              className="w-full h-56 object-cover"
+              className="w-full h-auto object-contain"
             />
             <div className="p-6 sm:p-8 flex-1">
               <div className="flex items-center gap-3 mb-3">
@@ -404,7 +326,7 @@ export const AboutKinathukadavu: React.FC<AboutKinathukadavuProps> = ({ onNaviga
                   : 'Coconut groves and agricultural farmlands representative of Kinathukadavu'
               }
               loading="lazy"
-              className="w-full h-56 object-cover"
+              className="w-full h-auto object-contain"
             />
             <div className="p-6 sm:p-8 flex-1">
               <div className="flex items-center gap-3 mb-3">
@@ -424,36 +346,60 @@ export const AboutKinathukadavu: React.FC<AboutKinathukadavuProps> = ({ onNaviga
 
         {/* 8. HEALTHCARE & 9. INFRASTRUCTURE */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <section className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200/80">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-2.5 rounded-xl bg-rose-50 text-rose-700">
-                <HeartPulse className="w-6 h-6" />
+          <section className="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200/80 flex flex-col">
+            <img
+              src="/images/kinathukadavu/healthcare-hospital.jpg"
+              alt={
+                isTa
+                  ? 'கிணத்துக்கடவு அரசு மருத்துவமனை'
+                  : 'Government Hospital in Kinathukadavu'
+              }
+              loading="lazy"
+              className="w-full h-auto object-contain"
+            />
+            <div className="p-6 sm:p-8 flex-1">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2.5 rounded-xl bg-rose-50 text-rose-700">
+                  <HeartPulse className="w-6 h-6" />
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold text-[#162619]">
+                  {isTa ? '8. மருத்துவம் மற்றும் பொது சுகாதாரம்' : '8. Healthcare and Public Health'}
+                </h2>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#162619]">
-                {isTa ? '8. மருத்துவம் மற்றும் பொது சுகாதாரம்' : '8. Healthcare and Public Health'}
-              </h2>
+              <p className="text-slate-700 leading-relaxed">
+                {isTa
+                  ? 'மக்களின் அடிப்படை மருத்துவத் தேவைகளைப் பூர்த்தி செய்ய அரசு ஆரம்ப சுகாதார நிலையங்கள், துணை சுகாதார நிலையங்கள் மற்றும் தனியார் மருத்துவமனைகள் செயல்பட்டு வருகின்றன. தாய்-சேய் நலன், தடுப்பூசித் திட்டங்கள் மற்றும் பொது சுகாதார விழிப்புணர்வு ஆகியவை அரசு சுகாதார அமைப்புகள் மூலம் மேற்கொள்ளப்படுகின்றன. சிறப்பு மருத்துவ சிகிச்சைகளுக்குக் கோயம்புத்தூர் மற்றும் பொள்ளாச்சி மருத்துவமனைகள் பயன்படுகின்றன.'
+                  : 'Public healthcare needs are served by Government Primary Health Centres (PHCs), health sub-centres, and private clinics. Maternal and child healthcare, immunization drives, and public health awareness are delivered through the public health network, with specialized care available in Coimbatore and Pollachi.'}
+              </p>
             </div>
-            <p className="text-slate-700 leading-relaxed">
-              {isTa
-                ? 'மக்களின் அடிப்படை மருத்துவத் தேவைகளைப் பூர்த்தி செய்ய அரசு ஆரம்ப சுகாதார நிலையங்கள், துணை சுகாதார நிலையங்கள் மற்றும் தனியார் மருத்துவமனைகள் செயல்பட்டு வருகின்றன. தாய்-சேய் நலன், தடுப்பூசித் திட்டங்கள் மற்றும் பொது சுகாதார விழிப்புணர்வு ஆகியவை அரசு சுகாதார அமைப்புகள் மூலம் மேற்கொள்ளப்படுகின்றன. சிறப்பு மருத்துவ சிகிச்சைகளுக்குக் கோயம்புத்தூர் மற்றும் பொள்ளாச்சி மருத்துவமனைகள் பயன்படுகின்றன.'
-                : 'Public healthcare needs are served by Government Primary Health Centres (PHCs), health sub-centres, and private clinics. Maternal and child healthcare, immunization drives, and public health awareness are delivered through the public health network, with specialized care available in Coimbatore and Pollachi.'}
-            </p>
           </section>
 
-          <section className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-stone-200/80">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-2.5 rounded-xl bg-sky-50 text-sky-700">
-                <Route className="w-6 h-6" />
+          <section className="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200/80 flex flex-col">
+            <img
+              src="/images/kinathukadavu/transport-bus-stand.jpg"
+              alt={
+                isTa
+                  ? 'கிணத்துக்கடவு பேருந்து நிலையம் மற்றும் போக்குவரத்து'
+                  : 'Kinathukadavu Bus Stand and Transportation'
+              }
+              loading="lazy"
+              className="w-full h-auto object-contain"
+            />
+            <div className="p-6 sm:p-8 flex-1">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-2.5 rounded-xl bg-sky-50 text-sky-700">
+                  <Route className="w-6 h-6" />
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold text-[#162619]">
+                  {isTa ? '9. அடிப்படை வசதிகள் மற்றும் போக்குவரத்து' : '9. Infrastructure and Transportation'}
+                </h2>
               </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#162619]">
-                {isTa ? '9. அடிப்படை வசதிகள் மற்றும் போக்குவரத்து' : '9. Infrastructure and Transportation'}
-              </h2>
+              <p className="text-slate-700 leading-relaxed">
+                {isTa
+                  ? 'கோயம்புத்தூர் - பொள்ளாச்சி முக்கியச் சாலையில் அமைந்திருப்பதால் சிறந்த சாலை மற்றும் பேருந்து போக்குவரத்து வசதியைப் பெற்றுள்ளது. குடிநீர், மின்சாரம், தெருவிளக்குகள், வடிகால், திடக்கழிவு மேலாண்மை மற்றும் டிஜிட்டல் இணைய இணைப்பு ஆகியவை அன்றாட வாழ்க்கைக்கு ஆதாரமாக உள்ளன.'
+                  : 'Located along the Coimbatore–Pollachi corridor, Kinathukadavu benefits from regular road and bus connectivity. Essential civic infrastructure—including drinking water, electricity, drainage, waste management, and digital connectivity—supports daily life.'}
+              </p>
             </div>
-            <p className="text-slate-700 leading-relaxed">
-              {isTa
-                ? 'கோயம்புத்தூர் - பொள்ளாச்சி முக்கியச் சாலையில் அமைந்திருப்பதால் சிறந்த சாலை மற்றும் பேருந்து போக்குவரத்து வசதியைப் பெற்றுள்ளது. குடிநீர், மின்சாரம், தெருவிளக்குகள், வடிகால், திடக்கழிவு மேலாண்மை மற்றும் டிஜிட்டல் இணைய இணைப்பு ஆகியவை அன்றாட வாழ்க்கைக்கு ஆதாரமாக உள்ளன.'
-                : 'Located along the Coimbatore–Pollachi corridor, Kinathukadavu benefits from regular road and bus connectivity. Essential civic infrastructure—including drinking water, electricity, drainage, waste management, and digital connectivity—supports daily life.'}
-            </p>
           </section>
         </div>
 
@@ -468,7 +414,7 @@ export const AboutKinathukadavu: React.FC<AboutKinathukadavuProps> = ({ onNaviga
                   : 'Traditional South Indian temple and cultural heritage in the Kongu region'
               }
               loading="lazy"
-              className="w-full h-56 object-cover"
+              className="w-full h-auto object-contain"
             />
             <div className="p-6 sm:p-8 flex-1">
               <div className="flex items-center gap-3 mb-3">
@@ -487,14 +433,14 @@ export const AboutKinathukadavu: React.FC<AboutKinathukadavuProps> = ({ onNaviga
 
           <section className="bg-white rounded-2xl overflow-hidden shadow-sm border border-stone-200/80 flex flex-col">
             <img
-              src="/community-group.jpg"
+              src="/images/kinathukadavu/youth-women-progress.jpg"
               alt={
                 isTa
-                  ? 'கிணத்துக்கடவு WE THE LEADERS சமூக சேவை மற்றும் மக்கள் பங்கேற்பு'
-                  : 'WE THE LEADERS community group and public participation in Kinathukadavu'
+                  ? 'கிணத்துக்கடவு இளைஞர்கள், பெண்கள் மற்றும் சமூக முன்னேற்றம்'
+                  : 'Youth, women, and social progress in Kinathukadavu'
               }
               loading="lazy"
-              className="w-full h-56 object-cover"
+              className="w-full h-auto object-contain"
             />
             <div className="p-6 sm:p-8 flex-1">
               <div className="flex items-center gap-3 mb-3">
@@ -514,7 +460,7 @@ export const AboutKinathukadavu: React.FC<AboutKinathukadavuProps> = ({ onNaviga
 
         {/* 12. FUTURE DEVELOPMENT & 13. COMMUNITY PARTICIPATION */}
         <section className="bg-stone-100 rounded-3xl p-6 sm:p-10 border border-stone-200">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-6">
               <div>
                 <div className="flex items-center gap-3 mb-3">
@@ -591,36 +537,6 @@ export const AboutKinathukadavu: React.FC<AboutKinathukadavuProps> = ({ onNaviga
                 className="w-full h-72 object-cover rounded-2xl shadow-sm"
               />
             </div>
-          </div>
-        </section>
-
-        {/* PHOTO GALLERY */}
-        <section>
-          <div className="flex items-center gap-3 mb-6">
-            <Camera className="w-6 h-6 text-emerald-800" />
-            <h2 className="text-2xl font-bold text-[#162619]">
-              {isTa ? 'புகைப்படத் தொகுப்பு' : 'Photo Gallery'}
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {GALLERY_ITEMS.map((item, idx) => (
-              <figure
-                key={idx}
-                className="bg-white rounded-xl overflow-hidden shadow-sm border border-stone-200/80 group"
-              >
-                <div className="overflow-hidden h-44">
-                  <img
-                    src={item.src}
-                    alt={isTa ? item.altTa : item.altEn}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <figcaption className="p-3 text-xs sm:text-sm font-medium text-slate-700">
-                  {isTa ? item.captionTa : item.captionEn}
-                </figcaption>
-              </figure>
-            ))}
           </div>
         </section>
 
